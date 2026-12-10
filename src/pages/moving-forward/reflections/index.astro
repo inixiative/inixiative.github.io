@@ -1,0 +1,192 @@
+---
+import { getCollection } from "astro:content";
+import "../../../styles/reflections.css";
+
+const entries = (await getCollection("reflections")).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+
+const githubRepo = "https://github.com/inixiative/whitepaper";
+const sourceLink = (entry: (typeof entries)[number]) =>
+  entry.data.sourceUrl ??
+  (entry.data.youtubeId ? `https://www.youtube.com/watch?v=${entry.data.youtubeId}` : undefined);
+const thumbUrl = (youtubeId?: string) =>
+  youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : undefined;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reflections: moving forward | inixiative</title>
+    <meta
+      name="description"
+      content="Timestamped margin notes on talks, podcasts, and essays that collide with the Inixiative whitepaper and governance proposals."
+    />
+    <meta property="og:title" content="reflections: moving forward" />
+    <meta
+      property="og:description"
+      content="Timestamped margin notes on talks and podcasts that collide with the Inixiative whitepaper."
+    />
+    <meta property="og:image" content="https://www.inixiative.com/og/moving-forward.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@inixiative" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icon-180x180.png" />
+    <link rel="stylesheet" href="/proposals/style.css" />
+  </head>
+
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="home" href="/">
+        <span class="bracket">&lt;</span><span class="mark">iXi</span><span class="bracket">&gt;</span>
+      </a>
+      <div class="nav-crumbs">
+        <a class="crumb" href="/moving-forward/">moving forward</a>
+        <a class="crumb" href="/proposals/">proposals</a>
+      </div>
+    </nav>
+
+    <header class="hero compact">
+      <div class="tagline fade-in">moving forward / reflections</div>
+      <h1 class="fade-in">Margin notes on talks that <em>collide with the paper</em>.</h1>
+      <p class="subtitle fade-in">
+        Timestamped glosses on podcasts, lectures, and essays. Each note records what they argued,
+        where it hits the whitepaper, what changed in our design, and which knots stay open.
+        Source files live in
+        <a href={`${githubRepo}/tree/main/reflections`}>inixiative/whitepaper</a>.
+      </p>
+    </header>
+
+    <section class="tight reflections-section">
+      <div class="section-label" id="reflections-table-caption">
+        reflections ({entries.length})
+      </div>
+
+      {entries.length === 0 ? (
+        <div class="thesis">
+          <p>
+            <strong>First reflection coming soon.</strong> Notes live in
+            <a href={`${githubRepo}/tree/main/reflections`}>inixiative/whitepaper/reflections</a>.
+          </p>
+        </div>
+      ) : (
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="reflections-table-caption"
+          class="reflections-table-wrap"
+        >
+        <table class="reflections-table">
+          <caption>Podcast and talk reflections linked to the Inixiative whitepaper</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-episode">Episode</th>
+              <th scope="col" class="col-summary">What they said</th>
+              <th scope="col" class="col-delta">What it changed</th>
+              <th scope="col" class="col-links">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => {
+              const slug = entry.id.replace(/\.md$/, "");
+              const watchUrl = sourceLink(entry);
+              const thumb = thumbUrl(entry.data.youtubeId);
+              const mdUrl = `${githubRepo}/blob/main/reflections/${slug}.md`;
+              const commitUrl = entry.data.whitepaperCommit
+                ? `${githubRepo}/commit/${entry.data.whitepaperCommit}`
+                : undefined;
+
+              return (
+                <tr>
+                  <th scope="row">
+                    <div class="episode-cell">
+                      {thumb && (
+                        <a class="thumb-link" href={`/moving-forward/reflections/${slug}/`}>
+                          <img
+                            src={thumb}
+                            alt={`Thumbnail for ${entry.data.title}`}
+                            loading="lazy"
+                            width="480"
+                            height="360"
+                          />
+                          {entry.data.duration && (
+                            <span class="thumb-duration">{entry.data.duration}</span>
+                          )}
+                        </a>
+                      )}
+                      <a class="episode-title" href={`/moving-forward/reflections/${slug}/`}>
+                        {entry.data.title}
+                      </a>
+                      <div class="episode-meta">
+                        <div>{entry.data.show}</div>
+                        {entry.data.speakers.length > 0 && (
+                          <div>{entry.data.speakers.join(", ")}</div>
+                        )}
+                        <div>{entry.data.date}</div>
+                      </div>
+                    </div>
+                  </th>
+                  <td>
+                    <p class="cell-text">{entry.data.summary}</p>
+                  </td>
+                  <td>
+                    <p class="cell-text">{entry.data.delta}</p>
+                    {entry.data.whitepaperSections.length > 0 && (
+                      <div class="cell-tags">
+                        {entry.data.whitepaperSections.slice(0, 5).map((section) => (
+                          <span class="tag">{section}</span>
+                        ))}
+                        {entry.data.whitepaperSections.length > 5 && (
+                          <span class="tag">+{entry.data.whitepaperSections.length - 5}</span>
+                        )}
+                      </div>
+                    )}
+                  </td>
+                  <td>
+                    <div class="action-stack">
+                      <a class="action-link" href={`/moving-forward/reflections/${slug}/`}>
+                        Read reflection &rarr;
+                      </a>
+                      {watchUrl && (
+                        <a class="action-link secondary" href={watchUrl}>
+                          Watch talk &#8599;
+                        </a>
+                      )}
+                      <a class="action-link secondary" href={mdUrl}>
+                        GitHub .md &#8599;
+                      </a>
+                      {commitUrl && (
+                        <a class="action-link secondary" href={commitUrl}>
+                          Commit {entry.data.whitepaperCommit?.slice(0, 7)} &#8599;
+                        </a>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      )}
+    </section>
+
+    <p class="signoff" aria-hidden="true">
+      <span class="bracket">&lt;/</span><span class="mark">iXi</span><span class="bracket">&gt;</span>
+    </p>
+
+    <div class="links">
+      <a href="/">home</a>
+      <a href="/moving-forward/">moving forward</a>
+      <a href="/proposals/">proposals</a>
+      <a href={`${githubRepo}/tree/main/reflections`}>reflections on github</a>
+      <a href="https://inixiative.substack.com">substack</a>
+    </div>
+
+    <footer>
+      <div class="copyright">&lt;iXi&gt; &copy; 2026</div>
+    </footer>
+  </body>
+</html>

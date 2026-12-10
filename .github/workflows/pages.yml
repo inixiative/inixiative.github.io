@@ -20,6 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: inixiative/whitepaper
+          path: _whitepaper
+          sparse-checkout: reflections
+          sparse-checkout-cone-mode: false
+      - run: mkdir -p _whitepaper/reflections
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run check
