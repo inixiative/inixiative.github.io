@@ -1,0 +1,189 @@
+---
+import { getCollection, render } from "astro:content";
+import "../../../styles/reflections.css";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("reflections");
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, "") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const slug = entry.id.replace(/\.md$/, "");
+const githubRepo = "https://github.com/inixiative/whitepaper";
+const mdUrl = `${githubRepo}/blob/main/reflections/${slug}.md`;
+const historyUrl = `${githubRepo}/commits/main/reflections/${slug}.md`;
+const watchUrl =
+  entry.data.sourceUrl ??
+  (entry.data.youtubeId ? `https://www.youtube.com/watch?v=${entry.data.youtubeId}` : undefined);
+const thumbUrl = entry.data.youtubeId
+  ? `https://i.ytimg.com/vi/${entry.data.youtubeId}/hqdefault.jpg`
+  : undefined;
+const commitUrl = entry.data.whitepaperCommit
+  ? `${githubRepo}/commit/${entry.data.whitepaperCommit}`
+  : undefined;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{entry.data.title} | reflection | inixiative</title>
+    <meta name="description" content={entry.data.delta} />
+    <meta property="og:title" content={`${entry.data.title} | reflection`} />
+    <meta property="og:description" content={entry.data.delta} />
+    <meta
+      property="og:image"
+      content={thumbUrl ?? "https://www.inixiative.com/og/moving-forward.png"}
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@inixiative" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icon-180x180.png" />
+    <link rel="stylesheet" href="/proposals/style.css" />
+  </head>
+
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="home" href="/">
+        <span class="bracket">&lt;</span><span class="mark">iXi</span><span class="bracket">&gt;</span>
+      </a>
+      <div class="nav-crumbs">
+        <a class="crumb" href="/moving-forward/reflections/">all reflections</a>
+        <a class="crumb" href="/moving-forward/">moving forward</a>
+        <a class="crumb" href="/proposals/">proposals</a>
+      </div>
+    </nav>
+
+    <header class="reflection-header">
+      <div class="tagline">reflection / {entry.data.show}</div>
+      <h1>{entry.data.title}</h1>
+      <div class="reflection-meta-row">
+        {entry.data.speakers.length > 0 && <span>{entry.data.speakers.join(", ")}</span>}
+        <span>{entry.data.date}</span>
+        {entry.data.duration && <span>{entry.data.duration}</span>}
+      </div>
+
+      <div class="source-banner">
+        {thumbUrl && watchUrl && (
+          <a class="thumb-link" href={watchUrl}>
+            <img
+              src={thumbUrl}
+              alt={`Watch ${entry.data.title}`}
+              width="480"
+              height="360"
+            />
+            {entry.data.duration && <span class="thumb-duration">{entry.data.duration}</span>}
+          </a>
+        )}
+        <div class="source-banner-body">
+          <div class="source-banner-actions">
+            {watchUrl && (
+              <a class="source-pill primary" href={watchUrl}>
+                Watch on YouTube &#8599;
+              </a>
+            )}
+            <a class="source-pill" href={mdUrl}>
+              Source .md on GitHub &#8599;
+            </a>
+            <a class="source-pill" href={historyUrl}>
+              Git history &#8599;
+            </a>
+            {commitUrl && (
+              <a class="source-pill" href={commitUrl}>
+                Whitepaper commit {entry.data.whitepaperCommit?.slice(0, 7)} &#8599;
+              </a>
+            )}
+          </div>
+          {entry.data.whitepaperSections.length > 0 && (
+            <div class="tags" style="margin-top: 0;">
+              {entry.data.whitepaperSections.map((section) => (
+                <span class="tag">{section}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-card-label">What they argued</div>
+          <p>{entry.data.summary}</p>
+        </div>
+        <div class="summary-card delta">
+          <div class="summary-card-label">What it changed in Inixiative</div>
+          <p>{entry.data.delta}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="tight reflection-body">
+      <article class="prose">
+        <Content />
+      </article>
+    </section>
+
+    {entry.data.references.length > 0 && (
+      <section class="tight" id="references">
+        <div class="section-label">references &amp; related material</div>
+        <div class="references-list">
+          {entry.data.references.map((ref) => (
+            <div class="reference-item">
+              <div class="reference-head">
+                <span class="reference-kind">{ref.kind}</span>
+                <span class="reference-title">
+                  {ref.url ? <a href={ref.url}>{ref.title} &#8599;</a> : ref.title}
+                </span>
+              </div>
+              {ref.note && <p class="reference-note">{ref.note}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="tight">
+      <div class="signup">
+        <h2>Follow the work.</h2>
+        <p>
+          New reflections and Moving Forward episodes publish alongside the written work on
+          Substack.
+        </p>
+        <div class="embed">
+          <iframe
+            src="https://inixiative.substack.com/embed"
+            width="480"
+            height="150"
+            frameborder="0"
+            scrolling="no"
+            title="Substack newsletter signup"
+          ></iframe>
+        </div>
+        <div class="or">or</div>
+        <a class="button button-ghost" href="/moving-forward/reflections/">
+          &larr; back to all reflections
+        </a>
+      </div>
+    </section>
+
+    <p class="signoff" aria-hidden="true">
+      <span class="bracket">&lt;/</span><span class="mark">iXi</span><span class="bracket">&gt;</span>
+    </p>
+
+    <div class="links">
+      <a href="/">home</a>
+      <a href="/moving-forward/">moving forward</a>
+      <a href="/moving-forward/reflections/">reflections</a>
+      <a href="/proposals/">proposals</a>
+      <a href={mdUrl}>source .md</a>
+    </div>
+
+    <footer>
+      <div class="copyright">&lt;iXi&gt; &copy; 2026</div>
+    </footer>
+  </body>
+</html>

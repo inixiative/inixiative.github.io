@@ -69,6 +69,7 @@ if (!existsSync(join(dist, "CNAME"))) errors.push("CNAME missing from dist");
 const articles = pages.filter((page) => {
   const path = page.replace(dist, "");
   if (/^\/proposals\/governance\/(?!index\.html|mindmap\/)[^/]+\/index\.html$/.test(path)) return true;
+  if (/^\/moving-forward\/reflections\/(?:[^/]+\/)?index\.html$/.test(path)) return true;
   return ["/proposals/platform/index.html", "/proposals/platform/timeline/index.html", "/moving-forward/index.html"].includes(path);
 });
 for (const page of articles) {
