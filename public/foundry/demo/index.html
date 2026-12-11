@@ -7681,13 +7681,13 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
     const res = await get('/products?filter=category:home');
     expect(res.body.items).toHaveLength(1);
   });`);
-  const CMP = () => `<div id="pcmp"><div class="pcmph"><b>Same message, two plans</b></div><div class="cmpcols"><section class="off"><h4>Without Foundry</h4>` +
+  const CMP = () => `<div id="pcmp"><div class="pcmph"><b>Same message, two plans</b></div><div class="cmpcols"><section class="off"><h4>Without reminders</h4>` +
     code("c1", "routes/products.ts", "", `! const offset = Number(req.query.offset ?? 0); ## own pager
 ! const category = parseCategory(req.query); ## own parser`) +
     code("c2", "ProductTable.tsx", "", `! export function ProductTable({ rows }) { ## own table
 !   return <table>{rows.map(...)}</table>;`) +
     code("c3", "products.test.ts", "", `! await db.product.create({ data: { ... } }); ## rows by hand`) +
-    `</section><section class="on"><h4>With Foundry</h4>` +
+    `</section><section class="on"><h4>With hosted reminders</h4>` +
     code("c4", "routes/products.ts", "", `~ handler: (c) => paginate(c, db.product, { ## paginate()
 ~   where: parseFilters(c) }), ## parseFilters()`) +
     code("c5", "ProductList.tsx", "", `~ <ListView route={listProducts} columns={['name', 'price']} /> ## <ListView>`) +
@@ -7703,15 +7703,15 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
   const chip = (n, p) => document.querySelector(`#turn-${n} .inj [data-p="${p}"]`);
   const CARD = (run, k, t, b, ms) => ({ card: { run, k, t, b }, t: k, c: t + " " + b, run: run || undefined, ms: ms || 6500, go: () => { untoast(); } });
   const PITCHES = [
-    { id: "repeat", scene: () => Object.assign(state, { rail: "projects", scope: "acme-shop", view: "project", rsize: "icons", tid: "sc" }), hook: "Every new session starts fresh, with no memory of how you work.", payoff: "Your documents get a voice in every session.", t: "Stop repeating yourself to Claude", sub: "What you've already decided reaches every session.", steps: [
+    { id: "repeat", scene: () => Object.assign(state, { rail: "projects", scope: "acme-shop", view: "project", rsize: "icons", tid: "sc" }), hook: "Your team already has code for paging through results. See how a hosted reminder helps the agent find it.", payoff: "With a reminder, the agent uses the existing code.", t: "Stop repeating yourself to your agents", sub: "See the same request with and without hosted reminders.", steps: [
       { t: "Your project", m: ["You're on your shop's project page."], c: "Your shop's project.", go: () => { state.page = "workspace"; state.rail = "projects"; state.scope = "acme-shop"; state.view = "project"; state.rsize = "icons"; render(true); }, hi: "#fdb .pabout, #fdb .main .surface", side: "brlt" },
       { via: () => [...document.querySelectorAll('#fdb [data-newthread="acme-shop"], #fdb .rail .ichip')].find((b) => /New thread/.test(b.textContent) && b.offsetParent), t: "Start something new", m: ["You start a new thread."], c: "A new thread.", go: () => { untoast(); state.view = "thread"; window.__newThread("acme-shop"); const nt = THREADS[0]; if (nt && /^nt/.test(nt.id)) { nt.offBoard = false; nt.parent = undefined; nt.zone = "yours"; nt.owner = "Acme"; nt.title = "New thread · " + new Date().toTimeString().slice(0, 5); nt.named = null; nt.status = "idle"; nt.run = Object.assign({}, nt.run, { ctx: 0.02 }); render(true); } }, hi: "#fdb .cband", side: "brl" },
       CARD(null, "Two runs", "Same request, two runs.", "First without Foundry, then with it."),
       { pre: true, via: "#fdb #compose", t: "Ask plainly for what you want", m: ["The outcome, in plain words."], c: "Ask plainly.", go: () => type("Show a list of products, with paging and filters.", 18), hi: "#fdb .sbox.k-thread", side: "tlr" },
-      CARD("off", "Run 1 · Without Foundry", "It just writes a solution.", "It doesn't check what exists. It doesn't think it needs to."),
-      { run: "off", t: "Without Foundry", m: [["Its own pager.", () => blkRe(window.__pt.off, "route", /offset|limit/)], ["Its own filter parser.", () => blkRe(window.__pt.off, "route", /parseCategory|typeof|^\s*\}\s*$/)], ["Its own table.", () => blk(window.__pt.off, "view")], ["Test rows by hand.", () => blk(window.__pt.off, "test", ".ln.d")]], c: "Without Foundry.", go: async () => { clearCompose(); const nt = T(); if (nt && /^nt/.test(nt.id) && !nt.named) { nt.title = "Product list with filters"; nt.named = "foundry"; nt.status = "thinking"; nt.run = Object.assign({}, nt.run, { ctx: 0.04 }); } addTurn({ who: "you", text: `Show a list of products, with paging and filters.<div class="inj off"><em>Nothing added · Foundry off</em></div>` }); await wait(900); window.__pt.off = addTurn({ who: "agent", text: OFF_CODE() }); if (/^nt/.test(T().id)) { T().status = "sent"; T().run = Object.assign({}, T().run, { ctx: 0.09 }); render(true); } }, hi: () => blkRe(window.__pt.off, "route", /offset|limit/) },
-      CARD("on", "Run 2 · With Foundry", "The system finds the patterns you've already decided on.", "It passes them along with your message: things you've decided, but don't have to repeat.", 7500),
-      { run: "on", t: "Rewind", m: ["Same message. Five pointers ride along."], c: "Rewind. Same message.", go: async () => { document.querySelectorAll("#fdb .convo .turn, #fdb .convo .sysline").forEach((x) => x.classList.add("rw")); await wait(900); dropTurns(); addTurn({ who: "system", text: "⏪ Rewound to before your message · Foundry on" }); window.__pt.you = addTurn({ who: "you", text: `Show a list of products, with paging and filters.<div class="inj"><em>Added by Foundry · 5 pointers</em><span data-p="api"><i>api</i>† API.md §request helpers · defineRoute()</span><span data-p="pagination"><i>api</i>† API.md §pagination · paginate()</span><span data-p="filtering"><i>api</i>† API.md §filtering · parseFilters()</span><span data-p="views"><i>web</i>† VIEWS.md §list views · &lt;ListView&gt;</span><span data-p="testing"><i>testing</i>† TESTING.md §factories · createProduct()</span></div><button class="insplink" data-inspect="1">Inspect this message →</button>` }); }, hi: () => [turnEl(1), turnEl(window.__pt.you)].filter(Boolean), ms: 6000 },
+      CARD("off", "Run 1 · Without reminders", "It just writes a solution.", "It doesn't check what exists. It doesn't think it needs to."),
+      { run: "off", t: "Without reminders", m: [["Its own pager.", () => blkRe(window.__pt.off, "route", /offset|limit/)], ["Its own filter parser.", () => blkRe(window.__pt.off, "route", /parseCategory|typeof|^\s*\}\s*$/)], ["Its own table.", () => blk(window.__pt.off, "view")], ["Test rows by hand.", () => blk(window.__pt.off, "test", ".ln.d")]], c: "Without reminders.", go: async () => { clearCompose(); const nt = T(); if (nt && /^nt/.test(nt.id) && !nt.named) { nt.title = "Product list with filters"; nt.named = "foundry"; nt.status = "thinking"; nt.run = Object.assign({}, nt.run, { ctx: 0.04 }); } addTurn({ who: "you", text: `Show a list of products, with paging and filters.<div class="inj off"><em>Nothing added · Foundry off</em></div>` }); await wait(900); window.__pt.off = addTurn({ who: "agent", text: OFF_CODE() }); if (/^nt/.test(T().id)) { T().status = "sent"; T().run = Object.assign({}, T().run, { ctx: 0.09 }); render(true); } }, hi: () => blkRe(window.__pt.off, "route", /offset|limit/) },
+      CARD("on", "Run 2 · With hosted reminders", "The system finds the patterns you've already decided on.", "It passes them along with your message: things you've decided, but don't have to repeat.", 7500),
+      { run: "on", t: "Rewind", m: ["The same message with five reminders."], c: "Rewind. Same message.", go: async () => { document.querySelectorAll("#fdb .convo .turn, #fdb .convo .sysline").forEach((x) => x.classList.add("rw")); await wait(900); dropTurns(); addTurn({ who: "system", text: "⏪ Rewound to before your message · Hosted reminders on" }); window.__pt.you = addTurn({ who: "you", text: `Show a list of products, with paging and filters.<div class="inj"><em>5 hosted reminders</em><span data-p="api"><i>api</i>† API.md §request helpers · defineRoute()</span><span data-p="pagination"><i>api</i>† API.md §pagination · paginate()</span><span data-p="filtering"><i>api</i>† API.md §filtering · parseFilters()</span><span data-p="views"><i>web</i>† VIEWS.md §list views · &lt;ListView&gt;</span><span data-p="testing"><i>testing</i>† TESTING.md §factories · createProduct()</span></div><button class="insplink" data-inspect="1">Inspect this message →</button>` }); }, hi: () => [turnEl(1), turnEl(window.__pt.you)].filter(Boolean), ms: 6000 },
       { run: "on", t: "Implemented on existing systems", m: [["Existing pagination.", () => blkRe(window.__pt.on, "route", /paginate/)], ["Existing filter parsing.", () => blkRe(window.__pt.on, "route", /parseFilters/)], ["Existing test factories.", () => blk(window.__pt.on, "test", ".ln.u")]], c: "On existing systems.", go: () => { window.__pt.on = addTurn({ who: "agent", text: ON_CODE() }); }, hi: () => blkRe(window.__pt.on, "route", /paginate/) },
       { run: "both", t: "Side by side", m: ["Red: what it would have duplicated.", "Nothing to clean up."], c: "Side by side.", hold: 1.3, go: () => { q("#pcmp")?.remove(); document.body.insertAdjacentHTML("beforeend", CMP()); }, hi: () => q("#pcmp"), side: "rlbt" },
       { run: "on", t: "Where did those pointers come from?", m: ["From a semantic map of your documents."], c: "From a map of your documents.", go: () => {}, hi: () => document.querySelector("#turn-" + window.__pt.you + " .inj"), ms: 5500 },
@@ -7824,9 +7824,9 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
       "Start something new": { m: ["You start a new thread for the feature."] },
       "Two runs": cardTo("Same request, two runs.", "You'll see the same request answered twice: first by the agent on its own, then with Foundry."),
       "Ask plainly for what you want": { m: ["You ask the way you'd ask a colleague: what you want, not how to build it."] },
-      "Run 1 · Without Foundry": cardTo("Run 1: the agent on its own.", "It just writes a solution. It doesn't check what your project already has, because nothing tells it to."),
-      "Without Foundry": { m: [["The code works, so the cost doesn't show up now. It shows up later, in review, or when you come back and find duplicate systems to clean up.", () => turnEl(window.__pt.off)], ["It wrote its own pager, filter parser and table, and built test rows by hand, even though your docs already say how your project does these things.", () => dupLines(window.__pt.off)()]], hi: () => turnEl(window.__pt.off) },
-      "Run 2 · With Foundry": cardTo("Run 2: the same agent, with Foundry.", "Foundry finds the patterns you've already decided on and passes them along with your message, so you don't have to repeat them."),
+      "Run 1 · Without reminders": cardTo("Run 1: the agent on its own.", "It just writes a solution. It doesn't check what your project already has, because nothing tells it to."),
+      "Without reminders": { m: [["The code works, so the cost doesn't show up now. It shows up later, in review, or when you come back and find duplicate systems to clean up.", () => turnEl(window.__pt.off)], ["It wrote its own pager, filter parser and table, and built test rows by hand, even though your docs already say how your project does these things.", () => dupLines(window.__pt.off)()]], hi: () => turnEl(window.__pt.off) },
+      "Run 2 · With hosted reminders": cardTo("Run 2: the same agent, with Foundry.", "Foundry finds the patterns you've already decided on and passes them along with your message, so you don't have to repeat them."),
       "Rewind": { m: ["We rewind to before your message and send it again. This time Foundry attaches pointers to how your project already does these things."] },
       "Implemented on existing systems": { m: [["Same request. This time the code is built on what you already have: your pager, your filter parsing and your test factories.", () => useLines(window.__pt.on)()], ["So there's nothing to clean up in review.", () => turnEl(window.__pt.on)]], hi: () => useLines(window.__pt.on)() },
       "Side by side": { m: ["On the left is what you'd get today; on the right, what you get with Foundry. Everything in red is something you'd find later and have to undo."], hold: 1.2 },
@@ -7940,7 +7940,7 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
     if (!pick) pick = ["i", { x: cl(Math.min(r.r, B.r) - w - 12, B.l, B.r - w), y: cl(Math.max(r.t, B.t) + 12, B.t, B.b - h) }];
     bb.dataset.side = pick[0]; const nx = Math.round(pick[1].x) + "px", ny = Math.round(pick[1].y) + "px"; if (bb.style.left !== nx) bb.style.left = nx; if (bb.style.top !== ny) bb.style.top = ny; }
   const TOG = () => `<div class="ptog"><button data-pt="mus" aria-pressed="${MUS.on}">Music ${MUS.on ? "on" : "off"}</button><button data-pt="snd" aria-pressed="${SND.on}">Sound ${SND.on ? "on" : "off"}</button><button data-pt="nar" aria-pressed="${SND.narr && hasVox()}" ${hasVox() ? "" : 'disabled title="No narration audio yet"'}>Narration ${SND.narr && hasVox() ? "on" : "off"}</button></div>`;
-  const RUNS = { off: "Run 1 · Without Foundry", on: "Run 2 · With Foundry", both: "Run 1 vs Run 2" };
+  const RUNS = { off: "Run 1", on: "Run 2", both: "Run 1 vs Run 2" };
   /* an intro card: centred over the app, read before a run starts */
   function showCard(c) { q("#pcard")?.remove(); document.body.insertAdjacentHTML("beforeend", `<div id="pcard" class="${c.run ? "r-" + c.run : ""}">${c.k ? `<em>${esc(c.k)}</em>` : ""}<b>${esc(c.t)}</b>${c.b ? `<p>${esc(c.b)}</p>` : ""}</div>`); const f = q("#fdb")?.getBoundingClientRect(), el = q("#pcard"); if (f && el) { el.style.left = Math.round(f.left + f.width / 2) + "px"; el.style.top = Math.round(f.top + f.height * 0.36) + "px"; } }
   function bubble(text, k, n) { q("#pbubble")?.remove(); if (!text) return; document.body.insertAdjacentHTML("beforeend", `<div id="pbubble" role="note"><i class="pbar"></i><span>${esc(text)}</span><b class="pdots"></b></div>`); const bb = q("#pbubble"); setDots(bb, k, n); placeBubble(bb); }
@@ -8031,7 +8031,17 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
   }
   const openScene = () => { resetScene(true); if (cur.scene) cur.scene(); render(true); };
   let gate = null; function start(id) { gate = "play"; document.body.classList.add("pitching"); document.body.dataset.pitch = id; q("#pitchmodal")?.remove(); if (state.story) q('[data-st="end"]')?.click(); if (document.body.classList.contains("design")) toggleDesign(false); cur = PITCHES.find((p) => p.id === id); state.pitch = true; i = 0; paused = false; openScene(); bar(); }
-  const askedPitch = new URLSearchParams(location.search).get("pitch"); if (["repeat", "apps", "proxy"].includes(askedPitch)) setTimeout(() => start(askedPitch), 800);
+  const askedPitch = new URLSearchParams(location.search).get("pitch");
+  if (PITCHES.some(p => p.id === askedPitch)) {
+    setTimeout(() => start(askedPitch), 800);
+  } else {
+    try {
+      if (!localStorage.getItem("foundry-mock-pitch-seen")) {
+        localStorage.setItem("foundry-mock-pitch-seen", "1");
+        setTimeout(modal, 600);
+      }
+    } catch {}
+  }
   function stop() { musicStop(); resetScene(true); document.body.classList.remove("pitching"); delete document.body.dataset.pitch; q("#pdim")?.remove(); q("#pcursor")?.remove(); cur = null; gate = null; state.pitch = false; bar(); state.page = "workspace"; state.view = "thread"; render(); }
   const css = document.createElement("style");
   css.textContent = `#pitchmodal{position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
@@ -8074,7 +8084,7 @@ window.__softScroll = (el, where) => { if (!el) return; let a = el.parentElement
   #phi{position:fixed;z-index:2147483450;pointer-events:none;border:2px solid #c8f77b;border-radius:10px;box-sizing:border-box;transition:opacity .2s}
   #pbubble span{display:block} #pbubble span.in{animation:pswap2 .35s ease} @keyframes pswap2{0%{opacity:.35}100%{opacity:1}}
   #pbubble{transition:opacity .18s ease}
-  body.pitching #storybar .ptog button:disabled{opacity:.45;cursor:default} body.pitching #storybar .ptog{position:absolute;right:14px;bottom:10px;display:flex;gap:6px;z-index:2} body.pitching #storybar .ptog button{min-height:26px;padding:0 10px;border-radius:8px;font:600 12px "Instrument Sans",sans-serif;background:none;border:1px solid hsl(204 22% 26%);color:hsl(96 17% 85%);cursor:pointer} body.pitching #storybar .ptog button[aria-pressed="true"]{border-color:#c8f77b80;color:#c8f77b}
+  body.pitching #storybar .ptog button:disabled{opacity:.45;cursor:default} body.pitching #storybar .ptog{grid-column:2;justify-self:end;grid-row:3;display:flex;gap:6px;z-index:2} body.pitching #storybar .ptog button{min-height:26px;padding:0 10px;border-radius:8px;font:600 12px "Instrument Sans",sans-serif;background:none;border:1px solid hsl(204 22% 26%);color:hsl(96 17% 85%);cursor:pointer} body.pitching #storybar .ptog button[aria-pressed="true"]{border-color:#c8f77b80;color:#c8f77b}
   #pcard{position:fixed;z-index:2147483460;transform:translateX(-50%);width:min(620px,56vw);background:hsl(203 24% 9%);border:1px solid hsl(204 22% 26%);border-radius:18px;padding:26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.7);color:hsl(96 17% 94%);display:grid;gap:10px;text-align:center;animation:sfade .35s}
   #pcard em{font-style:normal;justify-self:center;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:hsl(204 25% 15%);color:#c8f77b} #pcard.r-off em{color:hsl(0 84% 75%);background:hsl(0 84% 64% / .14)} #pcard.r-on em{color:#0b1014;background:#c8f77b}
   #pcard b{font:650 26px/1.2 "Bricolage Grotesque",sans-serif} #pcard p{margin:0;font:16px/1.5 "Instrument Sans",sans-serif;color:hsl(96 17% 82%)}
@@ -8125,9 +8135,6 @@ window.__mockReady = true;
   SETTINGS2.kingdom = [SETTINGS2.kingdom[0], SETTINGS2.kingdom[1], () => { const h = kBase(); const card = `<div class="scard slackset kstand"><div class="srow"><div><b>Standing Signet · inixiative</b><p class="sdesc">Lets colleagues' agents join your threads without a request each time. People outside the org still send a request.</p></div><div class="sval"><span class="kok">On · colleagues</span><button class="swt" data-act="Opens the standing Signet in Kingdom (mockup)">Manage in Kingdom ↗</button></div></div><div class="srow"><div><b>Agreed</b><p class="sdesc">You agreed to it when you joined inixiative in Kingdom. Revoke it there any time.</p></div><div class="sval"><span class="cmd">Oct 2</span></div></div></div>`; const k2 = h.indexOf('<div class="scard', 5); return k2 > 0 ? h.slice(0, k2) + card + h.slice(k2) : h + card; }];
   const css = document.createElement("style"); css.textContent = `#fdb .slackset .sval{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center} #fdb .slackset .kok{color:hsl(var(--status-working));font-size:13px} #fdb .slackset .caught{grid-template-columns:minmax(0,220px) minmax(0,1fr)} #fdb .slackset .caught .sval{justify-content:stretch;display:block;min-width:0}`; document.head.appendChild(css);
 })();
-
-/* first visit opens the Pitch picker (Tour and Watch it work retired, Aron 11-01) */
-;(() => { try { if (!localStorage.getItem("foundry-mock-pitch-seen")) { localStorage.setItem("foundry-mock-pitch-seen", "1"); setTimeout(() => document.querySelector('[data-ms="pitch"]')?.click(), 600); } } catch (e) {} })();
 
 /* ---------- Search: its own full page (top bar + results + a preview); Settings first, then docs, Atlas, Heralds, then work. Esc returns to exactly where you were. (Aron 11-01) ---------- */
 ;(() => {
@@ -8356,8 +8363,8 @@ body.pitching #fdb .row.on, body.pitching #fdb .row[aria-current="true"]{box-sha
 body.pitching #fdb{height:100vh!important;max-height:100vh!important;transform:scale(.8);transform-origin:top center}
 body.pitching #fdb .surface.wt2{height:calc(100vh - 76px)!important;max-height:calc(100vh - 76px)}
 body.pitching{background:hsl(206 29% 4%)}
-body.pitching #storybar,body.pitching #storybar.attop{position:fixed!important;top:auto!important;left:10vw!important;right:10vw!important;bottom:10px!important;transform:none!important;width:auto!important;height:calc(20vh - 22px)!important;min-height:120px;box-sizing:border-box;display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:28px;row-gap:6px;padding:14px 22px!important;border-radius:16px;align-items:start}
-body.pitching #storybar .sbc{grid-column:1;grid-row:1 / 3;display:grid!important;grid-template-columns:auto auto auto 1fr;gap:10px!important;align-content:center;align-items:center;height:100%}
+body.pitching #storybar,body.pitching #storybar.attop{position:fixed!important;top:auto!important;left:10vw!important;right:10vw!important;bottom:10px!important;transform:none!important;width:auto!important;height:auto!important;max-height:85dvh;overflow:auto;min-height:120px;box-sizing:border-box;display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:28px;row-gap:6px;padding:14px 22px!important;border-radius:16px;align-items:start}
+body.pitching #storybar .sbc{grid-column:1;grid-row:1 / 4;display:grid!important;grid-template-columns:auto auto auto 1fr;gap:10px!important;align-content:center;align-items:center;height:100%}
 body.pitching #storybar .sbt{grid-column:2;grid-row:1;flex-wrap:wrap;gap:8px 10px} body.pitching #storybar .sbt b{font:650 18px "Bricolage Grotesque",sans-serif!important;width:100%;order:2}
 body.pitching #storybar .sbt .ppart{order:1} body.pitching #storybar .sbt span{order:1;margin-left:0!important;font-size:12.5px}
 body.pitching #storybar > p{grid-column:2;grid-row:2;font-size:15px!important;line-height:1.5;margin:0;color:hsl(96 17% 90%)}
@@ -8370,6 +8377,21 @@ body.pitching #storybar .sbc button[data-pt="part2"]{grid-column:1 / 3} body.pit
 body.pitching #storybar .sbc.gate{grid-template-columns:repeat(3,auto) 1fr} body.pitching #storybar .sbc.gate button{min-height:48px;font-size:15px!important}
 body.pitching #storybar .sbc.gate button.go{background:#c8f77b;color:#0b1014}
 body.pitching #storybar .cd{left:0;right:0;top:0;height:3px;border-radius:16px 16px 0 0;overflow:hidden}
+@media(max-width:1280px){
+  body.pitching #storybar,body.pitching #storybar.attop{left:2vw!important;right:2vw!important;padding:12px!important;column-gap:16px}
+  body.pitching #storybar .sbc button{padding:0 8px}
+}
+@media(max-width:920px){
+  body.pitching #storybar,body.pitching #storybar.attop{grid-template-columns:1fr;grid-template-rows:auto}
+  body.pitching #storybar .sbt,body.pitching #storybar > p,body.pitching #storybar .sbc,body.pitching #storybar .ptog{grid-area:auto}
+  body.pitching #storybar .sbt span{display:none}
+  body.pitching #storybar .sbc,body.pitching #storybar .ptog{display:flex!important;flex-wrap:wrap;gap:6px!important;justify-content:center}
+  body.pitching #storybar .ptog{order:1;justify-self:center}
+  body.pitching #storybar .ptog button{padding:0 6px;min-height:32px}
+  body.pitching #storybar .sbc button{flex:auto;padding:0 5px}
+  body.pitching #storybar .sbc.gate button{flex:1 1 45%;min-height:42px;font-size:14px!important}
+  body.pitching #storybar .sbc .prog{flex-basis:100%;margin:0!important}
+}
 `; document.head.appendChild(c); })();
 
 ;(() => { const c = document.createElement("style"); c.textContent = `#fdb .storymsg.nocard{border:1px solid color-mix(in srgb,hsl(0 84% 64%) 45%,transparent);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,hsl(0 84% 64%) 5%,transparent);margin-left:40px}
@@ -8858,7 +8880,7 @@ window.__dbg = { state, render: (...a) => render(...a), openThread: (...a) => op
         <table class="tvw"><thead><tr><th>Region</th><th>Layer 1</th><th>Layer 2</th><th>Delivered</th><th>After</th></tr></thead><tbody>
         ${WARDENS43.map(([r, why, l2, where, del, g]) => `<tr><td><b>${esc(r)}</b></td><td><span class="tvv ok">yes</span> <small>${esc(why)}</small></td><td><span class="tvv ${l2 === "confirmed" ? "ok" : "no"}">${esc(l2)}</span>${where ? ` <code>${esc(where)}</code>` : ""}</td><td>${esc(del)}</td><td><span class="tvv ${g === "pass" ? "ok" : "warn"}">${esc(g)}</span></td></tr>`).join("")}
         ${TIMEOUT43.map(([r, layer, after]) => `<tr class="tvto"><td><b>${esc(r)}</b></td><td colspan="3"><span class="tvv bad">timed out</span> ${esc(layer)} after ${esc(after)} · stayed silent this turn</td><td><button class="btn" data-act="Asking ${esc(r)} again (mockup)">Retry</button></td></tr>`).join("")}
-        </tbody></table><details class="tvno"><summary>46 said no</summary><p>${["locks", "database", "jobs", "events", "email", "hooks", "monorepo-architecture", "api-routes", "frontend-state", "queues", "rate-limits", "migrations", "seeds", "search", "uploads", "webhooks", "i18n", "styling", "forms", "routing", "caching", "logging", "metrics", "tracing", "feature-flags", "billing", "notifications", "sessions-legacy", "cli", "docs-process", "worktrees", "release-train", "ports", "env", "secrets", "audit-log", "soft-delete", "inquiries", "tags", "owners", "projects", "kcp", "archive-sync", "atlas", "gloss", "prisma-map"].map(esc).join(" · ")}</p></details></section>
+        </tbody></table><details class="tvno"><summary>46 said no</summary><p>${["locks", "database", "jobs", "events", "email", "hooks", "monorepo-architecture", "api-routes", "frontend-state", "queues", "rate-limits", "migrations", "seeds", "search", "uploads", "webhooks", "i18n", "styling", "forms", "routing", "caching", "logging", "metrics", "tracing", "feature-flags", "billing", "notifications", "sessions-legacy", "cli", "docs-process", "worktrees", "release-train", "ports", "env", "secrets", "audit-log", "soft-delete", "inquiries", "tags", "owners", "projects", "kcp", "archive-sync", "atlas", "gloss", "field-map"].map(esc).join(" · ")}</p></details></section>
       <section><h4>Cost</h4><p><b>46.4k tokens</b> (in 8.1k · out 2.3k · cached 36k) · <b>0.21%</b> of the 5-hour window · chorus 0.10% of it · ${esc(tv.total)}</p></section></div>`;
   }
   function turnViewHTML() {

@@ -1,9 +1,7 @@
 // What inixiative is made of and how the pieces relate: the one source every map view draws from.
 // Edges are facts, checked on 2026-11-02 against each repo's origin/main (package.json dependencies and
 // peer dependencies) and, for runtime relations, the decisions in ~/code/inixiative/CLAUDE.md.
-// prisma-map's map shape is read by json-rules (FieldMap) and permissions (schemaMap); Aron (11-02):
-// prisma-map is the base of the stack. json-rules and permissions read its map shape rather than importing it,
-// so those two edges are structural. config is every package's toolchain (a devDependency).
+// Dotted edges show which libraries read the field map. config is the shared toolchain.
 
 export type Tier = "building-blocks" | "developer-experience" | "agentic" | "governance";
 export type Group = "libraries" | "tooling" | "template-tooling" | "template" | "machine" | "hub" | "outside" | "loop" | "governance";
@@ -31,7 +29,7 @@ export type StackEdge = {
   user: string;
   kind: "uses" | "runs";
   signet?: boolean;
-  /** Reads the base's shape without depending on the package (prisma-map's map): drawn as a structural line. */
+  /** Reads the field map: drawn as a structural line. */
   structural?: boolean;
   /** Planned or not built yet: drawn dashed. */
   next?: boolean;
@@ -46,8 +44,8 @@ export const tiers: { id: Tier; label: string; line: string; href: string }[] = 
 ];
 
 export const nodes: StackNode[] = [
-  // Building blocks, in Aron's order: prisma-map at the base.
-  { id: "prisma-map", label: "prisma-map", tier: "building-blocks", group: "libraries", licence: "MIT", line: "Your Prisma schema, readable at runtime", href: "/building-blocks/#prisma-map" },
+  // Building blocks, in Aron's order: field-map at the base.
+  { id: "field-map", label: "field-map", tier: "building-blocks", group: "libraries", licence: "MIT", line: "Your Prisma or JSON schema, readable at runtime", href: "/building-blocks/#field-map" },
   { id: "json-rules", label: "json-rules", tier: "building-blocks", group: "libraries", licence: "MIT", line: "One rule that runs in memory, in Prisma and in SQL", href: "/building-blocks/#json-rules" },
   { id: "permissions", label: "permissions", tier: "building-blocks", group: "libraries", licence: "MIT", line: "RBAC, ABAC and ReBAC on your own records", href: "/building-blocks/#permissions" },
   { id: "transitions", label: "transitions", tier: "building-blocks", group: "libraries", licence: "MIT", line: "Declarative lifecycles", href: "/building-blocks/#transitions" },
@@ -63,7 +61,7 @@ export const nodes: StackNode[] = [
   // Agentic
   { id: "foundry", label: "Foundry", tier: "agentic", group: "machine", licence: "BSL 1.1", state: "progress", line: "The workspace around your agent", href: "/foundry/" },
   { id: "agent", label: "Your agent", tier: "agentic", group: "machine", licence: "none", tone: "shared", line: "Claude Code or Codex, on the subscription you already pay for" },
-  { id: "wardens", label: "Wardens", tier: "agentic", group: "machine", licence: "BSL 1.1", state: "progress", line: "Small agents inside Foundry, each holding one part of what your project knows", href: "/foundry/" },
+  { id: "wardens", label: "Wardens", tier: "agentic", group: "loop", licence: "closed", state: "progress", line: "Hosted agents that each cover one topic in your project docs", href: "/foundry/" },
   { id: "codebase", label: "Your codebase", tier: "agentic", group: "machine", licence: "none", tone: "shared", line: "Your code, and the docs and rules that say how it's done" },
   { id: "agent-session", label: "agent-session", tier: "agentic", group: "machine", licence: "MIT", line: "Runs each Claude Code and Codex session", href: "/agentic/#agent-session" },
   { id: "archive", label: "Archive", tier: "agentic", group: "machine", licence: "MIT", line: "Keeps every agent session", href: "/agentic/#archive" },
@@ -86,21 +84,21 @@ const byLabel = (id: string) => (id === "ci-rules" ? "CI rules" : id);
 
 export const edges: StackEdge[] = [
   // Building blocks
-  { base: "prisma-map", user: "json-rules", kind: "uses", structural: true, why: "json-rules reads the field map prisma-map produces" },
-  { base: "prisma-map", user: "permissions", kind: "uses", structural: true, why: "permissions walks your data through the map prisma-map produces" },
+  { base: "field-map", user: "json-rules", kind: "uses", structural: true, why: "json-rules uses field-map to read your schema" },
+  { base: "field-map", user: "permissions", kind: "uses", structural: true, why: "permissions uses field-map to follow relationships between records" },
   { base: "json-rules", user: "permissions", kind: "uses", why: "permission rules are json-rules" },
   { base: "json-rules", user: "transitions", kind: "uses", why: "transition guards are json-rules" },
   { base: "permissions", user: "transitions", kind: "uses", why: "a transition is checked by permissions" },
   { base: "json-rules", user: "rules-builder", kind: "uses", why: "rules-builder builds json-rules conditions" },
   { base: "json-rules", user: "atlas", kind: "uses", why: "atlas checks its annotations with json-rules" },
-  { base: "prisma-map", user: "template", kind: "uses", why: "template uses prisma-map" },
+  { base: "field-map", user: "template", kind: "uses", why: "template uses field-map" },
   { base: "json-rules", user: "template", kind: "uses", why: "template uses json-rules" },
   { base: "permissions", user: "template", kind: "uses", why: "template uses permissions" },
   { base: "rules-builder", user: "template", kind: "uses", why: "template uses rules-builder" },
   { base: "atlas", user: "template", kind: "uses", why: "template uses atlas" },
   { base: "config", user: "template", kind: "uses", why: "template uses config" },
   ...["worktrees", "init", "ci-rules"].map((base): StackEdge => ({ base, user: "template", kind: "uses", why: `${byLabel(base)} comes with template` })),
-  ...["prisma-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss"].map(
+  ...["field-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss"].map(
     (user): StackEdge => ({ base: "config", user, kind: "uses", why: `${user} builds with config` }),
   ),
   { base: "transitions", user: "template", kind: "uses", next: true, why: "template moves onto transitions next" },
@@ -129,7 +127,7 @@ export const edges: StackEdge[] = [
   { base: "config", user: "foundry", kind: "uses", why: "Foundry uses config" },
   { base: "permissions", user: "kingdom", kind: "uses", why: "Kingdom decides access with permissions" },
   { base: "json-rules", user: "kingdom", kind: "uses", why: "Kingdom uses json-rules" },
-  { base: "prisma-map", user: "kingdom", kind: "uses", why: "Kingdom uses prisma-map" },
+  { base: "field-map", user: "kingdom", kind: "uses", why: "Kingdom uses field-map" },
   { base: "rules-builder", user: "kingdom", kind: "uses", why: "Kingdom uses rules-builder" },
 
   // How they run
@@ -148,7 +146,6 @@ export const edges: StackEdge[] = [
   { base: "wardens", user: "agent", kind: "runs", why: "Wardens notice what a request touches and remind your agent of what your project already has, and where it's written down; your agent decides what to use" },
   { base: "archive", user: "oracle", kind: "runs", why: "Oracle reads the sessions Archive keeps" },
   { base: "oracle", user: "wardens", kind: "runs", why: "Oracle checks whether a correction stuck and proposes changes to the docs and Wardens" },
-  { base: "template", user: "wardens", kind: "runs", why: "a codebase built from template comes with its Wardens built and turned on" },
   { base: "whitepaper", user: "project", kind: "runs", why: "the whitepaper explains why; the Inixiative project is the goal" },
   { base: "project", user: "livestock", kind: "runs", why: "Livestock is a product that runs on the Inixiative platform" },
 ];
@@ -156,7 +153,7 @@ export const edges: StackEdge[] = [
 // One label shape on every map and diagram: [tag, short description]. The tag is the repo or package name; for
 // things that are not repos, their own name.
 const labels: Record<string, [string, string]> = {
-  "prisma-map": ["prisma-map", "Data shape"],
+  "field-map": ["field-map", "Data shape"],
   "json-rules": ["json-rules", "Rules"],
   permissions: ["permissions", "Who can do what"],
   transitions: ["transitions", "Lifecycles"],

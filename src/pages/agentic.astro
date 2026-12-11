@@ -5,110 +5,55 @@ import { oracleWaitlist } from "../data/elsewhere";
 ---
 <Base
   signoff
-  title="Agentic: an agent that works like you do · inixiative"
-  description="Oracle makes your coding agent better on your project, Foundry is the workspace where that reaches your agent, and Kingdom holds your accounts and hands out revocable passes."
+  title="Agentic: agents that learn how you work · inixiative"
+  description="Run Claude Code and Codex in Foundry, manage access in Kingdom and improve project guidance with Oracle."
   domain="agentic"
   current="agentic"
 >
   <section class="hero">
     <span class="eyebrow"><span class="status-dot" data-live></span>Agentic</span>
-    <h1 class="display-1">An agent that works like you do.</h1>
-    <p class="subhead">Giving your work a voice.</p>
+    <h1 class="display-1">Agents that learn how you work.</h1>
     <p class="lede">
-      The <a class="text-link" href="/building-blocks/">building blocks</a> answer problems that keep coming
-      back. Coding agents ignore those answers and write their own.
+      A coding agent built a second sign-in system in a project that already had one.
+      We built Foundry to help agents use the <a class="text-link" href="/building-blocks/">building blocks</a>{" "}
+      our team had already written.
     </p>
-    <div class="text">
-      <p>
-        In a project that already had a sign-in system, an agent built a second one beside it. Agents
-        rewrite small tools the project already has, and the same correction has to be given again and
-        again. If agents used the template as written, Foundry wouldn't need to exist.
-      </p>
-      <p>
-        Every new conversation with an agent starts half-amnesiac, so you explain how you work, what you
-        decided and what you like all over again. These tools carry what you've already decided into every
-        conversation, and let you decide who and what can reach your work.
-      </p>
-    </div>
     <p class="byline">Aron Greenspan</p>
-    <p class="meta"><a class="text-link" href="/agentic/technical/">Technical details</a>
-    </p>
-  </section>
-
-  <section class="section anchor-target" id="oracle">
-    <div class="card feature" data-raised>
-      <div class="text">
-        <span class="eyebrow"><span class="status-dot"></span>Oracle</span>
-        <h2 class="display-3">Your agents stop making the same mistake.</h2>
-        <p>
-          Oracle figures out how to make your agent better on your project, from your own past work, and checks
-          that it worked.
-        </p>
-        <p>
-          It tests each change to your docs and Wardens on work you already merged, with what you merged as the
-          answer key, and keeps only the changes that hold.
-        </p>
-        <div class="tags">
-          <span class="tag">Closed source</span>
-          <span class="tag" data-tone="progress">Waitlist</span>
-        </div>
-        <div class="actions">
-          <a class="button" href={oracleWaitlist}>Join the Oracle waitlist</a>
-          <a class="button button-secondary" href="/oracle/">More on Oracle</a>
-        </div>
-      </div>
+    <div class="actions">
+      <a class="button" href="/foundry/demo/">Try the Foundry demo</a>
+      <a class="text-link" href="/agentic/technical/">Technical details</a>
     </div>
   </section>
 
-  <section class="section anchor-target" id="foundry">
-    <div class="card feature" data-raised>
-      <div class="text">
-        <span class="eyebrow"><span class="status-dot"></span>Foundry</span>
-        <h2 class="display-3">The workspace where it reaches your agent.</h2>
-        <p>
-          Foundry runs on your computer around Claude Code and Codex, on the subscriptions you already pay for,
-          or inside agent apps such as Paseo and T3 Code.
-        </p>
-        <p>
-          Small agents called Wardens each hold one part of what your project knows, and remind your agent of it
-          when your request touches that part. When Oracle changes a doc or a Warden, Foundry carries the change
-          into your next session.
-        </p>
-        <div class="tags">
-          <span class="tag" data-tone="open">Free to use today</span>
-          <span class="tag" data-tone="open">Source-available · BSL 1.1</span>
+  <section class="section" data-compact aria-label="Agentic tools">
+    <div class="card-grid">
+      <article class="card anchor-target" id="foundry">
+        <span class="eyebrow">Foundry · Free to use</span>
+        <h2 class="display-3">The voice of your project.</h2>
+        <p>Run Claude Code and Codex on your computer. Give each task its own thread and record corrections as you work.</p>
+        <div class="card-links">
+          <a class="text-link" href="/foundry/">How Foundry works</a>
+          <a class="text-link" href="https://github.com/inixiative/foundry">GitHub</a>
         </div>
-        <div class="actions">
-          <a class="button" href="/foundry/">More on Foundry</a>
-          <a class="button button-secondary" href="/foundry/demo/">Try the demo</a>
-          <a class="button button-secondary" href="https://github.com/inixiative/foundry">GitHub</a>
+      </article>
+      <article class="card anchor-target" id="kingdom">
+        <span class="eyebrow">Kingdom · Hosted</span>
+        <h2 class="display-3">Bring your agent.</h2>
+        <p>Give a teammate’s agent permission to read your GitHub issues. You choose which project it can see and when to revoke access.</p>
+        <div class="card-links">
+          <a class="text-link" href="/kingdom/">How access works</a>
+          <a class="text-link" href="https://kingdom.inixiative.com">Open Kingdom</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section anchor-target" id="kingdom">
-    <div class="card feature" data-raised>
-      <div class="text">
-        <span class="eyebrow"><span class="status-dot"></span>Kingdom</span>
-        <h2 class="display-3">Your accounts, and who may use them.</h2>
-        <p>
-          Kingdom holds the accounts you connect, such as GitHub, Slack and Linear, and your AI logins, across
-          every team you're in.
-        </p>
-        <p>
-          It hands out Signets: passes with exactly the operations you choose, revocable at once. Teammates,
-          their agents and your other machines work in your accounts without holding a key.
-        </p>
-        <div class="tags">
-          <span class="tag">Hosted · closed source</span>
-          <span class="tag" data-tone="progress">Some parts in progress</span>
+      </article>
+      <article class="card anchor-target" id="oracle">
+        <span class="eyebrow">Oracle · Beta</span>
+        <h2 class="display-3">Make corrections stick.</h2>
+        <p>Oracle finds the corrections you keep making and tests better instructions against your past work.</p>
+        <div class="card-links">
+          <a class="text-link" href="/oracle/">See the early results</a>
+          <a class="text-link" href={oracleWaitlist}>Join the beta waitlist</a>
         </div>
-        <div class="actions">
-          <a class="button" href="/kingdom/">More on Kingdom</a>
-          <a class="button button-secondary" href="https://kingdom.inixiative.com">Open Kingdom</a>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -117,9 +62,9 @@ import { oracleWaitlist } from "../data/elsewhere";
       <span class="eyebrow" data-quiet>How it works</span>
       <h2>Your machine does the work, and Kingdom holds the credentials.</h2>
       <p class="lede">
-        Your agent runs inside Foundry on your computer, on your own subscriptions. Steps 1 to 3 follow one
-        request; 4 and 5 are how it learns. Anything that crosses to a teammate or a provider goes through Kingdom, on a Signet the
-        owner can take back.
+        Follow one request through Foundry. On projects with hosted reminders, small agents called
+        Wardens check your request against your docs. Each covers one topic and reminds your agent
+        what already exists. Your agent decides what to use.
       </p>
     </div>
     <StackMap view="foundry-kingdom" />
