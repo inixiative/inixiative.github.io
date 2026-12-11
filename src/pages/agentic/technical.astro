@@ -13,8 +13,8 @@ const items: Item[] = [
       "Runs as a launchd agent on macOS; the viewer is at http://localhost:4500. Install with bunx @inixiative/foundry-acp setup.",
       "Threads run on the Claude Code and Codex logins already on the machine, through @inixiative/agent-session. No API key is needed.",
       "foundry-acp is a stdio ACP adapter, so Paseo and T3 Code can drive the daemon.",
-      "Wardens are built from the repo's docs, one per topic. Each turn, every Warden is asked whether the request touches its topic and, if so, names the existing thing and the doc section where it's written. They never block. They are off on a fresh install. Turn them on per project with \"chorus\": { \"enabled\": true } in the repo's .foundry/project.json, or with the project's Chorus switch in Foundry's settings.",
-      "/feedback records a correction with its context; foundry repeats lists the corrections you keep giving.",
+      "Hosted Wardens check your request against project docs by topic. The local install alone runs without reminders.",
+      "/feedback <text> records a correction with its context for review in the feedback inbox.",
       "The app is BSL 1.1: any use except offering it to third parties as a commercial product or service, internal use at work included. It becomes MIT on 2030-04-06.",
     ],
     links: [

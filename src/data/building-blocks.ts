@@ -1,6 +1,6 @@
 // The building blocks and developer experience, read by /building-blocks (plain) and
 // /building-blocks/technical (specifics). Two groups (Aron, 2026-11-02): building blocks ship in
-// your product, in dependency order from the bottom up (prisma-map → json-rules → permissions →
+// your product, in dependency order from the bottom up (field-map → json-rules → permissions →
 // transitions → rules-builder); developer experience never ships in your product.
 
 export type Piece = {
@@ -26,14 +26,14 @@ const tdoc = (file: string) => `https://github.com/inixiative/template/blob/main
 
 export const packages: Piece[] = [
   {
-    name: "prisma-map",
+    name: "field-map",
     plain: "Lets the other pieces read how your data is shaped while the app runs.",
-    line: "Your Prisma schema, readable at runtime.",
+    line: "Your Prisma or JSON schema, readable at runtime.",
     points: [
-      "buildPrismaMapV6 and buildPrismaMapV7 read models, fields, relations, foreign-key direction and enums from a generated Prisma client.",
-      "getRelations, relationForeignKey, getColumns and pickColumns let rules and permissions walk your data graph without reaching into Prisma's internals.",
+      "readPrismaClientV6 and readPrismaClientV7 read a generated Prisma client. fieldMapFromJsonSchema converts a JSON Schema to the same format.",
+      "relationsOf, relationForeignKey, columnsOf and pickColumns let rules and permissions walk your data graph without reaching into Prisma's internals.",
     ],
-    links: pkgLinks("prisma-map"),
+    links: pkgLinks("field-map"),
   },
   {
     name: "json-rules",
@@ -54,7 +54,7 @@ export const packages: Piece[] = [
       "No separate tuple store to keep in sync. createRebacCheck decides on the rows you already have, walked through the schema map you pass; createHydrator loads them through your own load function.",
       "Entitlements and delegates: a grant is checked again against whoever granted it, every time it is used. You can only hand on what you could do yourself.",
       "Rules are json-rules, down to a rule a tenant writes on one record.",
-      "A small core you can read. Its runtime dependencies are json-rules and lodash-es.",
+      "A small core you can read. Its runtime dependencies are field-map, json-rules and lodash-es.",
     ],
     links: pkgLinks("permissions"),
   },
@@ -175,8 +175,8 @@ export const templateTechnical: { title: string; body: string; href: string }[] 
 /** How the building blocks compose, bottom up: each reads the one beneath it (/building-blocks, "How they fit together"). */
 export const composition: { name: string; does: string; href?: string }[] = [
   {
-    name: "prisma-map describes your data.",
-    does: "It reads the Prisma client you already generate and lists each model, its fields, how records relate and which side holds the foreign key. Every piece after it reads this map instead of guessing at your schema.",
+    name: "field-map describes your data.",
+    does: "It lists the fields on each record and how records relate. The rules engine and permissions library read the same map.",
   },
   {
     name: "json-rules writes rules over that data.",
@@ -197,7 +197,7 @@ export const composition: { name: string; does: string; href?: string }[] = [
   },
   {
     name: "template puts them in one SaaS app you own.",
-    does: "Template uses prisma-map, json-rules, permissions and rules-builder for its data, its rules and who can do what, alongside sign-in, organizations, background jobs, email and the admin screens. Transitions works beside it and is not wired into template yet.",
+    does: "Template uses field-map, json-rules, permissions and rules-builder for its data, its rules and who can do what, alongside sign-in, organizations, background jobs, email and the admin screens. Transitions works beside it and is not wired into template yet.",
   },
 ];
 

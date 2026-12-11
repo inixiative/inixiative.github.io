@@ -39,12 +39,14 @@ const github = "https://github.com/inixiative/.github/blob/main/VOCABULARY.md";
           return r.text();
         })
         .then(function (md) {
-          el.innerHTML = marked.parse(md, { gfm: true });
+          var article = document.createElement("template");
+          article.innerHTML = marked.parse(md, { gfm: true });
           // The file's own diagram (the ASCII block, or the image that replaces it on GitHub) is drawn above.
-          var art = [].slice.call(el.querySelectorAll("pre, picture, img")).find(function (n) {
+          var art = [].slice.call(article.content.querySelectorAll("pre, picture, img")).find(function (n) {
             return /─▶|vocabulary-map/.test(n.textContent + " " + (n.getAttribute("src") || "") + n.innerHTML);
           });
           if (art) (art.closest("picture") || art).remove();
+          el.replaceChildren(article.content);
           // GitHub-style ids, so #anchors match the file on GitHub.
           var used = {};
           [].slice.call(el.querySelectorAll("h1, h2, h3, h4")).forEach(function (h) {
@@ -55,7 +57,7 @@ const github = "https://github.com/inixiative/.github/blob/main/VOCABULARY.md";
           });
           // Point each block on the map at its entry.
           var find = {
-            "prisma-map": /prisma-map/i, "json-rules": /rule logic/i, permissions: /permissions: who|@inixiative\/permissions/i,
+            "field-map": /field-map/i, "json-rules": /rule logic/i, permissions: /permissions: who|@inixiative\/permissions/i,
             transitions: /transitions: guarded|@inixiative\/transitions/i, "rules-builder": /builders/i,
             atlas: /^atlas/i, gloss: /^gloss/i, config: /^config/i, template: /the template/i,
           };

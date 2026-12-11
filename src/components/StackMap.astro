@@ -48,20 +48,20 @@ const stacks: Record<View, Stack> = {
     { key: "agentic", label: "Agentic", tone: "lime", ids: ["foundry", "kingdom", "signet", "archive", "agent-session", "kcp", "oracle", "bench", "artifactory"] },
     { key: "developer-experience", label: "Developer experience", tone: "teal", ids: ["atlas", "gloss", "config", "worktrees", "init", "ci-rules"], note: "Beside the stack: tools that help you work" },
     { key: "template", label: "Template", tone: "amber", ids: ["template"], note: "The whole SaaS app, resting on the building blocks" },
-    { key: "building-blocks", label: "Building blocks", tone: "amber", ids: ["rules-builder", "transitions", "permissions", "json-rules", "prisma-map"], note: "prisma-map at the base" },
+    { key: "building-blocks", label: "Building blocks", tone: "amber", ids: ["rules-builder", "transitions", "permissions", "json-rules", "field-map"], note: "field-map at the base" },
   ],
   blocks: [
-    { key: "libraries", label: "The libraries", tone: "amber", ids: ["template", "rules-builder", "transitions", "permissions", "json-rules", "prisma-map"], note: "template on top, prisma-map at the base" },
+    { key: "libraries", label: "The libraries", tone: "amber", ids: ["template", "rules-builder", "transitions", "permissions", "json-rules", "field-map"], note: "template on top, field-map at the base" },
     { key: "dx", label: "Developer experience", tone: "teal", ids: ["atlas", "gloss", "worktrees", "init", "ci-rules", "config"], note: "config is the toolchain under every package" },
   ],
   vocabulary: [
-    { key: "libraries", label: "The libraries", tone: "amber", ids: ["template", "rules-builder", "transitions", "permissions", "json-rules", "prisma-map"], note: "template on top, prisma-map at the base" },
+    { key: "libraries", label: "The libraries", tone: "amber", ids: ["template", "rules-builder", "transitions", "permissions", "json-rules", "field-map"], note: "template on top, field-map at the base" },
     { key: "dx", label: "Developer experience", tone: "teal", ids: ["atlas", "gloss", "worktrees", "init", "ci-rules", "config"], note: "config is the toolchain under every package" },
   ],
   "foundry-kingdom": [
-    { key: "machine", label: "On your machine", tone: "lime", ids: ["foundry", "agent", "wardens", "codebase", "template", "archive", "kcp"], note: "Your agent runs inside Foundry, on your own subscription" },
-    { key: "loop", label: "Learning from corrections", tone: "slate", ids: ["oracle"] },
-    { key: "hosted", label: "Hosted", tone: "slate", ids: ["kingdom", "signet", "integrations", "teammates", "artifactory"], note: "Anything that uses your accounts goes through a Signet" },
+    { key: "request", label: "One request", tone: "lime", ids: ["foundry", "agent", "wardens", "codebase"], note: "Your agent runs on your machine. Wardens provide hosted reminders." },
+    { key: "loop", label: "Learning from corrections", tone: "slate", ids: ["archive", "oracle"] },
+    { key: "access", label: "Access through Kingdom", tone: "slate", ids: ["kingdom", "signet", "kcp", "integrations", "teammates", "artifactory"] },
   ],
   agentic: [
     { key: "loop", label: "Measuring", tone: "lime", ids: ["oracle", "bench"] },
@@ -84,12 +84,12 @@ const stack = stacks[view].filter((g) => !focusTiers || focusTiers.includes(g.ke
 }));
 
 const keyText = view === "foundry-kingdom"
-  ? "How to read the map: colour shows which part a piece belongs to (lime for Foundry and the agentic tools, blue for what is yours: your agent, your codebase, your accounts and the people you work with, pink for the Signet, charcoal for closed source, amber for template, a building block). " +
+  ? "How to read the map: colour shows which part a piece belongs to (lime for Foundry and the agentic tools, blue for what is yours: your agent, your codebase, your accounts and the people you work with, pink for the Signet, charcoal for closed source). " +
     "Fill shows status: a solid block is done, a block in scaffolding is under construction, a dashed outline is planned. " +
     "Lines show the relation: a lime line works with, a pink line goes through a Signet, a scaffold-dashed line is under construction, a long-dashed grey line reaches a planned piece. Steps 1 to 3 follow one request; 4 and 5 are how the setup learns from it."
   : "How to read the map: colour shows which part a piece belongs to (amber building blocks, teal developer experience, lime agentic, blue outside your machine, violet governance; charcoal marks closed source and pink marks a connection that goes through a Signet). " +
   "Fill shows status: a solid block is done, a block in scaffolding is under construction, a dashed outline is planned. " +
-  "Lines show the relation: solid builds on or runs with, dotted reads prisma-map's map, pink goes through a Signet, a scaffold-dashed line is under construction (on the technical graph: what template will adopt), a long-dashed grey line reaches a planned piece.";
+  "Lines show the relation: solid builds on or runs with, dotted reads field-map's map, pink goes through a Signet, a scaffold-dashed line is under construction (on the technical graph: what template will adopt), a long-dashed grey line reaches a planned piece.";
 const readoutHint = view === "foundry-kingdom" ? "Steps 1 to 3 follow one request; 4 and 5 are how it learns. Hover or focus a piece to light what it works with." : view === "whole" ? "Hover or focus any piece to light what it builds on and what builds on it." : "Hover or focus a piece to light what it builds on and what builds on it.";
 void tiers;
 void edges;

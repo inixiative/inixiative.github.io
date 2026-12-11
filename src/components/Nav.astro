@@ -12,17 +12,22 @@ const links = [
 ---
 <header class="shell site-header">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="/"><Mark /></a>
+    <a class="brand" href="/"><Mark /><span aria-hidden="true">inixiative</span></a>
     <ul class="nav-links">
       {links.map((link) => (
         <li><a href={link.href} aria-current={current === link.key ? "page" : undefined}>{link.label}</a></li>
       ))}
     </ul>
+    <button type="button" popovertarget="sections" class="menu-toggle">Menu <span aria-hidden="true">☰</span></button>
     <a class="button button-secondary" data-size="small" href="https://github.com/inixiative">GitHub</a>
   </nav>
-  <ul class="nav-links-compact">
+  <ul class="nav-links-compact" id="sections" popover="auto" aria-label="Sections">
     {links.map((link) => (
       <li><a href={link.href} aria-current={current === link.key ? "page" : undefined}>{link.label}</a></li>
     ))}
   </ul>
 </header>
+<script>
+  const sections = document.querySelector<HTMLElement>("#sections");
+  sections?.addEventListener("click", () => sections.hidePopover());
+</script>

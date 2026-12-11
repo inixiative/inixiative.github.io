@@ -5,25 +5,16 @@ const essay = `${substack}/p/the-real-problem-with-ai-coding-isnt`;
 const demo = "/foundry/demo/";
 const art = "/foundry/art";
 
-/** Working in Foundry, from install to the correction that sticks. */
 const foundryFlow = [
   { step: "Install it beside the agent you use.", detail: "One command installs the daemon. You work in Foundry's own window, or keep working in an agent app such as Paseo or T3 Code. Until you turn something on, your messages reach Claude Code or Codex exactly as you typed them." },
-  { step: "Turn on the Wardens for a project.", detail: "Wardens come from the project's own docs, one small expert per topic. Repos started from template come with theirs built; building them for any repo is in progress." },
   { step: "Give each task its own thread.", detail: "Each thread runs on the worker you pick, Claude Code or Codex with the model and effort you choose, on your own logins. A thread can move to another worker partway through and carries on from its record. Subagents show up as threads under the one that started them." },
-  { step: "Correct the agent once.", detail: "/feedback records a correction with what was happening at the time, so it can go into the docs every later session reads." },
-  { step: "See what you keep repeating.", detail: "Every session is kept in Archive on your machine, and foundry repeats lists the corrections you give again and again." },
-];
-const foundryEnables = [
-  "Stop re-explaining your conventions at the start of every session.",
-  "Run every agent subscription you pay for from one place, a thread at a time.",
-  "Keep a full record of what your agents did, on your own machine.",
-  "See which corrections stuck and which keep coming back.",
+  { step: "Record a correction.", detail: "Use /feedback to save what you told the agent alongside the work it was doing. Review the correction in your feedback inbox." },
 ];
 ---
 <Base
   signoff
   title="Foundry: the voice of your project · inixiative"
-  description="Foundry is the workspace around your agent. What you've already decided reaches every session, on the Claude Code and Codex subscriptions you already pay for."
+  description="Foundry is the workspace around your agent. Run Claude Code and Codex in separate threads and record feedback as you work."
   domain="agentic"
   current="agentic"
 >
@@ -33,11 +24,12 @@ const foundryEnables = [
     <h1 class="display-1">Stop repeating yourself to Claude.</h1>
     <p class="subhead">The voice of your project.</p>
     <p class="lede">
-      Coding agents keep writing their own versions of what your codebase already has. Foundry is the workspace around your agent: Claude Code and Codex, and agent apps such as Paseo
-      and T3 Code that speak the Agent Client Protocol (ACP). What you've already decided reaches every session.
+      Run Claude Code and Codex in one local workspace. Give each task a thread and record
+      corrections while the work is in front of you. You can also use Foundry from apps such as
+      Paseo and T3 Code over the Agent Client Protocol (ACP).
     </p>
     <div class="actions">
-      <a class="button" href="https://github.com/inixiative/foundry">Foundry on GitHub</a>
+      <a class="button" href="#install">Install Foundry</a>
       <a class="button button-secondary" href={demo}>Try the demo</a>
       <a class="text-link substack-link" href={essay}>
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d={substackPath} /></svg>
@@ -64,21 +56,16 @@ const foundryEnables = [
         <span class="eyebrow" data-quiet>The problem</span>
         <h2 class="display-3">Every session starts half-amnesiac.</h2>
         <p>
-          You pay a re-alignment tax: you explain your conventions, your past decisions and your taste
-          again. The model is outside your control, and so is the harness it runs in.
-        </p>
-        <p>
-          Your docs, your rules and your <code>CLAUDE.md</code> are the one layer you control.
-          Foundry is a tool for controlling it.
+          You told the agent to use the sign-in system your team already built.
+          Start a new conversation and you may have to explain the same decision again.
         </p>
       </div>
       <div class="text">
         <span class="eyebrow" data-quiet>The bet</span>
-        <h2 class="display-3">Told the right thing, the agent does what you want.</h2>
+        <h2 class="display-3">A reminder before the agent plans.</h2>
         <p>
-          The bet is that your corrections compile into docs that tell it automatically. In early runs, when
-          Aron's corrections reached the agent before it planned, the plans came out right. Oracle runs the
-          loop that tunes those docs.
+          We’re testing <a href="/oracle/">whether a reminder changes the plan</a>{" "}
+          when it includes both the correction and the reason behind it.
         </p>
         <p>
           The longer version is the essay{" "}<a class="substack-link" href={essay}><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d={substackPath} /></svg>The Real Problem With AI Coding Isn't Capability. It's Alignment.</a>
@@ -96,12 +83,10 @@ const foundryEnables = [
       <li class="pitch">
         <h3>Stop repeating yourself to Claude.</h3>
         <p>
-          What you've already decided reaches every session. Foundry splits what your project knows across
-          small agents called Wardens, each holding one part. When your request touches a Warden's part, it
-          reminds your agent what already exists and where it's written down. Wardens never block; your
-          agent decides what to use.
+          Type <code>/feedback</code> with a correction to save it for review.
+          On projects with hosted reminders, small agents called Wardens use your docs to remind
+          your agent of past decisions. A fresh install does not include hosted reminders.
         </p>
-        <p>Wardens are built from your repo's docs, one per topic. They are off on a fresh install. Turn them on per project with <code>"chorus": {"{"} "enabled": true {"}"}</code> in the repo's <code>.foundry/project.json</code>, or with the project's Chorus switch in Foundry's settings. Repos built from template ship with their Wardens built and turned on.</p>
         <a class="text-link" href={`${demo}?pitch=repeat`}>Watch it in the demo</a>
       </li>
       <li class="pitch">
@@ -154,9 +139,8 @@ const foundryEnables = [
         <span class="eyebrow" data-quiet>How Wardens work</span>
         <h2>Each Warden holds one part of what your project knows.</h2>
         <p class="lede">
-          Foundry splits your docs and code by topic and gives each topic to one Warden. A Warden speaks up only
-          when your request touches its topic, and makes sure your agent is reminded of it. Repos started from
-          template come with their Wardens built. Building them for any repo is in progress.
+          One Warden might cover sign-in. When you ask your agent to add a login method,
+          that Warden can remind it where your team documented the existing system.
         </p>
       </div>
       <figure class="art art-portrait">
@@ -182,23 +166,18 @@ const foundryEnables = [
   <section class="section anchor-target" id="foundry-flow">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>Working in Foundry</span>
-      <h2>From install to a correction that sticks.</h2>
-      <p class="lede">The rest of working in Foundry, in the order you meet it.</p>
+      <h2>From installation to your first correction.</h2>
     </div>
     <ol class="steps">
       {foundryFlow.map((s) => <li><strong>{s.step}</strong> {s.detail}</li>)}
     </ol>
-    <div class="text">
-      <h3>What it lets you do</h3>
-      <ul>{foundryEnables.map((item) => <li>{item}</li>)}</ul>
-    </div>
   </section>
 
   <section class="section">
     <div class="split">
       <div class="text">
         <span class="eyebrow" data-quiet>Runs on your subscription</span>
-        <h2 class="display-3">It runs on your subscriptions, with no API key.</h2>
+        <h2 class="display-3">Use your existing subscription.</h2>
         <p>
           Foundry runs on your machine and uses the Claude Code and Codex logins you already have.
           Every session runs in the real harness, on your own subscription. Kingdom can hold those logins
@@ -232,7 +211,7 @@ const foundryEnables = [
   </section>
 
   <section class="section">
-    <div class="section-heading">
+    <div class="section-heading" id="install">
       <span class="eyebrow" data-quiet>Run it</span>
       <h2>Install it with one command.</h2>
       <p>
@@ -244,7 +223,7 @@ const foundryEnables = [
     <pre class="code"><span class="prompt">$ </span>bunx @inixiative/foundry-acp setup</pre>
     <p>
       This installs Foundry and <code>foundry-acp</code>, runs the daemon, prints the settings for Paseo and
-      T3 Code, and ends with <code>foundry repeats</code>. Then open <code>http://localhost:4500</code>.
+      T3 Code. Then open <code>http://localhost:4500</code>.
     </p>
     <p>From source:</p>
     <pre class="code"><span class="prompt">$ </span>git clone https://github.com/inixiative/foundry.git

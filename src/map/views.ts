@@ -1,5 +1,5 @@
 // The four views of one map. "whole": the three tiers as an exploded stack of plates (homepage).
-// "blocks": the libraries' dependency graph, prisma-map at the base (/building-blocks).
+// "blocks": the libraries' dependency graph, field-map at the base (/building-blocks).
 // "vocabulary": the same graph, each block linked to its glossary entry (/vocabulary, and VOCABULARY.md).
 // "agentic": how the agentic tools run together, and what they are built on (/agentic).
 import { byId, edges as allEdges, type StackEdge, type StackNode } from "../data/stack";
@@ -115,20 +115,20 @@ const at = (p: Place) => {
 
 const groupLabel = (x: number, y: number, s: string, c = "group-label", a: "start" | "middle" | "end" = "start"): Prim => ({ t: "text", x, y, s, c, a });
 
-/* The libraries, prisma-map at the base. Shared by "blocks" and "vocabulary". */
+/* The libraries, field-map at the base. Shared by "blocks" and "vocabulary". */
 const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
   const vocab = view === "vocabulary";
-  const ids = ["prisma-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss", "worktrees", "init", "ci-rules", "config", "template"];
+  const ids = ["field-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss", "worktrees", "init", "ci-rules", "config", "template"];
   const es = allEdges.filter((e) => ids.includes(e.base) && ids.includes(e.user));
   const ROW = 122;
   const H = 62;
-  const y0 = 4 * ROW + 40; // prisma-map's top
+  const y0 = 4 * ROW + 40; // field-map's top
   const rowY = (r: number) => y0 - r * ROW;
   // On /vocabulary the glossary renders in the browser, so the page script points each block at its entry.
   const v = (_anchor: string) => "#content";
   const lines: Record<string, string> = vocab
     ? {
-        "prisma-map": "The schema the stack is written against",
+        "field-map": "The schema the stack is written against",
         "json-rules": "Rule logic, lenses and sources; check, or compile to Prisma and SQL",
         permissions: "Who can do what, decided with json-rules",
         transitions: "On json-rules and permissions",
@@ -140,7 +140,7 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
       }
     : {};
   const P: Record<string, Place> = {
-    "prisma-map": { id: "prisma-map", x: 0, y: rowY(0), w: 720 },
+    "field-map": { id: "field-map", x: 0, y: rowY(0), w: 720 },
     "json-rules": { id: "json-rules", x: 96, y: rowY(1), w: 624 },
     permissions: { id: "permissions", x: 96, y: rowY(2), w: 300 },
     "rules-builder": { id: "rules-builder", x: 476, y: rowY(2), w: 244 },
@@ -161,14 +161,14 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
   const tplBottom = P.template.y + 92;
   const gap = (r: number) => rowY(r) - (ROW - H) / 2; // the middle of the gap above row r-1
   const E: SceneEdge[] = [
-    edgeOf("prisma-map", "json-rules", "uses", route([A["prisma-map"].top(420), A["json-rules"].bottom(324)])),
-    edgeOf("prisma-map", "permissions", "uses", route([A["prisma-map"].top(52), [52, gap(1)], [150, gap(1)], A.permissions.bottom(54)])),
+    edgeOf("field-map", "json-rules", "uses", route([A["field-map"].top(420), A["json-rules"].bottom(324)])),
+    edgeOf("field-map", "permissions", "uses", route([A["field-map"].top(52), [52, gap(1)], [150, gap(1)], A.permissions.bottom(54)])),
     edgeOf("json-rules", "permissions", "uses", route([A["json-rules"].top(170), A.permissions.bottom(170)])),
     edgeOf("json-rules", "rules-builder", "uses", route([A["json-rules"].top(500), A["rules-builder"].bottom(120)])),
     edgeOf("json-rules", "transitions", "uses", route([A["json-rules"].top(326), [422, rowY(3) + H / 2], A.transitions.right()])),
     edgeOf("permissions", "transitions", "uses", route([A.permissions.top(186), A.transitions.bottom(126)])),
     edgeOf("json-rules", "atlas", "uses", route([A["json-rules"].top(590), [686, gap(1)], [890, gap(1)], A.atlas.bottom(54)])),
-    edgeOf("prisma-map", "template", "uses", route([A["prisma-map"].top(22), [22, tplBottom]])),
+    edgeOf("field-map", "template", "uses", route([A["field-map"].top(22), [22, tplBottom]])),
     edgeOf("permissions", "template", "uses", route([A.permissions.top(26), [122, tplBottom]])),
     edgeOf("transitions", "template", "uses", route([A.transitions.top(120), [276, tplBottom]])),
     edgeOf("json-rules", "template", "uses", route([A["json-rules"].top(352), [448, tplBottom]])),
@@ -180,7 +180,7 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
       edgeOf(id, "template", "uses", route([[1062, rowY(0) - 2], [1062, rowY(0) - 22], [1114, rowY(0) - 22], [1114, tplBottom]], 8)),
     ),
     // config sits under everything: its edges light up on focus but are not drawn.
-    ...["prisma-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss", "template"].map((u) => edgeOf("config", u, "uses", "")),
+    ...["field-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss", "template"].map((u) => edgeOf("config", u, "uses", "")),
   ];
   const bottom = P.config.y + 46;
   const back: Prim[] = [
@@ -195,10 +195,10 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
     view,
     title: vocab ? "How the libraries fit" : "How the building blocks fit together",
     desc:
-      "prisma-map is the base: json-rules and permissions read its map. permissions is built on json-rules. " +
+      "field-map is the base: json-rules and permissions read its map. permissions is built on json-rules. " +
       "transitions is built on json-rules and permissions. rules-builder is built on json-rules. " +
       "Developer experience: atlas (uses json-rules), gloss, config (the toolchain under every package), and the worktrees, init and CI rules that come with template. " +
-      "template uses prisma-map, json-rules, permissions, rules-builder, atlas and config, and moves onto transitions and gloss next.",
+      "template uses field-map, json-rules, permissions, rules-builder, atlas and config, and moves onto transitions and gloss next.",
     box: [-40, P.template.y - 40, 1200, bottom + 40 - (P.template.y - 40)],
     layers: [
       { c: "backdrop", items: back },
@@ -212,7 +212,7 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
 const agenticScene = (): Scene => {
   const ids = [
     "oracle", "bench", "foundry", "agent-session", "archive", "kcp", "kingdom", "signet",
-    "integrations", "teammates", "artifactory", "prisma-map", "json-rules", "permissions", "rules-builder", "gloss", "config",
+    "integrations", "teammates", "artifactory", "field-map", "json-rules", "permissions", "rules-builder", "gloss", "config",
   ];
   const es = allEdges.filter((e) => ids.includes(e.base) && ids.includes(e.user));
   const H = 66;
@@ -231,7 +231,7 @@ const agenticScene = (): Scene => {
     config: { id: "config", x: 24, y: 610, w: 130, h: 46 },
     gloss: { id: "gloss", x: 172, y: 610, w: 166, h: 46 },
     "json-rules": { id: "json-rules", x: 356, y: 610, w: 120, h: 46 },
-    "prisma-map": { id: "prisma-map", x: 520, y: 610, w: 150, h: 46 },
+    "field-map": { id: "field-map", x: 520, y: 610, w: 150, h: 46 },
     permissions: { id: "permissions", x: 688, y: 610, w: 160, h: 46 },
     "rules-builder": { id: "rules-builder", x: 866, y: 610, w: 170, h: 46 },
   };
@@ -268,7 +268,7 @@ const agenticScene = (): Scene => {
     edgeOf("json-rules", "kingdom", "uses", route([A["json-rules"].top(140), [460, 578], [578, 578], [578, 306]])),
     edgeOf("gloss", "foundry", "uses", route([A.gloss.top(64), [236, 520], [236, 234]])),
     edgeOf("config", "foundry", "uses", route([A.config.top(80), [104, 580], [6, 580], [6, 210], A.foundry.left(60)])),
-    edgeOf("prisma-map", "kingdom", "uses", route([A["prisma-map"].top(110), [630, 520], [588, 520], [588, 306]])),
+    edgeOf("field-map", "kingdom", "uses", route([A["field-map"].top(110), [630, 520], [588, 520], [588, 306]])),
     edgeOf("permissions", "kingdom", "uses", route([A.permissions.top(40), [728, 540], [790, 540], [790, 306]])),
     edgeOf("rules-builder", "kingdom", "uses", route([A["rules-builder"].top(40), [906, 560], [800, 560], [800, 306]])),
   ];
@@ -336,7 +336,7 @@ const plate = (p: PlateSpec): Prim[] => {
 // Hand-drawn marks for each block's top face, in a 24-unit box: what the piece does, at a glance.
 const CREST = "M3 4v15l11 9 11-9V4h-5v6h-4V2h-4v8H8V4Z M10 22V15h8v7";
 const glyphs: Record<string, string> = {
-  "prisma-map": "M4 5 H20 V19 H4 Z M4 10 H20 M4 14.5 H20 M11 5 V19",
+  "field-map": "M4 5 H20 V19 H4 Z M4 10 H20 M4 14.5 H20 M11 5 V19",
   "json-rules": "M9 4 Q6 4 6 7 V10 Q6 12 4 12 Q6 12 6 14 V17 Q6 20 9 20 M15 4 Q18 4 18 7 V10 Q18 12 20 12 Q18 12 18 14 V17 Q18 20 15 20",
   permissions: "M7 11 H17 V19 H7 Z M9 11 V8 Q9 5 12 5 Q15 5 15 8 V11 M12 14 V16",
   transitions: "M4 12 H18 M14 8 L18 12 L14 16 M4 8 V16",
@@ -399,8 +399,6 @@ type IsoPlace = {
   step?: number;
   /** This view's colour for the piece, in place of the data's. */
   tone?: string;
-  /** More blocks of the same piece, as offsets from the first (Wardens are many small agents). */
-  copies?: Pt[];
 };
 
 const half = (p: IsoPlace): [number, number] => {
@@ -423,14 +421,9 @@ const isoNode = (p: IsoPlace, es: StackEdge[]): SceneNode => {
   const [s, sy] = half(p);
   const h = p.h ?? 14;
   const { x, y, z } = p;
-  const prims: Prim[] = [];
-  // Back to front, so nearer blocks of the same piece cover farther ones.
-  const blocks: Pt[] = [[0, 0], ...(p.copies ?? [])].sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
-  for (const [ox, oy] of blocks) {
-    prims.push(...cube(x + ox, y + oy, z, s, sy, h));
-    const mark = onTop(n.id, x + ox, y + oy, z + h, Math.min(s, sy));
-    if (mark) prims.push(mark);
-  }
+  const prims = cube(x, y, z, s, sy, h);
+  const mark = onTop(n.id, x, y, z + h, Math.min(s, sy));
+  if (mark) prims.push(mark);
   const [ax, ay] = iso(x, y, z + h);
   const tone = p.tone ? look(n).replace(/tone-\w+/, `tone-${p.tone}`) : look(n);
   if (p.bare) return { id: n.id, label: n.label, href: n.href, aria: ariaFor(n, es), tier: n.tier, look: tone, prims };
@@ -597,7 +590,7 @@ const wholeScene = (): Scene => {
 
   const places: IsoPlace[] = [
     // The libraries stand on the template plate, from the base up. Tooling beside them.
-    { id: "prisma-map", x: 0.9, y: 4.3, z: 0, h: 10, dx: -26 },
+    { id: "field-map", x: 0.9, y: 4.3, z: 0, h: 10, dx: -26 },
     { id: "json-rules", x: 2.9, y: 4.3, z: 0, h: 18, dy: 16 },
     { id: "permissions", x: 4.9, y: 4.3, z: 0, dx: 18, dy: 14 },
     { id: "transitions", x: 5.2, y: 1.7, z: 0, dx: 34, dy: 10 },
@@ -631,7 +624,7 @@ const wholeScene = (): Scene => {
   const { pl, topOf, beam, trace, placeChips } = isoKit(places);
 
   const baseTraces = [
-    trace("prisma-map", "json-rules", Z.base, "uses"),
+    trace("field-map", "json-rules", Z.base, "uses"),
     trace("json-rules", "permissions", Z.base, "uses"),
     trace("json-rules", "rules-builder", Z.base, "uses", true),
     trace("json-rules", "transitions", Z.base, "uses", true),
@@ -640,7 +633,7 @@ const wholeScene = (): Scene => {
   // The libraries hold the template layer up, each on a post to its underside.
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
   // What template will adopt next (transitions, gloss) is shown only on the technical graph.
-  const posts = ["prisma-map", "json-rules", "permissions", "rules-builder"].map((id) => {
+  const posts = ["field-map", "json-rules", "permissions", "rules-builder"].map((id) => {
     const p = pl[id];
     const [ax, ay] = topOf(id);
     const [bx, by] = iso(clamp(p.x, tpl.x + 0.4, tpl.x + tpl.w - 0.4), clamp(p.y, tpl.y + 0.4, tpl.y + tpl.d - 0.4), Z.template - tpl.t);
@@ -709,7 +702,7 @@ const wholeScene = (): Scene => {
     view: "whole",
     title: "The whole picture",
     desc:
-      "Three tiers. At the base, the template layer: the whole SaaS app, made of the building blocks prisma-map, json-rules, permissions, transitions and rules-builder; beside it, developer experience: atlas, gloss and config, with the worktrees, init and CI rules that come with template. " +
+      "Three tiers. At the base, the template layer: the whole SaaS app, made of the building blocks field-map, json-rules, permissions, transitions and rules-builder; beside it, developer experience: atlas, gloss and config, with the worktrees, init and CI rules that come with template. " +
       "Above them, the agentic tools: Foundry, agent-session, Archive, KCP, Signet, Kingdom (the permission hub), Oracle, bench, and Artifactory (planned). " +
       "At the top, governance: the Inixiative project (planned), a time-series governance platform with tokenization and the goal, which the whitepaper explains and feeds into; Livestock (planned, closed source) sits just above it, a product that uses the platform.",
     box: fitBox(layers),
@@ -728,14 +721,13 @@ const foundryKingdomScene = (): Scene => {
   const spec = (p: PlateSpec): PlateSpec => ({ ...p, x: g(p.x), y: g(p.y), w: g(p.w), d: g(p.d) });
   const machine = spec({ x: 0, y: 0, w: 8, d: 6.2, z: 0, t: 12, c: "plate tone-lime" });
   const hosted = spec({ x: 9.6, y: 0, w: 5.8, d: 6.2, z: 0, t: 12, c: "plate plate-light tone-slate" });
-  const loop = spec({ x: 0.3, y: 0.2, w: 2.6, d: 1.9, z: 210, t: 8, c: "plate plate-light tone-slate" });
-  const F = 16; // Foundry's top: your agent and the Wardens stand on it.
+  const loop = spec({ x: 0.3, y: 0.2, w: 4.6, d: 1.9, z: 210, t: 8, c: "plate plate-light tone-slate" });
+  const F = 16; // Height of the Foundry block.
   const raw: IsoPlace[] = [
     { id: "foundry", x: 3.4, y: 2.7, z: 0, s: 4.4, sd: 3.4, h: F, line: "The workspace around your agent" },
     { id: "agent", x: 3.5, y: 3.2, z: F, s: 0.9, h: 30, step: 1, line: "You ask. Your agent decides." },
-    { id: "wardens", x: 4.7, y: 1.9, z: F, s: 0.5, h: 11, step: 2, line: "Notice what your request touches", copies: [[-1.3, -0.1], [-2.6, 0.2], [-2.7, 1.6], [0.3, 1.5]] },
+    { id: "wardens", x: 3.8, y: 1.15, z: loop.z, s: 0.8, h: 14, step: 2, line: "Hosted reminders from project docs" },
     { id: "codebase", x: 6.9, y: 1.1, z: 0, s: 1.1, h: 26, step: 3, line: "What Wardens remind your agent of" },
-    { id: "template", x: 3.8, y: 5.6, z: 0, s: 0.7, h: 12, line: "Comes with its Wardens built" },
     { id: "archive", x: 1.4, y: 5.4, z: 0, h: 16, step: 4, line: "Keeps every session" },
     { id: "kcp", x: 6.4, y: 5.5, z: 0, s: 0.7, h: 14, line: "Your command-line tools, via Kingdom" },
     { id: "oracle", x: 1.6, y: 1.15, z: loop.z, h: 18, step: 5, line: "Checks fixes stick, proposes changes" },
@@ -751,7 +743,6 @@ const foundryKingdomScene = (): Scene => {
     y: g(p.y),
     s: g(p.s ?? 0.8),
     sd: p.sd === undefined ? undefined : g(p.sd),
-    copies: p.copies?.map(([cx, cy]): Pt => [g(cx), g(cy)]),
   }));
   const ids = places.map((p) => p.id);
   const es = allEdges.filter((e) => ids.includes(e.base) && ids.includes(e.user));
@@ -773,18 +764,12 @@ const foundryKingdomScene = (): Scene => {
     }
     return `M ${ax} ${ay} C ${c1.join(" ")} ${c2.join(" ")} ${bx} ${by}`;
   };
-  const at = (id: string, dx: number, dy: number, z: number) => iso(pl[id].x + g(dx), pl[id].y + g(dy), z);
   const K0 = raw.find((p) => p.id === "kingdom")!;
   const kcp0 = raw.find((p) => p.id === "kcp")!;
   const tm0 = raw.find((p) => p.id === "teammates")!;
   const in0 = raw.find((p) => p.id === "integrations")!;
   const ar0 = raw.find((p) => p.id === "artifactory")!;
 
-  // How a request runs, on your machine: the Wardens reach your agent from all around it.
-  const w = pl.wardens;
-  const spokes = [[0, 0] as Pt, ...(w.copies ?? [])]
-    .map(([ox, oy]) => `M ${iso(w.x + ox, w.y + oy, F + 5).join(" ")} L ${at("agent", 0, 0, F + 14).join(" ")}`)
-    .join(" ");
   const ground = [
     edgeOf("foundry", "archive", "runs", flat([[1.4, 4.4], [1.4, 5.0]], 0)),
     // Kingdom: everything that leaves your machine goes through a Signet.
@@ -799,11 +784,11 @@ const foundryKingdomScene = (): Scene => {
   ];
   const [ox, oy] = footOf("oracle");
   const raised = [
-    edgeOf("codebase", "wardens", "runs", curve(topOf("codebase"), at("wardens", 0.25, 0, F + 11), 0.3), true),
-    edgeOf("template", "wardens", "runs", curve(topOf("template"), at("wardens", -2.7, 1.6, F + 11), 0.3), true),
+    edgeOf("wardens", "agent", "runs", curve(footOf("wardens"), topOf("agent")), true),
+    edgeOf("codebase", "wardens", "runs", curve(topOf("codebase"), footOf("wardens"), 0.3), true),
     // The loop: Archive keeps the session, Oracle checks whether a correction stuck and tunes the Wardens.
     edgeOf("archive", "oracle", "runs", curve(topOf("archive"), [ox - 30, oy + 12], 0.55), true),
-    edgeOf("oracle", "wardens", "runs", curve([ox + 34, oy + 10], at("wardens", -2.6, 0.2, F + 11), -0.4), true),
+    edgeOf("oracle", "wardens", "runs", curve([ox + 34, oy + 10], footOf("wardens"), -0.4), true),
   ];
 
   const machineLabel = plateLabel(machine, "lime", "On your machine", "Your agent, on your own subscription");
@@ -812,7 +797,7 @@ const foundryKingdomScene = (): Scene => {
     { t: "text", x: hx + 24, y: hy - 4, s: "Hosted", c: "tier-label tone-slate" },
     { t: "text", x: hx + 24, y: hy + 14, s: "Kingdom holds the keys", c: "tier-line" },
   ];
-  const loopLabel = plateLabel(loop, "slate", "Learning from corrections", "Closed source");
+  const loopLabel = plateLabel(loop, "slate", "Learning from corrections", "Hosted · Closed source");
   placeChips([...machineLabel, ...hostedLabel, ...loopLabel], ["agent", "wardens", "codebase", "archive", "oracle", "kingdom", "foundry"], {
     own: ["foundry", "codebase", "kingdom", "kcp", "signet"],
     lines,
@@ -823,21 +808,20 @@ const foundryKingdomScene = (): Scene => {
     { c: "tier", tier: "agentic", items: [...plate(machine), ...machineLabel] },
     { c: "edges", items: ground.map((edge) => ({ edge })) },
     { c: "nodes", tier: "hosted", items: ["integrations", "signet", "kingdom", "artifactory", "teammates"].map(node) },
-    { c: "nodes", tier: "agentic", items: ["codebase", "foundry", "template", "kcp", "archive"].map(node) },
-    { c: "edges", items: [{ edge: edgeOf("wardens", "agent", "runs", spokes) }] },
+    { c: "nodes", tier: "agentic", items: ["codebase", "foundry", "kcp", "archive"].map(node) },
     { c: "edges", items: raised.map((edge) => ({ edge })) },
-    { c: "nodes", tier: "agentic", items: ["wardens", "agent"].map(node) },
+    { c: "nodes", tier: "agentic", items: [node("agent")] },
     { c: "tier", tier: "loop", items: [...plate(loop), ...loopLabel] },
-    { c: "nodes", tier: "loop", items: ["oracle"].map(node) },
+    { c: "nodes", tier: "loop", items: ["oracle", "wardens"].map(node) },
   ];
   return {
     view: "foundry-kingdom",
     title: "How Foundry works, and where Kingdom fits",
     desc:
-      "On your machine, your agent (Claude Code or Codex) runs inside Foundry on your own subscription. 1: you ask your agent. 2: Wardens, small expert agents built from your docs (under construction: they come built in repos made from template, and building them for any repo is in progress), " +
+      "On your machine, your agent (Claude Code or Codex) runs inside Foundry on your own subscription. 1: you ask your agent. 2: Wardens, hosted agents that each cover a topic in your project docs, " +
       "notice what the request touches. 3: they remind your agent of what your project already has, and where it's written down; your agent decides what to use. " +
       "Then the loop that learns: 4: Archive keeps every session. 5: Oracle (closed source) checks whether a correction stuck, and proposes changes to the docs and Wardens. " +
-      "A codebase built from template comes with its Wardens built. Hosted: Kingdom (closed source, under construction) holds your accounts, such as GitHub, Slack and Linear, " +
+      "Hosted: Kingdom (closed source, under construction) holds your accounts, such as GitHub, Slack and Linear, " +
       "and anything that uses them goes through a Signet, a pass the owner can take back: Foundry pairs with Kingdom on one, teammates and their agents come in on one, " +
       "and your command-line tools will run through Kingdom so no token sits on your machine, with KCP, the Kingdom CLI Proxy (signing in works; running commands is in progress). Artifactory, for sharing what agents make, is planned.",
     box: fitBox(layers, 14),

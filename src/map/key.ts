@@ -9,7 +9,6 @@ const part = {
   out: { label: "Outside your machine", kind: "block", cls: "tone-blue" },
   yours: { label: "Yours: your agent, code, accounts and people", kind: "block", cls: "tone-blue" },
   signet: { label: "Signet", kind: "block", cls: "tone-pink" },
-  template: { label: "Building block (template)", kind: "block", cls: "tone-amber" },
   gov: { label: "Governance", kind: "block", cls: "tone-violet" },
   closed: { label: "Closed source", kind: "block", cls: "tone-slate is-closed" },
 } as const satisfies Record<string, Swatch>;
@@ -44,7 +43,7 @@ export const key: Record<View, { title: string; items: Swatch[] }[]> = {
     { title: "Lines: relation", items: [line.uses, line.reads, line.adopt] },
   ],
   "foundry-kingdom": [
-    { title: "Colour: part", items: [part.ag, part.yours, part.signet, part.closed, part.template] },
+    { title: "Colour: part", items: [part.ag, part.yours, part.signet, part.closed] },
     { title: "Fill: status", items: [status.done, status.building, status.planned] },
     { title: "Lines: relation", items: [line.works, line.signet, line.next, line.toPlanned] },
   ],

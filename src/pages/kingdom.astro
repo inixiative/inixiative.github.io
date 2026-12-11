@@ -49,11 +49,11 @@ const notYet = [
 >
   <section class="hero">
     <span class="eyebrow"><span class="status-dot" data-live></span>Kingdom</span>
-    <h1 class="display-1">Your accounts, and who may use them.</h1>
-    <p class="subhead">Everything you're doing, in one place.</p>
+    <h1 class="display-1">Everything you're doing, in one place.</h1>
+    <p class="subhead">Bring your agent.</p>
     <p class="lede">
-      Kingdom holds your accounts, AI logins and agents across every team you're in. A person or an agent
-      reaches one of them only through a Signet you gave them, and you can take it back at once.
+      Give an agent permission to read issues in one GitHub project. Kingdom keeps your login
+      and gives the agent a pass called a Signet. You can revoke it at any time.
     </p>
     <div class="actions">
       <a class="button" href={app}>Open Kingdom</a>
@@ -116,9 +116,8 @@ const notYet = [
         <span class="eyebrow" data-quiet>KCP</span>
         <h2 class="display-3">Your command-line tools, with no token on your machine.</h2>
         <p>
-          KCP, the Kingdom CLI Proxy, turns a command such as <code>gh pr list</code> into a call to Kingdom.
-          Kingdom runs the real tool with the stored credential and streams the output back. A Signet names
-          the commands it allows, so a command that would print a token has no operation and cannot run.
+          The plan for KCP, the Kingdom CLI Proxy, is to turn a command such as <code>gh pr list</code> into a call to Kingdom.
+          Kingdom would run the tool with the stored credential and stream the output back. A Signet would limit which commands the agent could run.
         </p>
       </div>
       <div class="text">
@@ -139,7 +138,7 @@ const notYet = [
   <section class="section anchor-target" id="status">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>Where it stands</span>
-      <h2>Hosted at kingdom.inixiative.com, and closed source.</h2>
+      <h2>Kingdom is a hosted, closed-source service.</h2>
       <p class="lede">
         Kingdom started from the <a class="text-link" href="/building-blocks/#template">template</a> and keeps
         its sign-in, organizations, permissions and jobs.
@@ -158,7 +157,7 @@ const notYet = [
   </section>
 
   <section class="section">
-    <div class="card feature" data-raised>
+    <div class="card" data-raised>
       <div class="text">
         <span class="eyebrow"><span class="status-dot"></span>Kingdom</span>
         <h2 class="display-3">Where your agents reach your accounts.</h2>

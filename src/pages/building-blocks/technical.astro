@@ -8,7 +8,7 @@ const sections: { id: string; eyebrow: string; title: string; lede: string; piec
     id: "packages",
     eyebrow: "The packages",
     title: "Building blocks, in dependency order from the bottom up.",
-    lede: "prisma-map sits at the bottom: json-rules and permissions read your schema through it. Transitions builds on permissions, and rules-builder on json-rules. Each is MIT and published on npm.",
+    lede: "json-rules and permissions use field-map to read your schema. Transitions builds on permissions, and rules-builder on json-rules. Each is MIT and published on npm.",
     pieces: packages,
   },
   {
@@ -37,7 +37,7 @@ const sections: { id: string; eyebrow: string; title: string; lede: string; piec
   <section class="section">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>How they fit</span>
-      <h2>Every dependency, from prisma-map up.</h2>
+      <h2>Every dependency, from field-map up.</h2>
     </div>
     <StackMap view="blocks" />
   </section>

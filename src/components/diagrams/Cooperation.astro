@@ -1,0 +1,47 @@
+---
+const clusters = [
+  { x: 300, y: 100, domain: "agentic" },
+  { x: 148, y: 184, domain: "building-blocks" },
+  { x: 452, y: 184, domain: "governance" },
+];
+---
+<svg class="cooperation" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="76" height="42" patternUnits="userSpaceOnUse" x="34" y="16">
+      <path d="M0 21 38 0 76 21 38 42Z" stroke="currentColor" stroke-opacity=".13" />
+      <circle cx="38" cy="0" r="2" fill="currentColor" opacity=".4" />
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".45" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="vignette"><rect width="600" height="400" fill="url(#fade)" /></mask>
+    <g id="block" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M-36 0 0-20 36 0V41L0 61-36 41Z" fill="hsl(var(--background))" />
+      <path d="M-36 0 0-20 36 0 0 20Z" fill="currentColor" fill-opacity=".45" />
+      <path d="M-36 0 0 20V61L-36 41Z" fill="currentColor" fill-opacity=".19" />
+      <path d="M36 0 0 20V61L36 41Z" fill="currentColor" fill-opacity=".07" />
+      <path d="M-30 6V37L-6 50" opacity=".4" />
+    </g>
+  </defs>
+  <rect width="600" height="400" fill="url(#grid)" mask="url(#vignette)" />
+  <g stroke="currentColor" opacity=".65" stroke-width="1.5">
+    <path d="M148 226 300 142 452 226 300 310Z M224 184 376 268 M376 184 224 268" />
+    <path d="M72 226 300 352 528 226 M110 163 300 58 490 163" stroke-dasharray="3 5" />
+    {[[300,310],[300,352],[224,268],[376,268],[300,226]].map(([cx,cy]) => (
+      <circle cx={cx} cy={cy} r="4" fill="hsl(var(--background))" />
+    ))}
+  </g>
+  {clusters.map(({x,y,domain}) => (
+    <g transform={`translate(${x} ${y})`} data-domain={domain} color="hsl(var(--app-primary))">
+      <use href="#block" />
+      <use href="#block" x="-40" y="22" />
+      <use href="#block" x="40" y="22" />
+      <use href="#block" y="44" />
+      <path stroke="currentColor" stroke-dasharray="3 4" d="M-36-20V0M36-20V0M0 0V20"/>
+      <use href="#block" y="-64" />
+      <path d="M-16-64 0-73 16-64 0-55Z" fill="currentColor" />
+      <path d="M-31 78l17 9" stroke="currentColor" stroke-width="3" />
+    </g>
+  ))}
+</svg>
