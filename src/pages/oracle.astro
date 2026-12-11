@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { oracleWaitlist } from "../data/elsewhere";
+import { oracleUpdates } from "../data/elsewhere";
 ---
 <Base
   title="Make corrections stick. · Oracle · inixiative"
-  description="Oracle finds recurring corrections and tests better instructions for your coding agents. Join the beta waitlist."
+  description="Oracle finds recurring corrections and tests better instructions for your coding agents. Get beta updates on Substack."
   domain="agentic"
   current="agentic"
 >
@@ -16,7 +16,7 @@ import { oracleWaitlist } from "../data/elsewhere";
       For example, you ask your agent to write a failing test first. On the next bug, it starts with the test.
     </p>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
+      <a class="button" href="#waitlist">Get beta updates</a>
       <a class="button button-secondary" href="/foundry/">Use Foundry today</a>
     </div>
   </section>
@@ -60,12 +60,12 @@ import { oracleWaitlist } from "../data/elsewhere";
 
   <section class="section" id="waitlist">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>Waitlist</span>
+      <span class="eyebrow" data-quiet>Beta access</span>
       <h2>Managed hosting is free during beta.</h2>
-      <p class="lede">Join the waitlist for access. You’ll connect your GitHub project and pay your model provider directly for usage.</p>
+      <p class="lede">Connect your GitHub project and pay your model provider directly for usage. Subscribe to inixiative on Substack for Oracle beta updates.</p>
     </div>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
+      <a class="button" href={oracleUpdates}>Subscribe on Substack <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </Base>
