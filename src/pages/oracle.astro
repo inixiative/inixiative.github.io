@@ -3,20 +3,20 @@ import Base from "../layouts/Base.astro";
 import { oracleWaitlist } from "../data/elsewhere";
 ---
 <Base
-  title="Did your correction stick? · Oracle · inixiative"
-  description="We’re testing whether project reminders help coding agents avoid mistakes you’ve corrected before. Read the early results or join the Oracle waitlist."
+  title="Make corrections stick. · Oracle · inixiative"
+  description="Oracle finds recurring corrections and tests better instructions for your coding agents. Join the beta waitlist."
   domain="agentic"
   current="agentic"
 >
   <section class="hero">
-    <span class="eyebrow">Oracle · Waitlist</span>
-    <h1 class="display-1">Did your correction stick?</h1>
+    <span class="eyebrow">Oracle · Beta</span>
+    <h1 class="display-1">Make corrections stick.</h1>
     <p class="lede">
-      Suppose you ask an agent to write a failing test before fixing a bug. The next time you report
-      a different bug, you want it to start the same way without another prompt.
+      Oracle finds the corrections you keep making and tests better instructions against your past work.
+      For example, you ask your agent to write a failing test first. On the next bug, it starts with the test.
     </p>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the Oracle waitlist</a>
+      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
       <a class="button button-secondary" href="/foundry/">Use Foundry today</a>
     </div>
   </section>
@@ -24,9 +24,9 @@ import { oracleWaitlist } from "../data/elsewhere";
   <section class="section">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>Early results · template project</span>
-      <h2>What we’ve measured so far.</h2>
+      <h2>Four tasks, four correct plans.</h2>
       <p class="lede">
-        We tested whether an agent could use a correction and whether we could tell when to send it.
+        We gave an agent a correction before it planned a fix. Then we checked how often we could identify tasks that needed a reminder.
       </p>
     </div>
     <div class="card-grid">
@@ -41,7 +41,7 @@ import { oracleWaitlist } from "../data/elsewhere";
         <p>Small agents called Wardens each cover one topic in the project docs. They caught 93 of the 114 cases that needed a reminder. They also spoke up in 29 of 1,350 cases that didn’t.</p>
       </article>
     </div>
-    <p class="lede">We tuned the Wardens on those same tasks. We still need to measure how often people repeat a correction on new work.</p>
+    <p class="lede">These results cover the tasks we used to tune the Wardens. In beta we track repeated corrections on new work.</p>
   </section>
 
   <section class="section anchor-target" id="prospector">
@@ -61,11 +61,11 @@ import { oracleWaitlist } from "../data/elsewhere";
   <section class="section" id="waitlist">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>Waitlist</span>
-      <h2>Follow the Oracle beta.</h2>
-      <p class="lede">We’re testing Oracle on our own projects. Join the waitlist for results and updates on access. During beta, managed hosting is free. You’ll connect GitHub and pay your model provider directly for your own usage.</p>
+      <h2>Managed hosting is free during beta.</h2>
+      <p class="lede">Join the waitlist for access. You’ll connect your GitHub project and pay your model provider directly for usage.</p>
     </div>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the Oracle waitlist</a>
+      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
     </div>
   </section>
 </Base>

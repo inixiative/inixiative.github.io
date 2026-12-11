@@ -5,8 +5,8 @@ import { oracleWaitlist } from "../data/elsewhere";
 import { byLicence, foundryMitDate } from "../data/open-source";
 ---
 <Base
-  title="inixiative: technology for cooperation"
-  description="Agents that learn how you work. Try the Foundry demo, see Oracle’s early results and explore the open libraries behind inixiative."
+  title="Agents that learn how you work · inixiative"
+  description="Your agents learn from your projects and corrections. Carry those decisions into your next session with Claude Code or Codex. Managed hosting is free during beta."
   domain="inixiative"
 >
   <script slot="head" is:inline>
@@ -29,20 +29,15 @@ import { byLicence, foundryMitDate } from "../data/open-source";
     })();
   </script>
 
-  <section class="hero home-hero" data-domain="agentic">
-    <div class="hero-copy">
-      <span class="eyebrow">Technology for cooperation.</span>
-      <h1 class="display-1">Agents that <span>learn how you work.</span></h1>
-      <p class="lede">
-        You tell your agent, “Write a failing test first.” A week later, you report a different bug
-        in a fresh session. Does it write the test without another prompt?
-      </p>
-      <div class="actions">
-        <a class="button" href="/foundry/demo/?pitch=repeat">Try the Foundry demo <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/oracle/">See early results</a>
-      </div>
-    </div>
+  <section class="home-hero" data-domain="agentic">
+    <h1 class="display-1">Agents that learn how you work.</h1>
+    <p class="lede">Your code, conversations and corrections guide Claude Code and Codex, even in a fresh session.</p>
     <Cooperation />
+    <div class="actions">
+      <a class="button" href={oracleWaitlist}>Join the Oracle beta waitlist <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/foundry/demo/?pitch=repeat">Try the Foundry demo</a>
+      <p>Managed hosting is free during beta. You pay for your model usage.</p>
+    </div>
   </section>
 
   <section aria-label="What inixiative builds">
@@ -50,10 +45,10 @@ import { byLicence, foundryMitDate } from "../data/open-source";
       <a class="eyebrow" href="/agentic/">Agentic <span aria-hidden="true">↗</span></a>
       <div>
         <h2 class="display-3">Stop repeating yourself to your agents.</h2>
-        <p><a class="text-link" href="/foundry/">Foundry</a> records your feedback as you work with Claude Code or Codex. Oracle tests whether a reminder changes the agent’s plan.</p>
+        <p><a class="text-link" href="/foundry/">Foundry</a> brings your project’s decisions into Claude Code and Codex. <a class="text-link" href="/oracle/">Oracle</a> tracks which corrections come up again.</p>
       </div>
       <div class="hook-links">
-        <a class="text-link" href={oracleWaitlist}>Join the Oracle waitlist</a>
+        <a class="text-link" href="/foundry/#install">Install Foundry</a>
         <a class="text-link" href="/kingdom/">Manage access with Kingdom</a>
       </div>
     </article>

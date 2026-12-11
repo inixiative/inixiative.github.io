@@ -618,24 +618,22 @@ h4 {
   }
 }
 
-.home-hero {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
-  padding-block: clamp(2.5rem, 4.5vw, 5rem);
-}
-.home-hero .hero-copy { gap: var(--gap-7); }
+.home-hero { padding-top:clamp(2rem, 4vw, 4.5rem); }
 .home-hero h1 {
-  font-size: clamp(3rem, 6.65vw, 6.5rem);
-  letter-spacing: -0.045em;
-  line-height: 0.99;
+  text-align:center;
+  font-size:clamp(3rem,5.9vw,5.6rem);
+  letter-spacing:-.048em;
+  line-height:1.04;
+  text-wrap:balance;
 }
-.home-hero h1 span { display: block; max-width: 10ch; color: hsl(var(--app-primary)); }
-.home-hero .lede { max-width: 30rem; }
-.home-hero .actions { gap: var(--gap-5); }
-.cooperation {
-  width: 100%;
-  color: hsl(var(--app-primary));
+.home-hero .lede {text-align:center;max-width:43rem;margin:1rem auto 1.25rem;text-wrap:balance}
+.home-hero .actions {padding-block:var(--gap-6) var(--gap-8);gap:var(--gap-6)}
+.home-hero .actions p {margin:0 0 0 auto;max-width:21rem;color:hsl(var(--muted-foreground));font-size:var(--text-small)}
+@media (min-width: 901px) and (max-height: 840px) {
+  .home-hero { padding-top: 1.5rem; }
+  .home-hero h1 { font-size: min(5.9vw, 9vh); }
+  .home-hero .lede { margin: .75rem auto; max-width: 56rem; font-size: 1.1rem; }
+  .home-hero .actions { padding-block: 1rem 2rem; }
 }
 .hook, .licence-summary {
   display: grid;
@@ -674,12 +672,11 @@ h4 {
   .hook-links { display: flex; flex-wrap: wrap; gap: var(--gap-4); }
 }
 @media (max-width: 760px) {
-  .home-hero { grid-template-columns: 1fr; padding-block: var(--gap-8) var(--gap-5); }
-  .home-hero h1 { font-size: clamp(2.5rem, 12vw, 4.25rem); }
-  .home-hero .hero-copy { gap: var(--gap-5); }
-  .cooperation { max-height: 12rem; }
-  .home-hero .actions { gap: var(--gap-4); font-size: var(--text-small); }
-  .home-hero .button { padding-inline: var(--gap-4); font-size: var(--text-small); }
+  .home-hero h1 {font-size:clamp(2.2rem,10vw,4rem);}
+  .home-hero .lede {font-size:1rem;margin:.9rem auto .4rem}
+  .home-hero .actions {gap:var(--gap-4);font-size:var(--text-small);justify-content:center}
+  .home-hero .actions p {margin:0;text-align:center}
+  .home-hero .button {padding-inline:var(--gap-4);font-size:var(--text-small)}
 }
 .area-figure {
   margin: 0;
