@@ -1,0 +1,23 @@
+---
+// Each community has a different shape. One shared arc joins each pair.
+const rings = [
+  { x: 115, y: 239, tilt: -28 },
+  { x: 253, y: 115, tilt: 24 },
+  { x: 403, y: 227, tilt: 76 },
+];
+const steps = Array.from({length: 36}, (_, i) => i);
+---
+<svg class="field" viewBox="0 0 520 372" fill="none" role="img" aria-labelledby="communities-title">
+  <title id="communities-title">Three communities exchange ideas and adapt them locally.</title>
+  <g stroke="currentColor">
+    {rings.map(({x,y,tilt}, n) => (
+      <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
+        {steps.map(i => (
+          <ellipse rx="108" ry={40 + n*11} transform={`rotate(${i * (3+n)})`} opacity={.28 + i/96}/>
+        ))}
+      </g>
+    ))}
+    <path d="M115 239 Q118 76 253 115 Q399 56 403 227 Q264 390 115 239Z" stroke-width="1.7" />
+  </g>
+  {rings.map(({x,y}) => <circle cx={x} cy={y} r="6" fill="currentColor" />)}
+</svg>

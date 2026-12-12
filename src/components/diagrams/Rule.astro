@@ -1,0 +1,34 @@
+---
+// One condition used for selection and enforcement.
+const lines = Array.from({length: 25}, (_, i) => i - 12);
+---
+<svg class="field" viewBox="0 0 520 372" fill="none" role="img" aria-labelledby="rule-title">
+  <title id="rule-title">The same rule selects what you see and checks what you can approve.</title>
+  <g stroke="currentColor">
+    {lines.map(i => (
+      <path d={`M105 ${83+i*1.5} l155 57 155 -57 -155 -57 Z`}
+        opacity={0.18 + (i+12)/50} />
+    ))}
+    {[-1,1].map(side => (
+      <g transform={`translate(260 0) scale(${side} 1)`}>
+        {lines.map(i => (
+          <path d={`M ${i*2} 116 C ${i*1.6} 213 ${128 + i*4} 144 ${128 + i*2} 256`}
+            opacity={.4 + i/44} />
+        ))}
+        {lines.map(i => (
+          <path d={`M 21 ${257+i*1.35} l107 44 107 -44 -107 -44 Z`} opacity={.39 + i/40} />
+        ))}
+      </g>
+    ))}
+  </g>
+  <g fill="currentColor">
+    <circle cx="260" cy="116" r="4" />
+    <circle cx="132" cy="256" r="4" />
+    <circle cx="388" cy="256" r="4" />
+  </g>
+  <g text-anchor="middle" class="field-label">
+    <text x="260" y="87">One rule</text>
+    <text x="132" y="352">What you see</text>
+    <text x="388" y="352">What you can approve</text>
+  </g>
+</svg>
