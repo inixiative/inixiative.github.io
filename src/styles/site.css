@@ -618,22 +618,38 @@ h4 {
   }
 }
 
-.home-hero { padding-top:clamp(2rem, 4vw, 4.5rem); }
-.home-hero h1 {
-  text-align:center;
-  font-size:clamp(3rem,5.9vw,5.6rem);
-  letter-spacing:-.048em;
-  line-height:1.04;
-  text-wrap:balance;
+.home-hero {
+  text-align: center;
+  padding-top: clamp(2rem, 3.25vw, 4rem);
 }
-.home-hero .lede {text-align:center;max-width:43rem;margin:1rem auto 1.25rem;text-wrap:balance}
-.home-hero .actions {padding-block:var(--gap-6) var(--gap-8);gap:var(--gap-6)}
-.home-hero .actions p {margin:0 0 0 auto;max-width:21rem;color:hsl(var(--muted-foreground));font-size:var(--text-small)}
+.home-hero h1 {
+  font-size: clamp(3rem, 5.7vw, 5.5rem);
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.home-hero .lede {
+  max-width: 46rem;
+  margin: 1rem auto 1.4rem;
+  text-wrap: balance;
+}
+@media (min-width: 761px) {
+  .home-hero .lede span { display: block; }
+}
+.home-hero .actions {
+  justify-content: center;
+}
+.beta-cost {
+  color: hsl(var(--muted-foreground));
+  font-size: var(--text-small);
+  text-wrap: balance;
+  margin: .8rem auto 2.25rem;
+}
 @media (min-width: 901px) and (max-height: 840px) {
   .home-hero { padding-top: 1.5rem; }
-  .home-hero h1 { font-size: min(5.9vw, 9vh); }
-  .home-hero .lede { margin: .75rem auto; max-width: 56rem; font-size: 1.1rem; }
-  .home-hero .actions { padding-block: 1rem 2rem; }
+  .home-hero h1 { font-size: clamp(3rem, 8vh, 5.7vw); }
+  .home-hero .lede { margin: .75rem auto 1rem; font-size: 1.1rem; }
+  .beta-cost { margin-bottom: 1.4rem; }
 }
 .hook, .licence-summary {
   display: grid;
@@ -672,11 +688,10 @@ h4 {
   .hook-links { display: flex; flex-wrap: wrap; gap: var(--gap-4); }
 }
 @media (max-width: 760px) {
-  .home-hero h1 {font-size:clamp(2.2rem,10vw,4rem);}
-  .home-hero .lede {font-size:1rem;margin:.9rem auto .4rem}
-  .home-hero .actions {gap:var(--gap-4);font-size:var(--text-small);justify-content:center}
-  .home-hero .actions p {margin:0;text-align:center}
-  .home-hero .button {padding-inline:var(--gap-4);font-size:var(--text-small)}
+  .home-hero h1 { font-size: clamp(2.2rem, 10vw, 4rem); }
+  .home-hero .lede { font-size: 1rem; margin: .9rem auto 1rem; }
+  .home-hero .button { padding-inline: 1rem; font-size: .9rem; height: 46px; }
+  .beta-cost { margin-bottom: 1.4rem; font-size: .85rem; }
 }
 .area-figure {
   margin: 0;

@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { oracleWaitlist } from "../data/elsewhere";
+import { oracleUpdates } from "../data/elsewhere";
 ---
 <Base
-  title="Make corrections stick. · Oracle · inixiative"
-  description="Oracle finds recurring corrections and tests better instructions for your coding agents. Join the beta waitlist."
+  title="Make corrections stick · Oracle · inixiative"
+  description="Oracle finds recurring corrections and tests better instructions for your coding agents. Get beta updates on Substack."
   domain="agentic"
   current="agentic"
 >
@@ -12,60 +12,61 @@ import { oracleWaitlist } from "../data/elsewhere";
     <span class="eyebrow">Oracle · Beta</span>
     <h1 class="display-1">Make corrections stick.</h1>
     <p class="lede">
-      Oracle finds the corrections you keep making and tests better instructions against your past work.
-      For example, you ask your agent to write a failing test first. On the next bug, it starts with the test.
+      Oracle helps AI coding agents follow your team’s decisions across sessions.
+      Tell an agent to write a failing test before fixing a bug. When you report a different bug next week,
+      it starts with the test.
     </p>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
-      <a class="button button-secondary" href="/foundry/">Use Foundry today</a>
+      <a class="button" href="#waitlist">Get beta updates</a>
+      <a class="button button-secondary" href="#results">See early results</a>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="results">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>Early results · template project</span>
-      <h2>Four tasks, four correct plans.</h2>
+      <span class="eyebrow" data-quiet>Early results · our app template</span>
+      <h2>How we tested the effect of a correction.</h2>
       <p class="lede">
-        We gave an agent a correction before it planned a fix. Then we checked how often we could identify tasks that needed a reminder.
+        We tried two ways to help a coding agent plan a fix. We gave it a hint, or we gave it the original correction and the reason behind it.
       </p>
     </div>
     <div class="card-grid">
       <article class="card">
         <span class="eyebrow">Planning</span>
         <h3 class="display-3">4 of 4 plans</h3>
-        <p>On four tasks, the agent planned the right fix when it received Aron Greenspan’s correction and his reason before planning. A hint alone made two plans worse.</p>
+        <p>With the correction and the reason, the agent planned the right fix on all four tasks. A hint alone made two plans worse.</p>
       </article>
       <article class="card">
         <span class="eyebrow">Reminders · 2 November 2026</span>
         <h3 class="display-3">93 of 114 opportunities</h3>
-        <p>Small agents called Wardens each cover one topic in the project docs. They caught 93 of the 114 cases that needed a reminder. They also spoke up in 29 of 1,350 cases that didn’t.</p>
+        <p>Across two runs, we flagged an average of 93 of the 114 cases that needed a reminder and 29 of the 1,350 that didn’t.</p>
       </article>
     </div>
-    <p class="lede">These results cover the tasks we used to tune the Wardens. In beta we track repeated corrections on new work.</p>
+    <p class="lede">We used the same cases to tune and evaluate reminders. In beta we track how often people repeat a correction on new work.</p>
   </section>
 
   <section class="section anchor-target" id="prospector">
     <div class="split">
       <div class="text">
         <span class="eyebrow" data-quiet>Measuring repeats</span>
-        <h2 class="display-3">What counts as a correction?</h2>
-        <p>When you follow <code>/feedback</code> with a correction in <a href="/foundry/">Foundry</a>, you save it in your feedback inbox. We also look for corrections in ordinary conversation.</p>
+        <h2 class="display-3">Tracking repeated corrections.</h2>
+        <p>You might say “Use our sign-in form” on Monday and “We already have a login screen” on Friday. Oracle checks whether you had to explain the same decision twice.</p>
       </div>
       <div class="text">
         <p>In a 30-day sample, we matched 508 of 646 possible corrections from chat to the work they concerned. We tuned the matching on that sample.</p>
-        <p>That count excludes separate feedback inbox entries. We can miss a repeat if you record it only in the inbox, so an empty count can’t tell us whether the agent got it right.</p>
+        <p>We counted corrections in chat only. Feedback saved separately was outside the sample.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="waitlist">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>Waitlist</span>
+      <span class="eyebrow" data-quiet>Beta updates</span>
       <h2>Managed hosting is free during beta.</h2>
-      <p class="lede">Join the waitlist for access. You’ll connect your GitHub project and pay your model provider directly for usage.</p>
+      <p class="lede">Connect your GitHub project and pay your model provider directly for usage. Subscribe to inixiative on Substack for Oracle beta updates.</p>
     </div>
     <div class="actions">
-      <a class="button" href={oracleWaitlist}>Join the beta waitlist</a>
+      <a class="button" href={oracleUpdates}>Subscribe on Substack <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </Base>
