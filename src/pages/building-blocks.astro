@@ -18,8 +18,9 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
     <span class="eyebrow"><span class="status-dot"></span>Building blocks</span>
     <h1 class="display-1">One rule language for <span class="accent">your whole app.</span></h1>
     <p class="lede">
-      A customer changes an approval limit on screen. The next time a manager opens the queue,
-      the list reflects the new limit. When they click Approve, your app checks the same rule again.
+      Use our open-source libraries to let customers set their own rules.
+      When a team lowers its approval limit from $500 to $300, a $400 purchase drops off the team’s list of purchases to approve.
+      Even if someone still has the old list open, your app checks the new limit when they click Approve.
     </p>
     <div class="actions">
       <a class="button" href="/rules-builder/">Try the rule builder</a>
@@ -34,7 +35,7 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
       <span class="eyebrow" data-quiet>The libraries</span>
       <h2>Five open-source libraries share the same language.</h2>
       <p class="lede">Write a rule in code or build it visually. Check one record, filter a list in memory
-        or find matches in your database. Use the same conditions in permission checks and state machines.</p>
+        or find matches in your database. Use the same conditions to check permissions and control which changes a state machine allows.</p>
     </div>
     <StackMap view="whole" focus="building-blocks" />
     <ul class="packages">
@@ -129,9 +130,8 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
         for that file. Config gives every project the same setup.
       </p>
       <p>
-        Template comes with its own: several copies of a project can run side by side without colliding,
-        a guided setup creates a new project's accounts and services, and automatic checks stop code that
-        rebuilds something the project already has.
+        In Template, you can run two branches of a project side by side. Each gets its own database,
+        storage and ports. A guided setup creates the accounts and services for a new project.
       </p>
     </div>
     <figure class="area-figure"><ToolsDiagram /></figure>
