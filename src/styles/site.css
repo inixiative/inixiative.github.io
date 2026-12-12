@@ -650,6 +650,8 @@ h4 {
   grid-template-columns: 51% 44%;
 }
 .hook h2 { font-size: clamp(2.5rem, 5.4vw, 4.9rem); }
+.hook[data-domain="building-blocks"] > div { container-type: inline-size; }
+.hook[data-domain="building-blocks"] h2 { font-size: min(10.5cqi, 4.5rem); }
 .hook .lede { margin-top: var(--gap-6); max-width: 47ch; }
 .field {
   width: 100%;
@@ -657,7 +659,7 @@ h4 {
   color: hsl(var(--app-primary));
   background: radial-gradient(hsl(var(--app-primary) / .15) .7px, transparent 1px) center / 20px 20px;
 }
-.field-label { fill: hsl(var(--foreground)); font: 17px var(--font-mono); }
+.field-label { fill: hsl(var(--foreground)); font: 550 19px var(--font-sans); }
 .hook .running { margin-top: var(--gap-7); }
 .licence-summary {
   display: grid;

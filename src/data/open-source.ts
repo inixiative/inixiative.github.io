@@ -28,12 +28,12 @@ export const groups: { title: string; projects: Project[] }[] = [
   {
     title: "Building blocks",
     projects: [
-      mit("template", "A SaaS app you start a product from and own", gh("template")),
       mit("field-map", "Your Prisma or JSON schema, readable at runtime", gh("field-map")),
       mit("json-rules", "One rule that runs in memory, in Prisma and in SQL", gh("json-rules")),
       mit("permissions", "Who can do what, decided on your own records", gh("permissions")),
       mit("transitions", "Which state change is allowed right now", gh("transitions")),
       mit("rules-builder", "A rule editor that only offers what the engine can run", gh("rules-builder")),
+      mit("template", "Our example SaaS app, built with all five libraries", gh("template")),
       mit("conditional-form", "Forms whose show, hide and validation logic is the same rule language the backend uses", gh("conditional-form"), "paused"),
     ],
   },

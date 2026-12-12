@@ -5,7 +5,7 @@ export type Swatch = { label: string; kind: "block" | "line"; cls: string };
 const part = {
   bb: { label: "Building blocks", kind: "block", cls: "tone-amber" },
   dx: { label: "Developer experience", kind: "block", cls: "tone-teal" },
-  ag: { label: "Agentic", kind: "block", cls: "tone-lime" },
+  ag: { label: "Agentic tools", kind: "block", cls: "tone-lime" },
   out: { label: "Outside your machine", kind: "block", cls: "tone-blue" },
   yours: { label: "Yours: your agent, code, accounts and people", kind: "block", cls: "tone-blue" },
   signet: { label: "Signet", kind: "block", cls: "tone-pink" },

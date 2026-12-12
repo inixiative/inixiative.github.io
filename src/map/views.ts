@@ -668,8 +668,8 @@ const wholeScene = (): Scene => {
   };
   const labelRight = plateLabelRight;
   placeChips([
-    ...label(base, "amber", "Building blocks", "The libraries template is made of"),
-    ...label(agentic, "lime", "Agentic", "Agents that work like you do"),
+    ...label(base, "amber", "Building blocks", "One rule language"),
+    ...label(agentic, "lime", "Agentic tools", "Coding in the agentic era"),
     ...label(gov, "violet", "Governance", "Cooperation at scale"),
     ...labelRight(dx, "teal", "Developer experience", "Tools that help you work"),
     ...trio(),
@@ -681,7 +681,7 @@ const wholeScene = (): Scene => {
       .map((p) => ({ node: isoNode(p, es) }));
 
   const layers: Layer[] = [
-    { c: "tier", tier: "building-blocks", items: [...plate(base), ...label(base, "amber", "Building blocks", "The libraries template is made of")] },
+    { c: "tier", tier: "building-blocks", items: [...plate(base), ...label(base, "amber", "Building blocks", "One rule language")] },
     { c: "edges", tier: "building-blocks", items: baseTraces.map((edge) => ({ edge })) },
     { c: "nodes", tier: "building-blocks", items: nodesIn("building-blocks", 0) },
     { c: "edges", tier: "building-blocks", items: posts.map((edge) => ({ edge })) },
@@ -691,7 +691,7 @@ const wholeScene = (): Scene => {
     { c: "tier", tier: "developer-experience", items: [...plate(dx), ...labelRight(dx, "teal", "Developer experience", "Tools that help you work"), ...trio()] },
     { c: "nodes", tier: "developer-experience", items: nodesIn("developer-experience") },
     { c: "edges", items: dxBeams.map((edge) => ({ edge })) },
-    { c: "tier", tier: "agentic", items: [...plate(agentic), ...label(agentic, "lime", "Agentic", "Agents that work like you do")] },
+    { c: "tier", tier: "agentic", items: [...plate(agentic), ...label(agentic, "lime", "Agentic tools", "Coding in the agentic era")] },
     { c: "edges", tier: "agentic", items: agenticTraces.map((edge) => ({ edge })) },
     { c: "nodes", tier: "agentic", items: nodesIn("agentic") },
     { c: "tier", tier: "governance", items: [...plate(gov), ...label(gov, "violet", "Governance", "Cooperation at scale")] },

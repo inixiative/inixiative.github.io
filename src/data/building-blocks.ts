@@ -27,7 +27,7 @@ const tdoc = (file: string) => `https://github.com/inixiative/template/blob/main
 export const packages: Piece[] = [
   {
     name: "field-map",
-    plain: "Lets the other pieces read how your data is shaped while the app runs.",
+    plain: "Reads your schema so every library knows which fields and relationships a rule can use.",
     line: "Your Prisma or JSON schema, readable at runtime.",
     points: [
       "readPrismaClientV6 and readPrismaClientV7 read a generated Prisma client. fieldMapFromJsonSchema converts a JSON Schema to the same format.",
@@ -60,18 +60,18 @@ export const packages: Piece[] = [
   },
   {
     name: "transitions",
-    plain: "Says which step a record can move to next, and who may move it, such as draft to approved.",
-    line: "Declarative lifecycles on json-rules.",
+    plain: "Checks which moves your state machine allows, such as changing a request from pending to approved. Your app stores the state and makes the change.",
+    line: "State machine guards written in json-rules.",
     points: [
-      "checkTransition guards a proposed change and returns why it failed; available lists the actions open on one record; eligible compiles the same rules into a Prisma query for every record an action is open to.",
-      "createAuthorize hands each side's permission rule to @inixiative/permissions.",
+      "Use eligible to query records matching the starting conditions and available to list candidate actions. Call checkTransition with an authorization function to check the proposed move and its permissions.",
+      "makeAuthorize hands each side's permission rule to @inixiative/permissions.",
       "Workflow rules and permission rules are written in the same language.",
     ],
     links: pkgLinks("transitions"),
   },
   {
     name: "rules-builder",
-    plain: "The screens for building those rules, offering only choices that will work.",
+    plain: "Lets people build rules visually. You choose which fields to expose and how the controls look.",
     line: "A headless rule builder that only offers what the engine can run.",
     points: [
       "useRuleBuilder is a React hook that builds conditions against the fields and operators the engine supports. Bring your own components.",
@@ -172,28 +172,28 @@ export const templateTechnical: { title: string; body: string; href: string }[] 
   { title: "Errors as a system", body: "One error body everywhere, with guidance per status and request correlation.", href: tdoc("ERRORS.md") },
 ];
 
-/** How the building blocks compose, bottom up: each reads the one beneath it (/building-blocks, "How they fit together"). */
+/** One purchase limit, from editing the rule to applying it. */
 export const composition: { name: string; does: string; href?: string }[] = [
   {
-    name: "field-map describes the purchase.",
-    does: "Your database already records the amount and which team owns the purchase. The libraries read that structure from your schema.",
+    name: "Choose the fields.",
+    does: "Your app uses field-map to read the purchase schema. You let the team set a limit on the amount and keep team membership as a separate requirement.",
   },
   {
-    name: "json-rules checks the amount.",
-    does: "You can check a single purchase against the $500 limit or use the same rule to find every purchase below it in your database.",
-  },
-  {
-    name: "permissions checks team membership.",
-    does: "When someone tries to approve a purchase, your app checks their membership against the team that owns it. A member of another team can’t approve it under this rule.",
-  },
-  {
-    name: "transitions checks the change.",
-    does: "A member can approve a pending purchase under the limit. Once someone approves it, that same action is no longer available.",
-  },
-  {
-    name: "rules-builder lets the team change the limit.",
-    does: "You choose which fields people can edit. The team can raise the limit to $750 while you keep the membership requirement in place.",
+    name: "Build the rule.",
+    does: "With rules-builder, the team chooses “amount is less than $500” on screen. You can also write that condition directly in JSON.",
     href: "/rules-builder/",
+  },
+  {
+    name: "Find matching purchases.",
+    does: "Use json-rules to check one purchase or filter a list in memory. To find every match in the database, compile the condition to a Prisma or SQL query.",
+  },
+  {
+    name: "Check who can approve.",
+    does: "In permissions, combine that condition with team membership. A $400 purchase meets the limit. Someone outside the team still can’t approve it under this rule.",
+  },
+  {
+    name: "Check the change of state.",
+    does: "Use transitions to allow a move from pending to approved only when the person has permission. If the team lowers the limit to $300, the same $400 purchase no longer qualifies.",
   },
 ];
 

@@ -9,23 +9,22 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 ---
 <Base
   signoff
-  title="Building blocks · Open-source libraries for rules, permissions and workflows"
-  description="Give customers control over their workflows. Check permissions against your own records and let people delegate access that depends on their current authority."
+  title="Building blocks · One rule language for your whole app"
+  description="Build rules visually or in code. Check records, query your database and use the same language for permissions and state machines. Explore the libraries and example app."
   domain="building-blocks"
   current="building-blocks"
 >
   <section class="hero anchor-target" id="primitives">
     <span class="eyebrow"><span class="status-dot"></span>Building blocks</span>
-    <h1 class="display-1">One product can work differently for every team.</h1>
+    <h1 class="display-1">One rule language for <span class="accent">your whole app.</span></h1>
     <p class="lede">
-      Your customers can set their own rules for how work moves through your software.
-      Our libraries check those rules against the records you already have. You can build
-      a permissions system without running a second service or keeping two databases in sync.
+      A customer changes an approval limit on screen. The next time a manager opens the queue,
+      the list reflects the new limit. When they click Approve, your app checks the same rule again.
     </p>
     <div class="actions">
       <a class="button" href="/rules-builder/">Try the rule builder</a>
-      <a class="text-link" href="#permissions">How delegation works</a>
-      <a class="text-link" href="#template">Get the app template</a>
+      <a class="text-link" href="#permissions">Explore permissions</a>
+      <a class="text-link" href="#template">See the example app</a>
     </div>
     <ProductionUse />
   </section>
@@ -33,9 +32,9 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
   <section class="section">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>The libraries</span>
-      <h2>Write a rule once and use it throughout your product.</h2>
-      <p class="lede">A customer can edit a rule on screen. Your app can use that same rule
-        to check one record or find every matching row in the database.</p>
+      <h2>Five open-source libraries share the same language.</h2>
+      <p class="lede">Write a rule in code or build it visually. Check one record, filter a list in memory
+        or find matches in your database. Use the same conditions in permission checks and state machines.</p>
     </div>
     <StackMap view="whole" focus="building-blocks" />
     <ul class="packages">
@@ -59,7 +58,7 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
   <section class="section anchor-target" id="how-they-fit">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>How they fit together</span>
-      <h2>How a purchase gets approved.</h2>
+      <h2>How a team sets an approval limit.</h2>
       <p class="lede">
         Suppose a team wants any member to be able to approve purchases under $500.
       </p>
@@ -81,8 +80,8 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
         <span class="eyebrow"><span class="status-dot"></span>template</span>
         <span class="tag" data-tone="open">MIT</span>
       </div>
-      <h2 class="display-3">Start with a working app you own.</h2>
-      <p>Our template uses these libraries in a working SaaS app. For example, it uses transitions to check who can change a member’s role.</p>
+      <h2 class="display-3">Our example app uses all five libraries.</h2>
+      <p>Template is a complete SaaS app you can copy and own. See how we combine permissions and transitions to check who can change a member’s role.</p>
       <ul>
         {templatePlain.map((item) => <li>{item}</li>)}
       </ul>
@@ -125,7 +124,7 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
     </div>
     <div class="text">
       <p>
-        Aron Greenspan’s team uses Atlas to map the codebase and Gloss to explain decisions
+        We use Atlas to map the codebase and Gloss to explain decisions
         alongside the files they affect. When an agent reads a file, Gloss gives it the notes
         for that file. Config gives every project the same setup.
       </p>
