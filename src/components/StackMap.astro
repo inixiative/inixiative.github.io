@@ -2,7 +2,7 @@
 // One map of inixiative, in four views (src/map/views.ts). Wide screens get the drawing; under 760px a stacked
 // layout of the same pieces. Hover or focus lights what a piece builds on and what builds on it.
 import "../styles/stack-map.css";
-import { byId, edges as allEdges, nodes as allNodes, tiers } from "../data/stack";
+import { byId, edges as allEdges, nodes as allNodes } from "../data/stack";
 import { renderSvg } from "../map/render";
 import { relationsFor, sceneFor, type View } from "../map/views";
 import StackMapKey from "./StackMapKey.astro";
@@ -45,9 +45,9 @@ type Stack = { key: string; label: string; tone: string; ids: string[]; note?: s
 const stacks: Record<View, Stack> = {
   whole: [
     { key: "governance", label: "Governance", tone: "violet", ids: ["project", "livestock", "whitepaper"], note: "The project is the goal, and Livestock, closed source, is a product that uses it; the whitepaper explains why" },
-    { key: "agentic", label: "Agentic", tone: "lime", ids: ["foundry", "kingdom", "signet", "archive", "agent-session", "kcp", "oracle", "bench", "artifactory"] },
+    { key: "agentic", label: "Agentic tools", tone: "lime", ids: ["foundry", "kingdom", "signet", "archive", "agent-session", "kcp", "oracle", "bench", "artifactory"] },
     { key: "developer-experience", label: "Developer experience", tone: "teal", ids: ["atlas", "gloss", "config", "worktrees", "init", "ci-rules"], note: "Beside the stack: tools that help you work" },
-    { key: "template", label: "Template", tone: "amber", ids: ["template"], note: "The whole SaaS app, resting on the building blocks" },
+    { key: "template", label: "Template", tone: "amber", ids: ["template"], note: "Our example app uses all five libraries" },
     { key: "building-blocks", label: "Building blocks", tone: "amber", ids: ["rules-builder", "transitions", "permissions", "json-rules", "field-map"], note: "field-map at the base" },
   ],
   blocks: [
@@ -91,8 +91,6 @@ const keyText = view === "foundry-kingdom"
   "Fill shows status: a solid block is done, a block in scaffolding is under construction, a dashed outline is planned. " +
   "Lines show the relation: solid builds on or runs with, dotted reads field-map's map, pink goes through a Signet, a scaffold-dashed line is under construction (on the technical graph: what template will adopt), a long-dashed grey line reaches a planned piece.";
 const readoutHint = view === "foundry-kingdom" ? "Steps 1 to 3 follow one request; 4 and 5 are how it learns. Hover or focus a piece to light what it works with." : view === "whole" ? "Hover or focus any piece to light what it builds on and what builds on it." : "Hover or focus a piece to light what it builds on and what builds on it.";
-void tiers;
-void edges;
 ---
 <figure class:list={["stack-map", `view-${view}`, { "is-hero": hero, "is-focused": focus }]} data-view={view} data-mode={modeOf} data-focus={focus}>
   {scene.modes && (

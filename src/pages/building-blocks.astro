@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import ProductionUse from "../components/ProductionUse.astro";
 import StackMap from "../components/StackMap.astro";
 
 import ToolsDiagram from "../components/diagrams/ToolsDiagram.astro";
@@ -8,78 +9,33 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 ---
 <Base
   signoff
-  title="Building blocks: stop rediscovering what you need to build · inixiative"
-  description="Start a product with the hard parts already built, and use the pieces for the most common problems on their own: who can do what, rules, and the steps a record moves through."
+  title="Building blocks · One rule language for your whole app"
+  description="Build rules visually or in code. Check records, query your database and use the same language for permissions and state machines. Explore the libraries and example app."
   domain="building-blocks"
   current="building-blocks"
 >
   <section class="hero anchor-target" id="primitives">
     <span class="eyebrow"><span class="status-dot"></span>Building blocks</span>
-    <h1 class="display-1">Stop rediscovering what you need to build.</h1>
+    <h1 class="display-1">One rule language for <span class="accent">your whole app.</span></h1>
     <p class="lede">
-      Define who can approve a request once. Use that rule to show each person the requests they
-      can approve and to check their permission when they click Approve.
+      Use our open-source libraries to let customers set their own rules.
+      When a team lowers its approval limit from $500 to $300, a $400 purchase drops off the team’s list of purchases to approve.
+      Even if someone still has the old list open, your app checks the new limit when they click Approve.
     </p>
     <div class="actions">
-      <a class="button" href="#template">Start with template</a>
-      <a class="text-link" href="/building-blocks/technical/">Compare the packages</a>
+      <a class="button" href="/rules-builder/">Try the rule builder</a>
+      <a class="text-link" href="#permissions">Explore permissions</a>
+      <a class="text-link" href="#template">See the example app</a>
     </div>
-    <p class="byline">Aron Greenspan</p>
-  </section>
-
-  <section class="section anchor-target" id="template">
-    <div class="card" data-raised>
-      <div class="card-head">
-        <span class="eyebrow"><span class="status-dot"></span>template</span>
-        <span class="tag" data-tone="open">MIT</span>
-      </div>
-      <h2 class="display-3">A SaaS app where the hard parts are already built.</h2>
-      <p>Template is like shadcn, but for the whole SaaS app: you start a product from it and own the code. On day one:</p>
-      <ul>
-        {templatePlain.map((item) => <li>{item}</li>)}
-      </ul>
-      <div class="card-links">
-        <a class="text-link" href="/building-blocks/technical/#template">Technical details</a>
-        <a class="text-link" href="https://github.com/inixiative/template">GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section anchor-target" id="starting-from-template">
-    <div class="section-heading">
-      <span class="eyebrow" data-quiet>Starting from template</span>
-      <h2>Start a product from template, and own all of it.</h2>
-      <p class="lede">
-        Template is a working SaaS app with the parts nearly every product needs already built. You copy it
-        once and build your product in that copy. Nothing stays tied to a service of ours. Kingdom, the hosted
-        hub on the <a class="text-link" href="/agentic/">agentic</a> side, started from template the same way.
-      </p>
-    </div>
-    <div class="split">
-      <div class="text">
-        <h3>How you start</h3>
-        <ol class="steps">
-          {templateStart.map((s) => <li><strong>{s.step}</strong>{s.command && <code>{s.command}</code>} {s.detail}</li>)}
-        </ol>
-      </div>
-      <div class="text">
-        <h3>What you own</h3>
-        <ul>
-          {templateOwn.map((item) => <li>{item}</li>)}
-        </ul>
-        <p>
-          Template has no plugin system and no hidden framework. Each solved problem is ordinary code in your
-          repository, documented where it lives, so you can read it, change it or replace it.
-        </p>
-      </div>
-    </div>
+    <ProductionUse />
   </section>
 
   <section class="section">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>The pieces</span>
-      <h2>For the problems almost every product has.</h2>
-      <p class="lede">You can use each one without the template.</p>
+      <span class="eyebrow" data-quiet>The libraries</span>
+      <h2>Five open-source libraries share the same language.</h2>
+      <p class="lede">Write a rule in code or build it visually. Check one record, filter a list in memory
+        or find matches in your database. Use the same conditions to check permissions and control which changes a state machine allows.</p>
     </div>
     <StackMap view="whole" focus="building-blocks" />
     <ul class="packages">
@@ -103,10 +59,9 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
   <section class="section anchor-target" id="how-they-fit">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>How they fit together</span>
-      <h2>One rule language, from the database to the screen.</h2>
+      <h2>How a team sets an approval limit.</h2>
       <p class="lede">
-        Each piece reads the one beneath it. A rule a tenant writes in the builder is the same JSON that
-        permissions checks and that the database query filters by, so the three never disagree.
+        Suppose a team wants any member to be able to approve purchases under $500.
       </p>
     </div>
     <ol class="pitches">
@@ -120,6 +75,49 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
     </ol>
   </section>
 
+  <section class="section anchor-target" id="template">
+    <div class="card" data-raised>
+      <div class="card-head">
+        <span class="eyebrow"><span class="status-dot"></span>template</span>
+        <span class="tag" data-tone="open">MIT</span>
+      </div>
+      <h2 class="display-3">Our example app uses all five libraries.</h2>
+      <p>Template is a complete SaaS app you can copy and own. See how we combine permissions and transitions to check who can change a member’s role.</p>
+      <ul>
+        {templatePlain.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="card-links">
+        <a class="text-link" href="/building-blocks/technical/#template">Technical details</a>
+        <a class="text-link" href="https://github.com/inixiative/template">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-target" id="starting-from-template">
+    <div class="section-heading">
+      <h2>Starting from template</h2>
+      <p class="lede">We started <a class="text-link" href="/agentic/#kingdom">Kingdom</a> from the same template.</p>
+    </div>
+    <div class="split">
+      <div class="text">
+        <h3>How you start</h3>
+        <ol class="steps">
+          {templateStart.map((s) => <li><strong>{s.step}</strong>{s.command && <code>{s.command}</code>} {s.detail}</li>)}
+        </ol>
+      </div>
+      <div class="text">
+        <h3>What you own</h3>
+        <ul>
+          {templateOwn.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>
+          Template has no plugin system and no hidden framework. Each solved problem is ordinary code in your
+          repository, documented where it lives, so you can read it, change it or replace it.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section anchor-target" id="developer-experience">
     <div class="section-heading">
       <span class="eyebrow" data-quiet>Developer experience</span>
@@ -127,14 +125,13 @@ const anchor = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
     </div>
     <div class="text">
       <p>
-        These tools help while you build, and none of them ends up in your product. Atlas keeps a map of what
-        is where in the code. Gloss keeps notes about the code out of the code, and hands them to an
-        agent when it reads that file. Config gives every project the same setup.
+        We use Atlas to map the codebase and Gloss to explain decisions
+        alongside the files they affect. When an agent reads a file, Gloss gives it the notes
+        for that file. Config gives every project the same setup.
       </p>
       <p>
-        Template comes with its own: several copies of a project can run side by side without colliding,
-        a guided setup creates a new project's accounts and services, and automatic checks stop code that
-        rebuilds something the project already has.
+        In Template, you can run two branches of a project side by side. Each gets its own database,
+        storage and ports. A guided setup creates the accounts and services for a new project.
       </p>
     </div>
     <figure class="area-figure"><ToolsDiagram /></figure>

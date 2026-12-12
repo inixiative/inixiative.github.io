@@ -36,13 +36,6 @@ export type StackEdge = {
   why: string;
 };
 
-export const tiers: { id: Tier; label: string; line: string; href: string }[] = [
-  { id: "building-blocks", label: "Building blocks", line: "Open libraries, and the template built from them", href: "/building-blocks/" },
-  { id: "developer-experience", label: "Developer experience", line: "Tools that help you work, without changing your code", href: "/building-blocks/#developer-experience" },
-  { id: "agentic", label: "Agentic", line: "Tools that keep agents working the way you do", href: "/agentic/" },
-  { id: "governance", label: "Governance", line: "Designs for cooperation at scale", href: "/governance/" },
-];
-
 export const nodes: StackNode[] = [
   // Building blocks, in Aron's order: field-map at the base.
   { id: "field-map", label: "field-map", tier: "building-blocks", group: "libraries", licence: "MIT", line: "Your Prisma or JSON schema, readable at runtime", href: "/building-blocks/#field-map" },
@@ -56,7 +49,7 @@ export const nodes: StackNode[] = [
   { id: "worktrees", label: "worktrees", tier: "developer-experience", group: "template-tooling", licence: "MIT", line: "A worktree per task, with its own database and ports", href: "/building-blocks/#worktrees" },
   { id: "init", label: "init", tier: "developer-experience", group: "template-tooling", licence: "MIT", line: "Sets up hosting, database and secrets for a new project", href: "/building-blocks/#init" },
   { id: "ci-rules", label: "CI rules", tier: "developer-experience", group: "template-tooling", licence: "MIT", line: "Checks that hold the codebase to its own conventions", href: "/building-blocks/#ci-rules" },
-  { id: "template", label: "template", tier: "building-blocks", group: "template", licence: "MIT", state: "progress", line: "The whole SaaS app, built from the libraries", href: "/building-blocks/#template" },
+  { id: "template", label: "template", tier: "building-blocks", group: "template", licence: "MIT", state: "progress", line: "Our example SaaS app, built with all five libraries", href: "/building-blocks/#template" },
 
   // Agentic
   { id: "foundry", label: "Foundry", tier: "agentic", group: "machine", licence: "BSL 1.1", state: "progress", line: "The workspace around your agent", href: "/foundry/" },
@@ -101,7 +94,7 @@ export const edges: StackEdge[] = [
   ...["field-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss"].map(
     (user): StackEdge => ({ base: "config", user, kind: "uses", why: `${user} builds with config` }),
   ),
-  { base: "transitions", user: "template", kind: "uses", next: true, why: "template moves onto transitions next" },
+  { base: "transitions", user: "template", kind: "uses", why: "template checks role changes with transitions" },
   { base: "gloss", user: "template", kind: "uses", next: true, why: "template adopts gloss next" },
 
   // Agentic packages

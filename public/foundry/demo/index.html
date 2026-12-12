@@ -3686,7 +3686,6 @@ const FI = (function () {
     const N = [
       [["input", "n_done", "Input", r.input || "Your message"]],
       [["router", "n_done", "Classifier / Router", "change · executor"]],
-      [["carto", "n_done", "Cartographer", `${r.asked} regions · ${doms.length || 1} domain${doms.length > 1 ? "s" : ""}`]],
       (doms.length ? doms : ["none"]).map((d, i) => ["w:" + d, d === "none" ? "n_skip" : i < r.conf ? "n_warn" : "n_done", d === "none" ? "Wardens" : "Warden · " + d, d === "none" ? "No domain said yes" : (i < r.conf ? "yes · confirmed" : "yes") + " · rev " + (12 + i)]),
       [["plan", "n_done", "Sealed plan", r.ptrs.length + " pointer" + (r.ptrs.length === 1 ? "" : "s")]],
       [["layers", "n_done", "Delivered layers", r.ptrs.length ? r.ptrs.join(" ") : "charter + instructions"]],
@@ -3708,7 +3707,7 @@ const FI = (function () {
     const q = t.pointers;
     const ledger = `<div class="sec"><h3>Pointers delivered <small>chorus (†) and Herald (◇), each once, with its turn</small></h3>${q.chorus.length + q.herald.length ? `<div class="list">${q.chorus.map(([x, n]) => `<div class="li"><span class="ptr chorus" style="justify-self:start"><span class="k">†</span>${esc(x)}</span><button class="jump" data-jump="${n}">t${n} →</button></div>`).join("")}${q.herald.map(([x, n]) => `<div class="li"><span class="ptr herald" style="justify-self:start"><span class="k">◇</span>${esc(x)}</span><button class="jump" data-jump="${n}">t${n} →</button></div>`).join("")}</div>` : none("None yet.")}</div>`;
     return `<div class="lp" style="max-width:1100px"><div class="sec"><h3>Life of the work ${NEW} <small>plan → build → review → land</small></h3>${life}</div>
-      <div class="sec"><h3>Turn flow <small>Input → Classifier/Router → Cartographer → Wardens → Sealed plan → Delivered layers → Executor → Delivery → Tasks → Guards → Writeback</small></h3>${scrub}<div style="margin-top:10px">${loopGraph(t, sel)}</div></div>
+      <div class="sec"><h3>Turn flow <small>Input → Classifier/Router → Wardens → Sealed plan → Delivered layers → Executor → Delivery → Tasks → Guards → Writeback</small></h3>${scrub}<div style="margin-top:10px">${loopGraph(t, sel)}</div></div>
       ${rest.replace(/<\/div>\s*$/, "")}${ledger}</div>`;
   }
   function drawerHTML() {
@@ -3721,7 +3720,6 @@ const FI = (function () {
         <div class="xp"><div class="t">${icon("n_done")}Warden · auth<span class="conf">confidence 0.64</span></div><div>Decision: yes · not confirmed</div><q>Bearer-only auth applies to member reads.</q><div class="snip">† AUTH.md §bearer-only</div></div>`
         : id.startsWith("g:") ? `<div class="xp"><div class="t">${icon("n_warn")}Guard · Edit<span class="conf">flagged</span></div><div>Tool: Edit validateThreadsGrant.test.ts</div><q>A hand-built grant row in a test. Use the factories.</q><div class="snip">† TESTING.md §dynamic factories</div></div>`
         : id === "router" ? `<dl class="kvs"><dt>Classification</dt><dd>change · permissions</dd><dt>Route</dt><dd>executor</dd><dt>Agent</dt><dd>Your agent (Claude Code · Opus 5.5 · high)</dd></dl>`
-        : id === "carto" ? `<dl class="kvs"><dt>Domains</dt><dd>permissions 0.82 · auth 0.64 · testing 0.31</dd><dt>Layers</dt><dd>3 region knowledge files warm</dd></dl>`
         : `<dl class="kvs"><dt>Node</dt><dd>${esc(id)}</dd><dt>Turn</dt><dd>t${t.loop[state.loopTurn[t.id] != null ? state.loopTurn[t.id] : t.loop.length - 1].n}</dd><dt>Duration</dt><dd>0.4 s</dd><dt>Tokens</dt><dd>1.2k</dd></dl>`;
     } else if (state.dtab === 1) {
       body = `<div class="xp"><div class="t">span · recognise.permissions<span class="conf">212 ms</span></div><div class="snip">input: moment summary + region recognise.md</div><div class="snip">output: yes — “changes who may read a thread”</div></div>
@@ -3851,7 +3849,7 @@ const FI = (function () {
       const tb = `<div class="itabs">${tabs.map((x, i) => `<button data-itab="${i}" aria-pressed="${state.itab === i}">${x}</button>`).join("")}</div>`;
       let body;
       if (state.itab === 0) body = `${kv([["Message", "msg_t" + s.id], ["Duration", "38 s"], ["Status", "completed"]])}
-        <div class="isec"><b>Stages</b>${["Classifier 0.2 s", "Cartographer 0.3 s", "Wardens (53 asked, 4 yes) 0.8 s", "Sealed plan 0.0 s", "Executor 36 s", "Delivery 0.1 s", "Guards 0.4 s", "Writeback 0.2 s"].map((x) => `<div class="ichip" style="justify-content:flex-start">${esc(x)}</div>`).join("")}</div>
+        <div class="isec"><b>Stages</b>${["Classifier 0.2 s", "Wardens (53 asked, 4 yes) 0.8 s", "Sealed plan 0.0 s", "Executor 36 s", "Delivery 0.1 s", "Guards 0.4 s", "Writeback 0.2 s"].map((x) => `<div class="ichip" style="justify-content:flex-start">${esc(x)}</div>`).join("")}</div>
         <div class="isec"><b>Artifacts</b><div>validateThreadsGrant.ts (edit) · <span class="ichip">json</span></div><div>bun test output (log) · <span class="ichip">json</span></div></div>
         <div class="isec"><b>Completion evidence</b><div>Turn sealed · journal written · Archive capture queued</div></div>
         <div class="isec"><b>Native execution evidence</b>${["tool_use Read apps/api/src/modules/signet/validateThreadsGrant.ts", "tool_result · 2,000-char preview…", "tool_use Bash bun test validateThreadsGrant", "tool_result · 15 pass"].map((x) => `<div class="snip" style="font:400 11px var(--mono);background:var(--bg);border-radius:6px;padding:4px 6px">${esc(x)}</div>`).join("")}</div>`;
@@ -4276,7 +4274,7 @@ const FI = (function () {
       const r = t.loop.find((x) => String(x.n) === String(s.id)) || row;
       const tb = `<div class="rtabs">${tabs.map((x, i) => `<button data-itab="${i}" aria-pressed="${state.itab === i}"><span class="lbl" style="display:inline">${x}</span></button>`).join("")}</div>`;
       let body;
-      if (state.itab === 0) body = `${kv([["Message", "msg_t" + esc(s.id)], ["Duration", "38 s"], ["Status", "completed"]])}<div class="isec"><b>Stages</b>${["Classifier 0.2 s", "Cartographer 0.3 s", `Wardens (${r.asked} asked, ${r.yes} yes) 0.8 s`, "Sealed plan 0.0 s", "Executor 36 s", "Delivery 0.1 s", "Guards 0.4 s", "Writeback 0.2 s"].map((x) => `<div class="ichip" style="justify-content:flex-start">${esc(x)}</div>`).join("")}</div>
+      if (state.itab === 0) body = `${kv([["Message", "msg_t" + esc(s.id)], ["Duration", "38 s"], ["Status", "completed"]])}<div class="isec"><b>Stages</b>${["Classifier 0.2 s", `Wardens (${r.asked} asked, ${r.yes} yes) 0.8 s`, "Sealed plan 0.0 s", "Executor 36 s", "Delivery 0.1 s", "Guards 0.4 s", "Writeback 0.2 s"].map((x) => `<div class="ichip" style="justify-content:flex-start">${esc(x)}</div>`).join("")}</div>
         <div class="isec"><b>Artifacts</b><div>validateThreadsGrant.ts (edit) · <span class="ichip">json</span></div><div>bun test output (log) · <span class="ichip">json</span></div></div><div class="isec"><b>Completion evidence</b><div>Turn sealed · journal written · Archive capture queued</div></div>
         <div class="isec"><b>Native execution evidence</b>${["tool_use Read apps/api/src/modules/signet/validateThreadsGrant.ts", "tool_result · 2,000-char preview…", "tool_use Bash bun test validateThreadsGrant", "tool_result · 15 pass"].map((x) => `<div style="font:400 11px var(--mono);background:var(--bg);border-radius:6px;padding:4px 6px">${esc(x)}</div>`).join("")}</div>`;
       else if (state.itab === 1) body = `<div class="isec"><b>Span tree</b>${["turn", "· classify", "· route", "· wardens", "·· recognise." + (r.names.split(",")[0] || "none"), "·· confirm." + (r.names.split(",")[0] || "none"), "· executor", "·· tool Read", "·· tool Bash", "· guards", "· writeback"].map((x) => `<button class="ichip" data-insp="span:${esc(x.replace(/[·\s]/g, ""))}" style="justify-content:flex-start">${esc(x)}</button>`).join("")}</div>`;
@@ -4386,7 +4384,6 @@ const FI = (function () {
     const cols = [
       [["input", "n_done", "Input", r.input || "Your message"]],
       [["router", "n_done", "Classifier / Router", "change · executor"]],
-      [["carto", "n_done", "Cartographer", `${r.asked} regions · ${doms.length} domain${doms.length > 1 ? "s" : ""}`]],
       doms.map((d, i) => ["w:" + d, d === "none" ? "n_skip" : i < r.conf ? "n_warn" : "n_done", d === "none" ? "Wardens" : "Warden · " + d, d === "none" ? "No domain said yes" : (i < r.conf ? "yes · confirmed" : "yes") + " · rev " + (12 + i)]),
       [["plan", "n_done", "Sealed plan", r.ptrs.length + " pointer" + (r.ptrs.length === 1 ? "" : "s")]],
       [["layers", "n_done", "Delivered layers", r.ptrs.length ? r.ptrs.join(" ").replace(/[†◇]\s?/g, "") : "charter + instructions"]],
@@ -4695,7 +4692,7 @@ const FI = (function () {
   function flowNodes(r) {
     const doms = r.names && r.names !== "—" ? r.names.split(/,\s*/) : [];
     const wardens = doms.map((d, i) => ["w:" + d, i < r.conf ? "n_warn" : "n_done", "Warden · " + d, (i < r.conf ? "yes · confirmed" : "yes") + " · rev " + (12 + i)]).concat([["w:others", "n_skip", `${r.asked - doms.length} more regions`, "asked · said no"]]);
-    const rowA = [[["input", "n_done", "Input", r.input || "Your message"]], [["router", "n_done", "Classifier / Router", "change · executor"]], [["carto", "n_done", "Cartographer", `${r.asked} regions · ${doms.length} yes`]], wardens, [["plan", "n_done", "Sealed plan", r.ptrs.length + " pointer" + (r.ptrs.length === 1 ? "" : "s")]]];
+    const rowA = [[["input", "n_done", "Input", r.input || "Your message"]], [["router", "n_done", "Classifier / Router", "change · executor"]], wardens, [["plan", "n_done", "Sealed plan", r.ptrs.length + " pointer" + (r.ptrs.length === 1 ? "" : "s")]]];
     const rowB = [[["layers", "n_done", "Delivered layers", r.ptrs.length ? r.ptrs.join(" ").replace(/[†◇]\s?/g, "") : "charter + instructions"]], [["exec", "n_done", "Executor", r.exec || "Claude Opus 5.5"]],
       [["deliv", "n_done", "Delivery ledger", r.deliv], ["tasks", r.tasks ? "n_done" : "n_skip", "Tasks", r.tasks || "No change"], ["g:0", r.guard[0] === "ok" ? "n_done" : "n_warn", "Guards", r.guard[1]]],
       doms.length ? doms.map((d) => ["wb:" + d, /pending|writeback/.test(r.learn) ? "n_active" : "n_done", "Writeback · " + d, r.learn]) : [["wb:none", "n_skip", "Writeback", "Nothing to learn"]]];

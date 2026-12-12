@@ -1,0 +1,39 @@
+---
+// The same condition can be part of a query, a permission or a state change.
+const lines = Array.from({ length: 25 }, (_, i) => i - 12);
+const uses = ["Filters", "Permissions", "State machines"];
+---
+<div class="field rule-figure" role="img" aria-label="The same rule can filter records, check permissions and decide which state changes are allowed.">
+  <span>Your rule</span>
+  <svg viewBox="0 0 540 324" fill="none" aria-hidden="true">
+    <g stroke="currentColor">
+      {lines.map(i => (
+        <path d={`M93 ${84 + i*1.5} l177 57 177 -57 -177 -57 Z`}
+          opacity={0.18 + (i+12)/50} />
+      ))}
+    </g>
+    <circle cx="270" cy="84" r="4" fill="currentColor" />
+    {uses.map((_, n) => (
+      <g transform={`translate(${90 + 180*n} 0)`}>
+        <g stroke="currentColor">
+          {lines.map(i => (
+            <path d={`M ${(1-n)*150 + i*1.5} 117 C ${(1-n)*150 + i*2} 200 ${i*3} 161 ${i*1.5} 258
+              M-80 ${258+i*1.35} l80 39 80 -39 -80 -39 Z`} opacity={.46 + i/46} />
+          ))}
+        </g>
+        <circle cy="258" r="4" fill="currentColor" />
+      </g>
+    ))}
+  </svg>
+  <div>{uses.map(label => <span>{label}</span>)}</div>
+</div>
+<style>
+  .rule-figure {
+    container-type: inline-size;
+    text-align: center;
+    padding-block: 1rem;
+  }
+  svg { display: block; width: 100%; margin-block: .4rem; }
+  span { color: hsl(var(--foreground)); font: 550 clamp(.75rem, 3.55cqi, 1.1875rem)/1.25 var(--font-sans); }
+  .rule-figure > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+</style>
