@@ -101,7 +101,7 @@ export const edges: StackEdge[] = [
   ...["field-map", "json-rules", "permissions", "transitions", "rules-builder", "atlas", "gloss"].map(
     (user): StackEdge => ({ base: "config", user, kind: "uses", why: `${user} builds with config` }),
   ),
-  { base: "transitions", user: "template", kind: "uses", next: true, why: "template moves onto transitions next" },
+  { base: "transitions", user: "template", kind: "uses", why: "template checks role changes with transitions" },
   { base: "gloss", user: "template", kind: "uses", next: true, why: "template adopts gloss next" },
 
   // Agentic packages

@@ -136,7 +136,7 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
         atlas: "A map of your code",
         gloss: "Explanations kept out of the source",
         config: "The shared toolchain and theme",
-        template: "Consumes all of them",
+        template: "Uses all five libraries",
       }
     : {};
   const P: Record<string, Place> = {
@@ -198,7 +198,7 @@ const librariesScene = (view: "blocks" | "vocabulary"): Scene => {
       "field-map is the base: json-rules and permissions read its map. permissions is built on json-rules. " +
       "transitions is built on json-rules and permissions. rules-builder is built on json-rules. " +
       "Developer experience: atlas (uses json-rules), gloss, config (the toolchain under every package), and the worktrees, init and CI rules that come with template. " +
-      "template uses field-map, json-rules, permissions, rules-builder, atlas and config, and moves onto transitions and gloss next.",
+      "template uses field-map, json-rules, permissions, transitions, rules-builder, atlas and config. Support for gloss is planned.",
     box: [-40, P.template.y - 40, 1200, bottom + 40 - (P.template.y - 40)],
     layers: [
       { c: "backdrop", items: back },
@@ -632,8 +632,11 @@ const wholeScene = (): Scene => {
   ];
   // The libraries hold the template layer up, each on a post to its underside.
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-  // What template will adopt next (transitions, gloss) is shown only on the technical graph.
-  const posts = ["field-map", "json-rules", "permissions", "rules-builder"].map((id) => {
+  // Planned dependencies appear only on the technical graph.
+  const libraries = es.filter((e) =>
+    e.user === "template" && e.kind === "uses" && !e.next && byId.get(e.base)?.group === "libraries"
+  );
+  const posts = libraries.map(({ base: id }) => {
     const p = pl[id];
     const [ax, ay] = topOf(id);
     const [bx, by] = iso(clamp(p.x, tpl.x + 0.4, tpl.x + tpl.w - 0.4), clamp(p.y, tpl.y + 0.4, tpl.y + tpl.d - 0.4), Z.template - tpl.t);

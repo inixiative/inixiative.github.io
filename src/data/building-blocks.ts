@@ -48,15 +48,15 @@ export const packages: Piece[] = [
   },
   {
     name: "permissions",
-    plain: "Decides who can see and change each record, from the data you already have.",
+    plain: "A project lead delegates approval to a teammate. If the lead loses that authority, the grant stops working on the next check, even if the teammate passed it on. Your app checks its own records without a separate permissions database.",
     line: "RBAC, ABAC and ReBAC in one engine, decided on your own records.",
     points: [
-      "No separate tuple store to keep in sync. createRebacCheck decides on the rows you already have, walked through the schema map you pass; createHydrator loads them through your own load function.",
+      "makeRebacCheck evaluates permissions on your own records. With makeHydrator you supply a batch loader for related records. There’s no separate relationship store to keep in sync.",
       "Entitlements and delegates: a grant is checked again against whoever granted it, every time it is used. You can only hand on what you could do yourself.",
       "Rules are json-rules, down to a rule a tenant writes on one record.",
       "A small core you can read. Its runtime dependencies are field-map, json-rules and lodash-es.",
     ],
-    links: pkgLinks("permissions"),
+    links: [...pkgLinks("permissions"), { label: "Compare permissions engines", href: `${gh("permissions")}/blob/main/COMPARISON.md` }],
   },
   {
     name: "transitions",
@@ -175,29 +175,25 @@ export const templateTechnical: { title: string; body: string; href: string }[] 
 /** How the building blocks compose, bottom up: each reads the one beneath it (/building-blocks, "How they fit together"). */
 export const composition: { name: string; does: string; href?: string }[] = [
   {
-    name: "field-map describes your data.",
-    does: "It lists the fields on each record and how records relate. The rules engine and permissions library read the same map.",
+    name: "field-map describes the purchase.",
+    does: "Your database already records the amount and which team owns the purchase. The libraries read that structure from your schema.",
   },
   {
-    name: "json-rules writes rules over that data.",
-    does: "A rule is plain JSON naming those fields, such as \"the status is open and the person is on the record's team\". The same rule checks one record in memory, or compiles to a Prisma query or a SQL WHERE clause that finds every matching row. Because a rule is data, you can store it, validate it and let a tenant edit it.",
+    name: "json-rules checks the amount.",
+    does: "You can check a single purchase against the $500 limit or use the same rule to find every purchase below it in your database.",
   },
   {
-    name: "permissions are rules about who can do what.",
-    does: "Roles, walks along relations (a member of an organization can read its projects) and conditions on the record and on the person acting are all json-rules rules, decided on the rows you already have. There is no second store to keep in sync, and anything a person hands on is checked against what they could do themselves.",
+    name: "permissions checks team membership.",
+    does: "When someone tries to approve a purchase, your app checks their membership against the team that owns it. A member of another team can’t approve it under this rule.",
   },
   {
-    name: "transitions are rules about a record's lifecycle.",
-    does: "They say which moves are open from the current state, such as draft to approved, and who may make each one, by asking permissions. The same rules list the actions open on one record and compile to a query for every record an action is open to.",
+    name: "transitions checks the change.",
+    does: "A member can approve a pending purchase under the limit. Once someone approves it, that same action is no longer available.",
   },
   {
-    name: "rules-builder is the screens for editing rules.",
-    does: "It reads the same map and offers only the fields and operators the engine can run, so whatever a person builds will run.",
+    name: "rules-builder lets the team change the limit.",
+    does: "You choose which fields people can edit. The team can raise the limit to $750 while you keep the membership requirement in place.",
     href: "/rules-builder/",
-  },
-  {
-    name: "template puts them in one SaaS app you own.",
-    does: "Template uses field-map, json-rules, permissions and rules-builder for its data, its rules and who can do what, alongside sign-in, organizations, background jobs, email and the admin screens. Transitions works beside it and is not wired into template yet.",
   },
 ];
 
