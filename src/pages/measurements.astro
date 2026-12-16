@@ -1,0 +1,337 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../data/measurements.json";
+
+const fmtInt = (n: number | null) => (n === null ? "—" : n.toLocaleString("en-US"));
+const fmtTok = (n: number | null) => {
+  if (n === null) return "—";
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
+  return String(n);
+};
+const fmtDuration = (ms: number) => {
+  const s = Math.round(ms / 1000);
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}m ${String(rem).padStart(2, "0")}s`;
+};
+const statusTone = (s: string) => {
+  if (s === "measured") return "open";
+  if (s === "preliminary") return "progress";
+  if (s === "negative") return "negative";
+  return undefined;
+};
+const ref = data.referenceRepo;
+const dev = data.stage1And2Probes.devBaseline;
+const sanity = data.stage1And2Probes.crossProviderSanity;
+---
+<Base
+  title="Measurements & Benchmarks · Oracle · inixiative"
+  description="Empirical token, latency, accuracy, and subscription-window measurements for Oracle reminder routing and replay across models and repository sizes."
+  domain="agentic"
+  current="agentic"
+  light
+  signoff
+>
+  <section class="hero">
+    <span class="eyebrow">Oracle · Measurements Ledger</span>
+    <h1 class="display-1">What we have measured — and what we haven’t.</h1>
+    <p class="lede">
+      This ledger tracks every empirical measurement behind Oracle’s reminder routing and replay evaluation.
+      Every figure carries its sample size, date, model, and finding record. Claims without held-out evidence are marked
+      <strong>Unmeasured</strong> explicitly.
+    </p>
+    <p class="meta">
+      Updated {data.updatedAt} · Schema <code>{data.schemaVersion}</code> · Oracle <code>{data.oracleCommit}</code> · Reference repo <code>{ref.name}@{ref.commit}</code>
+    </p>
+    <div class="actions">
+      <a class="button" href="#claims">Claims ledger</a>
+      <a class="button button-secondary" href="#scale">Cost by project size</a>
+      <a class="button button-secondary" href="#automaton">Replay runs</a>
+      <a class="button button-secondary" href="/oracle/">Back to Oracle</a>
+    </div>
+  </section>
+
+  <section class="section" id="claims">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>1 · Claims ledger</span>
+      <h2>Status of every causal claim.</h2>
+      <p class="lede">
+        No dashboards of invented projections. Each row names a claim, whether we have measured it, and where the gaps remain.
+      </p>
+    </div>
+    <div tabindex="0" role="region" aria-labelledby="claims-caption" class="m-table-wrap">
+      <table class="m-table m-table-claims">
+        <caption id="claims-caption" class="sr-only">Claims ledger and measurement status</caption>
+        <thead>
+          <tr>
+            <th scope="col">Claim</th>
+            <th scope="col">Status</th>
+            <th scope="col">Evidence &amp; sample</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.claims.map((row) => (
+            <tr>
+              <th scope="row">{row.claim}</th>
+              <td><span class="tag" data-tone={statusTone(row.status)}>{row.status}</span></td>
+              <td class="m-mono">{row.nLabel} · {row.date} ({row.era})</td>
+              <td>{row.summary}{row.findingId ? <> <code class="m-id">{row.findingId}</code></> : null}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="scale">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>2 · Project scale &amp; routing cost model</span>
+      <h2>How reminder routing scales with codebase size.</h2>
+      <p class="lede">
+        Reference codebase <code>{ref.name}@{ref.commit}</code>: <strong>{fmtInt(ref.codeFiles)} code files</strong> ({fmtInt(ref.codeLoc)} LoC, {(ref.codeBytes / 1024 / 1024).toFixed(2)} MB),
+        <strong> {fmtInt(ref.docFiles)} docs</strong> ({fmtInt(ref.docLines)} lines, {(ref.docBytes / 1024 / 1024).toFixed(2)} MB),
+        compiled into <strong>{ref.regions} regions</strong> (~{fmtTok(ref.regionBundleEstTokens)} est. tokens).
+      </p>
+    </div>
+    <p class="prose-note">{data.analyticalModelCheck.description}</p>
+    <div tabindex="0" role="region" aria-labelledby="scale-caption" class="m-table-wrap">
+      <table class="m-table m-table-scale">
+        <caption id="scale-caption" class="sr-only">Repository scale and estimated Stage 1 cached reads per turn</caption>
+        <thead>
+          <tr>
+            <th scope="col">Repository</th>
+            <th scope="col">Class</th>
+            <th scope="col">Code LoC</th>
+            <th scope="col">Docs</th>
+            <th scope="col">Regions</th>
+            <th scope="col">Bundle (est. tok)</th>
+            <th scope="col">Median region</th>
+            <th scope="col">Est. Stage 1 cached reads / turn</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.repoScale.map((row) => (
+            <tr>
+              <th scope="row"><code>{row.repo}</code></th>
+              <td>{row.scaleClass}</td>
+              <td class="m-num">{fmtInt(row.codeLoc)}</td>
+              <td class="m-num">{row.docFiles === null ? "—" : `${row.docFiles} (${row.docKb} KB)`}</td>
+              <td class="m-num">{row.regions}</td>
+              <td class="m-num">{fmtTok(row.bundleEstTokens)}</td>
+              <td class="m-num">{row.medianRegionKb === null ? "—" : `${row.medianRegionKb} KB`}</td>
+              <td class="m-num">{fmtTok(row.estStage1CachedReadsPerTurn)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="routing">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>3 · Stage 1 screening &amp; Stage 2 confirmation</span>
+      <h2>Model accuracy, latency, and token telemetry.</h2>
+      <p class="lede">
+        Full-set dev baseline ({dev.date}, {dev.era}): <code>{dev.stage1Model}</code> + <code>{dev.stage2Model}</code> reached
+        <strong> {dev.coreHits}/{dev.coreTotal}</strong> core hits and <strong>{dev.falseYes}/{dev.negativeTotal}</strong> false positives
+        (<code>{dev.findingId}</code>). Below is our cross-provider sanity probe ({sanity.date}, {sanity.scope}):
+      </p>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="l1-caption" class="m-table-wrap">
+      <table class="m-table m-table-l1">
+        <caption id="l1-caption" class="sr-only">Stage 1 screening model comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage 1 model</th>
+            <th scope="col">Cells</th>
+            <th scope="col">Recall</th>
+            <th scope="col">False-yes</th>
+            <th scope="col">Precision</th>
+            <th scope="col">p50 / p95</th>
+            <th scope="col">Cache reads / writes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sanity.stage1.map((row) => (
+            <tr>
+              <th scope="row"><code>{row.model}</code> <span class="m-sub">({row.effort})</span></th>
+              <td class="m-num">{row.cells}</td>
+              <td class="m-num">{row.tp}/{row.posTotal} ({row.recallPct}%)</td>
+              <td class="m-num">{row.fp}/{row.negTotal} ({row.falseYesPct}%)</td>
+              <td class="m-num">{row.precisionPct}%</td>
+              <td class="m-num">{row.p50Ms}ms / {row.p95Ms}ms</td>
+              <td class="m-num">{row.cacheReadTokens === null ? "unreported" : `${fmtTok(row.cacheReadTokens)} / ${fmtTok(row.cacheWriteTokens)}`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="l2-caption" class="m-table-wrap m-gap">
+      <table class="m-table m-table-l2">
+        <caption id="l2-caption" class="sr-only">Stage 2 confirmation model comparison on frozen yes-set</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage 2 model (frozen yes-set)</th>
+            <th scope="col">Cells</th>
+            <th scope="col">True hits kept</th>
+            <th scope="col">False-yes rejected</th>
+            <th scope="col">Valid pointers</th>
+            <th scope="col">p50 / p95</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sanity.stage2.map((row) => (
+            <tr>
+              <th scope="row"><code>{row.model}</code> <span class="m-sub">({row.effort})</span></th>
+              <td class="m-num">{row.cells}</td>
+              <td class="m-num">{row.keptPos}/{row.posTotal}</td>
+              <td class="m-num">{row.droppedNeg}/{row.negTotal}</td>
+              <td class="m-num">{row.validPointers}/{row.keptPos}</td>
+              <td class="m-num">{row.p50Ms}ms / {row.p95Ms}ms</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="setup-cost">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>4 · Initial setup &amp; keep-warm cost</span>
+      <h2>Lifecycle overhead beyond per-turn routing.</h2>
+      <p class="lede">
+        Initial region compilation, cold cache writes, idle keep-warm, and incremental doc re-warms are tracked separately so hidden fixed costs stay visible.
+      </p>
+    </div>
+    <div class="card-grid">
+      {data.initialSetupCost.map((item) => (
+        <article class="card">
+          <span class="tag" data-tone={statusTone(item.status)}>{item.status}</span>
+          <h3 class="display-3">{item.phase}</h3>
+          <p><strong>{item.measuredValue}</strong></p>
+          <p class="meta">{item.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="automaton">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>5 · Replay usage by model &amp; fixture covariates</span>
+      <h2>Individual Automaton runs (plan vs. execute).</h2>
+      <p class="lede">
+        We publish individual runs until <code>n &ge; 5</code> per cell — no averages of one or two runs, and no invented S/M/L tiers before covariates prove what predicts tokens.
+        Tokens by class are primary; subscription-window percentages are secondary and whole-percent rounded.
+      </p>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="runs-caption" class="m-table-wrap">
+      <table class="m-table m-table-runs">
+        <caption id="runs-caption" class="sr-only">Individual Automaton replay runs with token usage and ex-ante fixture covariates</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fixture &amp; run</th>
+            <th scope="col">Covariates</th>
+            <th scope="col">Model</th>
+            <th scope="col">Uncached + Out</th>
+            <th scope="col">Cache reads</th>
+            <th scope="col">Peak ctx</th>
+            <th scope="col">Tools / Turns</th>
+            <th scope="col">Wall time</th>
+            <th scope="col">Blind verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.automatonRuns.map((run) => (
+            <tr>
+              <th scope="row"><code>{run.fixtureCode}</code> · {run.runType}</th>
+              <td class="m-mono">{run.covariates.goldenFiles}f (+{run.covariates.goldenLinesAdded}/-{run.covariates.goldenLinesRemoved}), {run.covariates.promptForm}</td>
+              <td class="m-mono">{run.model}</td>
+              <td class="m-num">{fmtTok(run.uncachedPlusOutput)}</td>
+              <td class="m-num">{fmtTok(run.cacheRead)}</td>
+              <td class="m-num">{fmtTok(run.peakContext)}</td>
+              <td class="m-num">{run.toolCalls} / {run.agentSteps}</td>
+              <td class="m-num">{fmtDuration(run.durationMs)}</td>
+              <td>{run.verdict}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="m-gap">
+      <h3>Models not yet measured on replay</h3>
+      <div class="card-grid">
+        {data.notYetMeasuredModels.map((m) => (
+          <article class="card">
+            <span class="tag">{m.status}</span>
+            <h4 class="m-card-title"><code>{m.model}</code></h4>
+            <p class="meta">{m.tier}</p>
+            <p>{m.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="negative">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>6 · What didn’t work</span>
+      <h2>Measured negative and null results.</h2>
+      <p class="lede">
+        Experiments that failed or stayed inside the run-to-run noise floor stay published here so we do not re-ship them.
+      </p>
+    </div>
+    <div class="card-grid">
+      {data.whatDidntWork.map((item) => (
+        <article class="card">
+          <span class="tag" data-tone="negative">{item.date}</span>
+          <h3 class="display-3">{item.title}</h3>
+          <p>{item.summary}</p>
+          <p class="meta"><code>{item.findingId}</code></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="calibration">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>7 · Judge calibration &amp; methodology</span>
+      <h2>How we grade, isolate, and prevent leaks.</h2>
+    </div>
+
+    <div class="m-accordion">
+      <details open>
+        <summary>Judge calibration ({data.judgeCalibration.date})</summary>
+        <div class="m-details-body">
+          <p><strong>Cross-family labellers:</strong> {data.judgeCalibration.crossFamilyModels.join(" vs. ")} — primary agreement <strong>{data.judgeCalibration.primaryAgreement}</strong>.</p>
+          <p><strong>Blinding limitation disclosed:</strong> {data.judgeCalibration.armInferenceRate}.</p>
+          <p><strong>Blind diff-only failure mode:</strong> {data.judgeCalibration.blindDiffFailure}</p>
+        </div>
+      </details>
+      <details>
+        <summary>Replay isolation (H / A / C / B)</summary>
+        <div class="m-details-body">
+          <p>{data.methodology.replayShape}</p>
+        </div>
+      </details>
+      <details>
+        <summary>Trial vs. sealed Vault wall &amp; privacy</summary>
+        <div class="m-details-body">
+          <p>{data.methodology.vaultWall}</p>
+        </div>
+      </details>
+      <details>
+        <summary>Token accounting &amp; subscription-window caveats</summary>
+        <div class="m-details-body">
+          <p>{data.methodology.tokenAccounting}</p>
+          <p>{data.methodology.noSmallNAverages}</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</Base>
