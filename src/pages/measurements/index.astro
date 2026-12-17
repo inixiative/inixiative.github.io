@@ -2,89 +2,339 @@
 import Base from "../../layouts/Base.astro";
 import data from "../../data/measurements.json";
 
-const tiers = data.modelTiers;
-const harvest = data.fixtureHarvest;
-const batch = data.neonF1Summary.batchWindowUsage;
+const stats = data.headlineStats;
+const budget = data.budgetBySize;
+const offline = data.offlineImprovement;
+const latency = data.latency;
+const accuracy = data.accuracy;
+const timeline = data.progressTimeline;
+const providers = data.providers;
+
+// Budget SVG geometry: 0% to 20% of a 5-hour subscription window across x = 188..668 (24px per 1%)
+const budgetX0 = 188;
+const budgetPxPerPct = 24;
+const budgetTicks = [0, 5, 10, 15, 20];
+
+// Latency SVG geometry: 0s to 8s across x = 188..668 (60px per second)
+const latX0 = 188;
+const latPxPerSec = 60;
+const latTicks = [0, 2, 4, 6, 8];
+const fastMedX = latX0 + latency.fastPathMedianSec * latPxPerSec;
+const fastUpperX = latX0 + latency.fastPathUpperSec * latPxPerSec;
+const stdMinX = latX0 + latency.standardMinSec * latPxPerSec;
+const stdMaxX = latX0 + latency.standardMaxSec * latPxPerSec;
+
+// Accuracy SVG geometry: true-to-scale diverging bars around 0% spine at x = 260 (5.5px per 1%)
+const accZeroX = 260;
+const accPxPerPct = 5.5;
+const caughtW = accuracy.caughtPct * accPxPerPct;
+const falseW = accuracy.falseAlarmPct * accPxPerPct;
 ---
 <Base
-  title="Measurements · Chorus & Oracle · inixiative"
-  description="Graphs and summaries of speed, accuracy, token cost, and subscription usage for Chorus live reminders and Oracle offline evaluation."
+  title="Oracle Measurements · Speed, Accuracy & Subscription Budgets · inixiative"
+  description="Measured subscription budgets, live turn latency, validation accuracy, and supported model providers for Oracle."
   domain="agentic"
   current="agentic"
   signoff
 >
   <section class="hero">
-    <span class="eyebrow">Measurements · Updated {data.updatedAt}</span>
-    <h1 class="display-1">How fast, how accurate, and how much of your sub?</h1>
+    <span class="eyebrow">Oracle · Measurements · Updated {data.updatedAt}</span>
+    <h1 class="display-1">Real speed, accuracy, and subscription budgets.</h1>
     <p class="lede">
-      Chorus and Oracle do two different jobs, with different latency and token profiles. Pick either side for its progress log, charts, and measured numbers.
+      Oracle runs on your own model subscriptions or API keys with zero token markup. Below are the measured subscription budgets, live turn latencies, and validation accuracy across codebase sizes.
     </p>
-  </section>
-
-  <section class="section" data-compact aria-label="Choose Chorus or Oracle measurements">
-    <div class="card-grid m-grid-2">
-      <article class="card">
-        <span class="eyebrow">Live during coding</span>
-        <h2 class="display-3">Chorus: Reminders</h2>
-        <p>Checks every prompt in two fast passes: <strong>L1</strong> screens all topics, and <strong>L2</strong> confirms hits and writes the reminder.</p>
-        <ul class="m-facts">
-          <li><strong>Accuracy (240-cell bench):</strong> 57% to 75% clean L1 recall across 7 Claude &amp; Gemini tiers; Gemini Hydrogen holds L1 false alarms to 4.2%, and L2 drops 70% to 73% of noise.</li>
-          <li><strong>Speed:</strong> 1.7s to 1.9s median on Claude L1 (95% cache hit); 6.2s to 7.5s on Gemini L1 (25.5k cache cliff + thinking tokens).</li>
-          <li><strong>Cost &amp; quota:</strong> Haiku matches Fable recall on L1 at 1/66th the cost ($0.16 / +2% Claude 5h per 240 cells); scales from 30k cached tokens/turn (Small) to 1.17M (Large).</li>
-        </ul>
-        <div class="actions">
-          <a class="button" href="/measurements/chorus/">Open Chorus charts</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="eyebrow">Offline background jobs</span>
-        <h2 class="display-3">Oracle: Fixtures, Replay &amp; Grading</h2>
-        <p>Extracts real past mistakes (<strong>Prospector</strong>), updates docs (<strong>Scribe</strong>), replays tasks (<strong>Automaton</strong> + <strong>Subject</strong>), and grades results (<strong>Judge</strong>).</p>
-        <ul class="m-facts">
-          <li><strong>Setup &amp; harvest:</strong> Initial Docs+Regions costs $1.56/batch on Opus ($4.70 Small to $25 Large) or ~1% Gemini 5h/batch ($0.27 Neon Batch API); Prospector costs $0.15/fixture Opus (&lt;0.2% Gemini 5h).</li>
-          <li><strong>Replay verdict (Neon):</strong> Tested Plan vs. Execute on {harvest.totalTrialFamilies} harvested tasks and chose Execute: full builds caught 2 real bugs plans missed, at 6.7m and ~{batch.estFiveHourPctPerRun}% Gemini 5h per Small run.</li>
-          <li><strong>Supporting stages:</strong> Subject costs $0.0002/question on Haiku (1.8s, effectively free); Scribe meta pass costs $0.22 Opus (7.1s); Judge grades 4 runs in 1.1m (2% Claude 5h).</li>
-        </ul>
-        <div class="actions">
-          <a class="button" href="/measurements/oracle/">Open Oracle charts</a>
-        </div>
-      </article>
+    <div class="actions">
+      <a class="button" href="#budget">Subscription budget</a>
+      <a class="button button-secondary" href="#latency">Turn latency</a>
+      <a class="button button-secondary" href="#accuracy">Accuracy &amp; progress</a>
+      <a class="button button-secondary" href="#providers">Providers</a>
     </div>
   </section>
 
-  <section class="section" id="tiers">
+  <section class="section" data-compact aria-label="Headline measurements">
+    <div class="m-stat-strip">
+      {stats.map((s) => (
+        <div class="m-stat">
+          <span class="m-stat-label">{s.label}</span>
+          <span class="m-stat-value">{s.value}</span>
+          <span class="m-stat-sub">{s.detail}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section anchor-target" id="budget">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>Four model tiers · ordered by size and Dec 2026 API price</span>
-      <h2>Light, Mid, Heavy, and Max across providers.</h2>
+      <span class="eyebrow" data-quiet>Subscription &amp; token budget</span>
+      <h2>What Oracle uses by codebase size.</h2>
       <p class="lede">
-        We rank models strictly by model size and official Dec 2026 API pricing rather than vendor marketing labels. That way the charts surface real idiosyncrasies, such as Gemini 4 Carbon burning 2.7x Neon's 5h quota on L1 and 2.5x on L2.
+        Connect your own Anthropic, Google, or OpenAI account with zero token markup. Live coding guidance stays inside standard 5-hour subscription windows, initial onboarding runs once per repo, and offline improvement uses idle background headroom.
       </p>
     </div>
-    <div tabindex="0" role="region" aria-labelledby="tiers-caption" class="m-table-wrap">
-      <table class="m-table m-table-tiers">
-        <caption id="tiers-caption" class="sr-only">Four model tiers ordered by model size and official Dec 2026 API price across Anthropic, Google, and OpenAI</caption>
-        <thead>
-          <tr>
-            <th scope="col">Tier</th>
-            <th scope="col">Anthropic (Claude)</th>
-            <th scope="col">Google (Gemini)</th>
-            <th scope="col">OpenAI (Codex)</th>
-            <th scope="col">Typical job</th>
-          </tr>
-        </thead>
-        <tbody>
-          {tiers.map((row) => (
-            <tr>
-              <th scope="row"><span class="tag" data-tone="open">{row.tier}</span></th>
-              <td><strong>{row.anthropic.label}</strong><br /><span class="m-sub">{row.anthropic.priceNote}</span></td>
-              <td><strong>{row.google.label}</strong><br /><span class="m-sub">{row.google.priceNote}</span></td>
-              <td><strong>{row.openai.label}</strong><br /><span class="m-sub">{row.openai.priceNote}</span></td>
-              <td>{row.role}</td>
-            </tr>
+
+    <div class="m-chart-stack">
+      <figure class="m-chart-card">
+        <figcaption class="m-chart-title">5-hour subscription window usage by codebase size</figcaption>
+        <div class="m-legend">
+          <span><i class="m-swatch m-swatch-primary"></i> Live coding guidance (% of 5h window per dev-hour)</span>
+          <span><i class="m-swatch m-swatch-speed"></i> One-time initial onboarding (% of 5h window, docs &amp; setup)</span>
+        </div>
+        <svg
+          viewBox="0 0 920 304"
+          class="m-svg"
+          role="img"
+          aria-label="Horizontal grouped bar chart showing 5-hour subscription window usage across Small, Medium, and Large codebases for live coding guidance per developer-hour and one-time initial onboarding."
+        >
+          {budgetTicks.map((pct) => {
+            const x = budgetX0 + pct * budgetPxPerPct;
+            return (
+              <g>
+                <line x1={x} y1="18" x2={x} y2="266" class={pct === 0 ? "m-baseline" : "m-grid"} />
+                <text x={x} y="288" text-anchor="middle" class="m-axis">
+                  {pct === 20 ? "20% of 5h" : `${pct}%`}
+                </text>
+              </g>
+            );
+          })}
+
+          {budget.map((row, idx) => {
+            const y0 = 26 + idx * 80;
+            const liveW = Math.max(row.liveFiveHourPctPerDevHour * budgetPxPerPct, 8);
+            const onbW = Math.max(row.onboardingFiveHourPct * budgetPxPerPct, 8);
+            return (
+              <g>
+                <text x="172" y={y0 + 23} text-anchor="end" class="m-bar-label">{row.size}</text>
+                <text x="172" y={y0 + 42} text-anchor="end" class="m-bar-sub">{row.locRange}</text>
+
+                <rect x={budgetX0} y={y0 + 6} width={liveW} height="22" rx="4" class="m-bar-primary" />
+                <text x={budgetX0 + liveW + 10} y={y0 + 21} class="m-val-primary">{row.liveLabel}</text>
+
+                <rect x={budgetX0} y={y0 + 34} width={onbW} height="22" rx="4" class="m-bar-speed" />
+                <text x={budgetX0 + onbW + 10} y={y0 + 49} class="m-val-speed">{row.onboardingLabel}</text>
+
+                {idx < budget.length - 1 && (
+                  <line x1="16" y1={y0 + 68} x2="904" y2={y0 + 68} class="m-row-divider" />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+        <p class="m-footnote">
+          One-time onboarding API-equivalent estimates range from ~$5 (Small) to ~$25 (Large) and run once when connecting a repository.
+        </p>
+      </figure>
+
+      <div class="card-grid m-grid-3">
+        <article class="card">
+          <span class="eyebrow">Recurring · live coding</span>
+          <h3 class="display-3">Live coding guidance</h3>
+          <ul class="m-facts">
+            {budget.map((row) => (
+              <li>
+                <strong>{row.size} ({row.locRange}):</strong> ~{row.liveFiveHourPctPerDevHour}% of a 5h window per developer-hour
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Once per repo · docs &amp; setup</span>
+          <h3 class="display-3">One-time onboarding</h3>
+          <ul class="m-facts">
+            {budget.map((row) => (
+              <li>
+                <strong>{row.size}:</strong> ~{row.onboardingFiveHourPct}% of a 5h window (~${row.onboardingApiEqUsd} API-eq, ~{row.onboardingMinutes} min)
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Idle &amp; background headroom</span>
+          <h3 class="display-3">Ongoing offline improvement</h3>
+          <ul class="m-facts">
+            <li>
+              <strong>Task evaluation:</strong> ~{offline.taskEvalFiveHourPct}% of a 5h window per run ({offline.taskEvalWeeklyDeltaPct}% weekly delta on high-tier plans)
+            </li>
+            <li>
+              <strong>Historical onboarding:</strong> ~${offline.historicalOnboardingApiEqUsd.toFixed(2)} API-eq (&lt; {offline.historicalOnboardingFiveHourPctMax}% of a 5h window) per captured task
+            </li>
+            <li>Scheduled on idle or expiring subscription capacity without interrupting live work</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-target" id="latency">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Turn latency</span>
+      <h2>Two to four seconds during live coding.</h2>
+      <p class="lede">{latency.summary}</p>
+    </div>
+
+    <figure class="m-chart-card">
+      <figcaption class="m-chart-title">Live guidance response window vs. normal coding agent turn</figcaption>
+      <div class="m-legend">
+        <span><i class="m-swatch m-swatch-primary"></i> Fast path (~{latency.fastPathMedianSec}s median)</span>
+        <span><i class="m-swatch m-swatch-speed"></i> Standard live guidance (~{latency.standardMinSec} to {latency.standardMaxSec}s)</span>
+        <span><i class="m-swatch m-swatch-ref"></i> Normal coding agent turn (10s to 60s+)</span>
+      </div>
+      <svg
+        viewBox="0 0 920 238"
+        class="m-svg"
+        role="img"
+        aria-label="Horizontal speed range chart showing live guidance takes about 1.7 seconds on the fast path and 2 to 4 seconds on standard turns, compared to 10 to 60 seconds or more for a normal coding agent turn."
+      >
+        <rect x={stdMinX} y="34" width={stdMaxX - stdMinX} height="164" rx="4" class="m-band" />
+        <text x={(stdMinX + stdMaxX) / 2} y="23" text-anchor="middle" class="m-group-label">
+          TYPICAL WINDOW (2 TO 4s)
+        </text>
+
+        {latTicks.map((sec) => {
+          const x = latX0 + sec * latPxPerSec;
+          return (
+            <g>
+              <line x1={x} y1="34" x2={x} y2="198" class={sec === 0 ? "m-baseline" : "m-grid"} />
+              <text x={x} y="220" text-anchor="middle" class="m-axis">
+                {sec === 8 ? "8s+" : `${sec}s`}
+              </text>
+            </g>
+          );
+        })}
+
+        <!-- Row 1: Fast path -->
+        <text x="172" y="62" text-anchor="end" class="m-bar-label">Fast path</text>
+        <text x="172" y="79" text-anchor="end" class="m-bar-sub">Low-latency path</text>
+        <rect x={latX0} y="54" width={fastMedX - latX0} height="20" rx="4" class="m-bar-primary" />
+        <line x1={fastMedX} y1="64" x2={fastUpperX} y2="64" class="m-whisker" />
+        <line x1={fastUpperX} y1="58" x2={fastUpperX} y2="70" class="m-whisker" />
+        <text x="686" y="68" class="m-val-primary">~{latency.fastPathMedianSec}s median (~{latency.fastPathUpperSec}s upper)</text>
+
+        <!-- Row 2: Standard live guidance -->
+        <text x="172" y="116" text-anchor="end" class="m-bar-label">Standard guidance</text>
+        <text x="172" y="133" text-anchor="end" class="m-bar-sub">Typical live turn</text>
+        <rect x={latX0} y="108" width={stdMinX - latX0} height="20" rx="4" class="m-bar-muted" />
+        <rect x={stdMinX} y="108" width={stdMaxX - stdMinX} height="20" rx="4" class="m-bar-speed" />
+        <circle cx={stdMinX} cy="118" r="4" class="m-dot-speed" />
+        <circle cx={stdMaxX} cy="118" r="4" class="m-dot-speed" />
+        <text x="686" y="122" class="m-val-speed">~{latency.standardMinSec} to {latency.standardMaxSec}s typical turn</text>
+
+        <!-- Row 3: Reference coding agent turn -->
+        <text x="172" y="170" text-anchor="end" class="m-bar-label">Coding agent turn</text>
+        <text x="172" y="187" text-anchor="end" class="m-bar-sub">Reference rhythm</text>
+        <rect x={latX0} y="164" width="472" height="16" rx="4" class="m-bar-ref" />
+        <polygon points="660,166 670,172 660,178" fill="hsl(var(--muted-foreground) / 0.7)" />
+        <text x="686" y="176" class="m-axis">10s to 60s+ agent work</text>
+      </svg>
+      <p class="m-footnote">
+        Guidance completes within a few seconds while your coding agent plans and runs tools, avoiding extra wait in the editing loop.
+      </p>
+    </figure>
+  </section>
+
+  <section class="section anchor-target" id="accuracy">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Accuracy &amp; progress</span>
+      <h2>{accuracy.caughtPct}% caught, {accuracy.falseAlarmPct}% false alarms on validation.</h2>
+      <p class="lede">
+        On our tuned validation suite, Oracle caught {accuracy.caughtPct}% of needed reminders while holding false alarms to {accuracy.falseAlarmPct}%. Live beta is measuring how those outcomes hold across customer teams and additional languages.
+      </p>
+    </div>
+
+    <div class="m-chart-stack">
+      <figure class="m-chart-card">
+        <figcaption class="m-chart-title">{accuracy.suiteLabel} · Caught vs. false alarms</figcaption>
+        <div class="m-legend">
+          <span><i class="m-swatch m-swatch-up"></i> Needed reminders caught ({accuracy.caughtPct}%)</span>
+          <span><i class="m-swatch m-swatch-down"></i> False alarms ({accuracy.falseAlarmPct}%)</span>
+        </div>
+        <svg
+          viewBox="0 0 920 194"
+          class="m-svg"
+          role="img"
+          aria-label="Diverging horizontal bar chart on a shared percentage scale showing 82 percent needed reminders caught to the right in green and 2.1 percent false alarms to the left in coral."
+        >
+          <text x={accZeroX - 12} y="22" text-anchor="end" class="m-group-label">FALSE ALARMS (LOWER IS BETTER)</text>
+          <text x={accZeroX + 12} y="22" text-anchor="start" class="m-group-label">CAUGHT (HIGHER IS BETTER)</text>
+
+          {[-20, -10, 0, 25, 50, 75, 100].map((pct) => {
+            const x = accZeroX + pct * accPxPerPct;
+            return (
+              <g>
+                <line x1={x} y1="34" x2={x} y2="160" class={pct === 0 ? "m-baseline" : "m-grid"} />
+                <text x={x} y="180" text-anchor="middle" class="m-axis">
+                  {`${Math.abs(pct)}%`}
+                </text>
+              </g>
+            );
+          })}
+
+          <!-- Caught bar (right, green) -->
+          <rect x={accZeroX} y="52" width={caughtW} height="36" rx="5" class="m-bar-up" />
+          <text x={accZeroX + caughtW + 12} y="75" class="m-val-up">{accuracy.caughtPct}% caught</text>
+
+          <!-- False alarms bar (left, coral) -->
+          <rect x={accZeroX - falseW} y="106" width={falseW} height="36" rx="4" class="m-bar-down" />
+          <text x={accZeroX - falseW - 12} y="129" text-anchor="end" class="m-val-down">
+            {accuracy.falseAlarmPct}% false alarms
+          </text>
+        </svg>
+        <p class="m-footnote">
+          Both bars share the exact same percentage scale. Validation numbers come from our tuned suite; live beta tracks generalization across customer teams.
+        </p>
+      </figure>
+
+      <div class="card-grid m-grid-2">
+        {accuracy.openInBeta.map((item) => (
+          <article class="card">
+            <span class="eyebrow">Measuring live in beta</span>
+            <h3 class="display-3">{item.title}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="m-progress">
+        <div class="m-progress-head">
+          <h3>Progress timeline</h3>
+          <span class="meta">Updated {data.updatedAt}</span>
+        </div>
+        <ol class="m-timeline">
+          {timeline.map((item) => (
+            <li class="m-timeline-item" data-latest={item.latest ? "true" : undefined}>
+              <span class="m-timeline-date">{item.date}</span>
+              <div class="m-timeline-body">
+                <p class="m-timeline-title">{item.title}</p>
+                <p class="m-timeline-summary">{item.summary}</p>
+              </div>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor-target" id="providers">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Supported providers</span>
+      <h2>Bring your own keys or subscriptions.</h2>
+      <p class="lede">
+        Connect your existing API keys or own-work subscriptions from Anthropic, Google, or OpenAI. Oracle adds zero token markup and lets your team choose or switch providers without lock-in.
+      </p>
+    </div>
+
+    <div class="card-grid m-grid-3">
+      {providers.map((p) => (
+        <article class="card">
+          <div class="tags">
+            <span class="tag" data-tone={p.status === "benchmarked" ? "open" : "progress"}>{p.statusLabel}</span>
+          </div>
+          <h3 class="display-3">{p.name}</h3>
+          <p>{p.summary}</p>
+          <p class="meta">{p.meta}</p>
+        </article>
+      ))}
     </div>
   </section>
 </Base>

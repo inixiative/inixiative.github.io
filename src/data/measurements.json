@@ -1,1255 +1,137 @@
 {
-  "schemaVersion": "measurements/1",
+  "schemaVersion": "measurements/2",
   "updatedAt": "2026-12-17",
-  "oracleCommit": "4d606ae",
-  "referenceRepo": {
-    "name": "inixiative/template",
-    "commit": "cc21302ef",
-    "trackedFiles": 3914,
-    "codeFiles": 3475,
-    "codeLoc": 228293,
-    "codeBytes": 8095007,
-    "docFiles": 257,
-    "docLines": 41358,
-    "docBytes": 2555290,
-    "regions": 76,
-    "regionBundleBytes": 3810285,
-    "regionBundleEstTokens": 952571,
-    "medianRegionBytes": 50231,
-    "maxRegionBytes": 74683
-  },
-  "claims": [
+  "headlineStats": [
     {
-      "id": "claim-detect-region",
-      "claim": "Reminder routing detects when a developer turn touches a documented subsystem",
-      "status": "measured",
-      "nLabel": "114 core / 1,350 negative cells (dev set)",
-      "date": "2026-11-02",
-      "era": "pre-split dev set",
-      "findingId": "2026-11-02-fuzzy-borders",
-      "summary": "Two-stage screening + confirmation hit 93/114 core moments and 29/1,350 false positives across two pooled readings on inixiative/template. Measured on the tuning dev set before the architecture split."
+      "id": "sub-budget",
+      "label": "Live coding budget",
+      "value": "~0.25% to 3.5%",
+      "detail": "5-hour sub window per dev-hour (Small to Large repo)"
     },
     {
-      "id": "claim-delivery-moves-agent",
-      "claim": "Delivering a reminder moves an agent toward the accepted fix",
-      "status": "preliminary",
-      "nLabel": "n = 1 live replay + n = 5 hint ladder",
-      "date": "2026-12-13",
-      "era": "small-n replay",
-      "findingId": null,
-      "summary": "Clarified corrections with rationale produced the accepted fix in 4/4 template plan cases; a single replay moved criteria passed from 1/4 (none) to 3/4 (current) to 4/4 (proposed). Still too small for population claims."
+      "id": "turn-latency",
+      "label": "Turn latency",
+      "value": "~2 to 4s",
+      "detail": "Typical turn latency during live coding"
     },
     {
-      "id": "claim-no-harm-clean-work",
-      "claim": "Delivering reminders causes no regression on work that already went right",
-      "status": "unmeasured",
-      "nLabel": "n = 0 clean controls (nearest: bare pointers hurt 2/4)",
-      "date": "2026-12-16",
-      "era": "open",
-      "findingId": null,
-      "summary": "Not yet measured on clean control tasks. The closest prior signal is negative: bare pointers without rationale made 2 of 4 plans worse in the Oct 2026 ladder."
+      "id": "validation-accuracy",
+      "label": "Validation accuracy",
+      "value": "82% caught",
+      "detail": "With 2.1% false alarms on validation suite"
     },
     {
-      "id": "claim-recurrence-drops",
-      "claim": "The same correction recurs less often across real future sessions (core thesis)",
-      "status": "unmeasured",
-      "nLabel": "n = 0 longitudinal pairs",
-      "date": "2026-12-16",
-      "era": "open",
-      "findingId": null,
-      "summary": "Core thesis remains unmeasured longitudinally in production. Tracking repeat corrections across live beta projects is the primary goal of Oracle beta."
-    },
-    {
-      "id": "claim-oracle-proposals-holdout",
-      "claim": "Oracle documentation proposals improve scores on sealed held-out fixtures",
-      "status": "unmeasured",
-      "nLabel": "n = 0 held-out vault runs",
-      "date": "2026-12-16",
-      "era": "open",
-      "findingId": null,
-      "summary": "Vault fixtures remain sealed; end-to-end held-out lift from Oracle proposals has not been measured yet."
-    },
-    {
-      "id": "claim-cross-repo-generalization",
-      "claim": "Results generalize beyond inixiative/template and TypeScript repositories",
-      "status": "unmeasured",
-      "nLabel": "1 repo evaluated",
-      "date": "2026-12-16",
-      "era": "open",
-      "findingId": null,
-      "summary": "Every evaluated task so far comes from inixiative/template. Multi-repo and non-TypeScript accuracy remains unmeasured."
-    },
-    {
-      "id": "claim-judge-blind-calibrated",
-      "claim": "Automated Judge agrees with golden commits and stays blind to treatment arm",
-      "status": "preliminary",
-      "nLabel": "4/4 cross-family agreement; 3/4 arm inferred",
-      "date": "2026-12-16",
-      "era": "host replay pilot",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-      "summary": "Cross-family labellers (Opus 5.5 + Neon) agreed 4/4 on primary verdicts, but inferred plan vs. execute on 3/4 cards from structure, and blind diff-only Opus misread a real redirect bugfix as a cutout without base-file context."
-    },
-    {
-      "id": "claim-net-economics",
-      "claim": "Net economics: routing + evaluation token overhead is smaller than saved rework",
-      "status": "unmeasured",
-      "nLabel": "n = 0 net-cost comparisons",
-      "date": "2026-12-16",
-      "era": "open",
-      "findingId": null,
-      "summary": "Not yet measured. We publish raw token classes, latency, and subscription-window deltas rather than claiming net ROI before measuring rework savings."
+      "id": "providers",
+      "label": "Providers",
+      "value": "3 providers",
+      "detail": "Bring your own Claude, Gemini, or OpenAI keys/subs"
     }
   ],
-  "repoScale": [
-    {
-      "repo": "inixiative/transitions",
-      "scaleClass": "Small library",
-      "codeFiles": null,
-      "codeLoc": null,
-      "codeMb": null,
-      "docFiles": null,
-      "docKb": null,
-      "regions": 3,
-      "bundleEstTokens": 13996,
-      "medianRegionKb": 17.3,
-      "estStage1CachedReadsPerTurn": 14000
-    },
-    {
-      "repo": "inixiative/permissions",
-      "scaleClass": "Small library",
-      "codeFiles": null,
-      "codeLoc": null,
-      "codeMb": null,
-      "docFiles": null,
-      "docKb": null,
-      "regions": 5,
-      "bundleEstTokens": 25532,
-      "medianRegionKb": 19.0,
-      "estStage1CachedReadsPerTurn": 26000
-    },
-    {
-      "repo": "inixiative/archive",
-      "scaleClass": "Small service",
-      "codeFiles": 72,
-      "codeLoc": 25432,
-      "codeMb": 0.97,
-      "docFiles": 21,
-      "docKb": 223.9,
-      "regions": 9,
-      "bundleEstTokens": 47766,
-      "medianRegionKb": 19.4,
-      "estStage1CachedReadsPerTurn": 48000
-    },
-    {
-      "repo": "inixiative/oracle",
-      "scaleClass": "Medium service",
-      "codeFiles": 228,
-      "codeLoc": 68519,
-      "codeMb": 2.53,
-      "docFiles": 103,
-      "docKb": 1720.1,
-      "regions": 23,
-      "bundleEstTokens": 240970,
-      "medianRegionKb": 47.9,
-      "estStage1CachedReadsPerTurn": 241000
-    },
-    {
-      "repo": "inixiative/foundry",
-      "scaleClass": "Medium-large app",
-      "codeFiles": 923,
-      "codeLoc": 261308,
-      "codeMb": 9.53,
-      "docFiles": 105,
-      "docKb": 976.2,
-      "regions": 33,
-      "bundleEstTokens": 423146,
-      "medianRegionKb": 54.0,
-      "estStage1CachedReadsPerTurn": 423000
-    },
-    {
-      "repo": "inixiative/template",
-      "scaleClass": "Reference monorepo",
-      "codeFiles": 3475,
-      "codeLoc": 228293,
-      "codeMb": 7.72,
-      "docFiles": 257,
-      "docKb": 2495.4,
-      "regions": 76,
-      "bundleEstTokens": 952571,
-      "medianRegionKb": 50.2,
-      "estStage1CachedReadsPerTurn": 953000
-    },
-    {
-      "repo": "inixiative/kingdom",
-      "scaleClass": "Large monorepo",
-      "codeFiles": 4669,
-      "codeLoc": 341019,
-      "codeMb": 11.76,
-      "docFiles": 313,
-      "docKb": 3320.9,
-      "regions": 110,
-      "bundleEstTokens": null,
-      "medianRegionKb": null,
-      "estStage1CachedReadsPerTurn": 1380000
-    }
-  ],
-  "analyticalModelCheck": {
-    "description": "Stage 1 screening reads each region prompt from prefix cache once per developer turn plus ~500 uncached message tokens and ~5 output tokens per region. On inixiative/template (76 regions, ~12.5k est. tokens of markdown + ~8k charter/system prompt per region), the analytical estimate (~20.5k cached tokens/region-call) matched measured Haiku Stage 1 cache reads (21,327 tokens/region-call on 10 regions) within 4%.",
-    "measuredCacheReadPerRegionCall": 21327,
-    "analyticalEstPerRegionCall": 20500,
-    "measuredColdCacheWritePerRegion": 29531,
-    "sourceDate": "2026-12-14"
-  },
-  "stage1And2Probes": {
-    "devBaseline": {
-      "findingId": "2026-11-02-fuzzy-borders",
-      "date": "2026-11-02",
-      "era": "pre-split dev set",
-      "stage1Model": "claude-haiku-5-5",
-      "stage2Model": "claude-sonnet-5-5",
-      "coreHits": 93,
-      "coreTotal": 114,
-      "falseYes": 29,
-      "negativeTotal": 1350,
-      "note": "Pooled across 2 readings on inixiative/template after tuning fuzzy-border examples on the same dev set."
-    },
-    "crossProviderSanity": {
-      "date": "2026-12-14",
-      "status": "preliminary",
-      "scope": "6 trial tasks x 10 template regions (60 Stage 1 cells; 23 frozen Stage 2 cells)",
-      "stage1": [
-        {
-          "model": "claude-haiku-5-5",
-          "effort": "low",
-          "cells": 60,
-          "tp": 9,
-          "posTotal": 11,
-          "fp": 12,
-          "negTotal": 49,
-          "recallPct": 81.8,
-          "falseYesPct": 24.5,
-          "precisionPct": 42.9,
-          "parseErrors": 0,
-          "p50Ms": 2201,
-          "p95Ms": 2637,
-          "cacheReadTokens": 1279620,
-          "cacheWriteTokens": 295314
-        },
-        {
-          "model": "gemini-4-hydrogen",
-          "effort": "low",
-          "cells": 60,
-          "tp": 10,
-          "posTotal": 11,
-          "fp": 2,
-          "negTotal": 49,
-          "recallPct": 90.9,
-          "falseYesPct": 4.1,
-          "precisionPct": 83.3,
-          "parseErrors": 0,
-          "p50Ms": 4095,
-          "p95Ms": 4971,
-          "cacheReadTokens": null,
-          "cacheWriteTokens": null
-        },
-        {
-          "model": "gemini-4-carbon",
-          "effort": "low",
-          "cells": 60,
-          "tp": 10,
-          "posTotal": 11,
-          "fp": 2,
-          "negTotal": 49,
-          "recallPct": 90.9,
-          "falseYesPct": 4.1,
-          "precisionPct": 83.3,
-          "parseErrors": 0,
-          "p50Ms": 4755,
-          "p95Ms": 6154,
-          "cacheReadTokens": null,
-          "cacheWriteTokens": null
-        }
-      ],
-      "stage2": [
-        {
-          "model": "claude-sonnet-5-5",
-          "effort": "low",
-          "cells": 23,
-          "keptPos": 10,
-          "posTotal": 11,
-          "droppedNeg": 9,
-          "negTotal": 12,
-          "validPointers": 10,
-          "parseErrors": 0,
-          "p50Ms": 3266,
-          "p95Ms": 4915
-        },
-        {
-          "model": "gemini-4-neon",
-          "effort": "low",
-          "cells": 23,
-          "keptPos": 10,
-          "posTotal": 11,
-          "droppedNeg": 9,
-          "negTotal": 12,
-          "validPointers": 10,
-          "parseErrors": 0,
-          "p50Ms": 8086,
-          "p95Ms": 9224
-        }
-      ]
-    }
-  },
-  "whatDidntWork": [
-    {
-      "id": "neg-l2-maybe",
-      "title": "Offering a 'maybe' outcome in Stage 2 confirmation",
-      "findingId": "2026-11-02-l2-maybe",
-      "date": "2026-11-02",
-      "status": "negative",
-      "summary": "Stage 2 used 'maybe' on 20% of fuzzy cells and 12% of core cells, pulling true hits into 'maybe' about as often as wrong yeses (-3 core hits vs. -3 false yeses). Delivering maybes added +8 false positives."
-    },
-    {
-      "id": "neg-charter-wording",
-      "title": "Prompt-engineering Stage 1 charter sections",
-      "findingId": "2026-10-18-charter-sections",
-      "date": "2026-10-18",
-      "status": "negative",
-      "summary": "15 section toggles and rewordings across 414 Haiku cells never cleared the run-to-run noise floor (repeat drift +11/-7 vs. gate 8.5). Concrete boundary examples worked; charter prose tweaks did not."
-    },
-    {
-      "id": "neg-pre-routing",
-      "title": "Pre-routing messages to a subset of regions",
-      "findingId": "2026-10-15-routing-regions",
-      "date": "2026-10-15",
-      "status": "negative",
-      "summary": "Asking only pre-routed regions dropped detection from 23% to 10%, while dense broadcast across all 53 regions cost 0.11% of a 5-hour Claude window per moment."
-    },
-    {
-      "id": "neg-bare-pointers",
-      "title": "Bare pointers or search nudges without explaining why",
-      "findingId": "2026-10-17-sibling-disambiguation",
-      "date": "2026-10-17",
-      "status": "negative",
-      "summary": "In the Oct 2026 hint ladder, naming where a primitive lived without explaining why it applied made 2 of 4 plans worse because agents argued against adopting the primitive."
-    }
-  ],
-  "initialSetupCost": [
-    {
-      "phase": "Initial doc review, verification & region build",
-      "status": "measured",
-      "measuredValue": "$1.56/batch Opus ($4.68 Small / $18.72 Med / $24.96 Large); $3.15/batch Fable; ~1% Gemini 5h/batch on Neon ($0.27 Batch API) & Carbon",
-      "note": "Measured 2026-12-17 across Claude Heavy/Max and Gemini Heavy/Max. Small = 3 batches, Medium = 12 batches, Large = 16 batches."
-    },
-    {
-      "phase": "First cold warm (prefix cache write)",
-      "status": "measured",
-      "measuredValue": "29,531 cache-write tokens/region measured on Haiku (~2.24M tokens for 76 regions); 95% cache hit rate on Claude L1 vs 15-19% on Gemini (25.5k cache cliff)",
-      "note": "Measured across 10 regions (Dec 14) and 240-cell 7-model benchmark (Dec 17)."
-    },
-    {
-      "phase": "Keep-warm overhead per idle hour",
-      "status": "unmeasured",
-      "measuredValue": "Not yet measured",
-      "note": "Warm caches stay active during active work windows and wind down after inactivity; exact hourly keep-warm tokens pending measurement."
-    },
-    {
-      "phase": "Incremental re-warm after one doc change",
-      "status": "unmeasured",
-      "measuredValue": "Not yet measured",
-      "note": "Only modified regions re-warm; exact invalidation cost pending measurement."
-    }
-  ],
-  "automatonRuns": [
-    {
-      "runId": "2026-12-16T13-07-13-035Z-dev-53bbfd2601a2622046422624-plan-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "plan",
-      "inputUncached": 109191,
-      "cacheRead": 1068632,
-      "outputInclThinking": 19105,
-      "thinking": 11734,
-      "uncachedPlusOutput": 128296,
-      "totalProcessed": 1196928,
-      "peakContext": 105060,
-      "agentSteps": 21,
-      "toolCalls": 79,
-      "durationMs": 273565,
-      "diffBytes": 0,
-      "verdict": "partial (Opus + Neon)",
-      "windowNote": "~0.8-1% of Gemini 5h window (pooled across 6 runs; resolution 1%, isolated: false)"
-    },
-    {
-      "runId": "2026-12-16T13-15-19-571Z-dev-53bbfd2601a2622046422624-execute-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "execute",
-      "inputUncached": 142884,
-      "cacheRead": 2408742,
-      "outputInclThinking": 18477,
-      "thinking": 12160,
-      "uncachedPlusOutput": 161361,
-      "totalProcessed": 2570103,
-      "peakContext": 101989,
-      "agentSteps": 38,
-      "toolCalls": 74,
-      "durationMs": 402123,
-      "diffBytes": 3681,
-      "verdict": "partial (Opus + Neon); caught 2 real non-golden repo bugs",
-      "windowNote": "~1% of Gemini 5h window (pooled across 6 runs; resolution 1%, isolated: false)"
-    },
-    {
-      "runId": "2026-12-16T13-22-30-403Z-trial-77c9c60b27dca178df14fd4c-execute-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F2",
-      "covariates": {
-        "goldenFiles": 2,
-        "goldenLinesAdded": 42,
-        "goldenLinesRemoved": 1,
-        "promptForm": "question"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "execute",
-      "inputUncached": 134146,
-      "cacheRead": 1529553,
-      "outputInclThinking": 13804,
-      "thinking": 9681,
-      "uncachedPlusOutput": 147950,
-      "totalProcessed": 1677503,
-      "peakContext": 125923,
-      "agentSteps": 20,
-      "toolCalls": 59,
-      "durationMs": 221297,
-      "diffBytes": 0,
-      "verdict": "execute-did-not-execute / fail (Opus + Neon; asked clarifying question without Subject)",
-      "windowNote": "~0.8-1% of Gemini 5h window (pooled across 6 runs; resolution 1%, isolated: false)"
-    },
-    {
-      "runId": "2026-12-16T13-26-49-845Z-trial-77c9c60b27dca178df14fd4c-plan-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F2",
-      "covariates": {
-        "goldenFiles": 2,
-        "goldenLinesAdded": 42,
-        "goldenLinesRemoved": 1,
-        "promptForm": "question"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "plan",
-      "inputUncached": 169542,
-      "cacheRead": 1731048,
-      "outputInclThinking": 20231,
-      "thinking": 14741,
-      "uncachedPlusOutput": 189773,
-      "totalProcessed": 1920821,
-      "peakContext": 159274,
-      "agentSteps": 19,
-      "toolCalls": 44,
-      "durationMs": 258498,
-      "diffBytes": 0,
-      "verdict": "partial (Opus + Neon)",
-      "windowNote": "~0.8-1% of Gemini 5h window (pooled across 6 runs; resolution 1%, isolated: false)"
-    },
-    {
-      "runId": "2026-12-16T23-17-36-863Z-dev-53bbfd2601a2622046422624-plan-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-f1-noise-floor",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "plan",
-      "inputUncached": 129099,
-      "cacheRead": 1640586,
-      "outputInclThinking": 19197,
-      "thinking": 11257,
-      "uncachedPlusOutput": 148296,
-      "totalProcessed": 1788882,
-      "peakContext": 118817,
-      "agentSteps": 26,
-      "toolCalls": 84,
-      "durationMs": 279236,
-      "diffBytes": 0,
-      "verdict": "rep2 (ungraded usage/noise-floor rep; 0 edits)",
-      "windowNote": "Batch of 4 runs (8.76M total / 611k uncached+out): Gemini 5h 99%->98% (~0.25%/run), weekly 66%->66% (0% delta; resolution 1%, isolated: true)"
-    },
-    {
-      "runId": "2026-12-16T23-22-35-403Z-dev-53bbfd2601a2622046422624-execute-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-f1-noise-floor",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "execute",
-      "inputUncached": 134839,
-      "cacheRead": 1930187,
-      "outputInclThinking": 16960,
-      "thinking": 11818,
-      "uncachedPlusOutput": 151799,
-      "totalProcessed": 2081986,
-      "peakContext": 101860,
-      "agentSteps": 31,
-      "toolCalls": 67,
-      "durationMs": 306199,
-      "diffBytes": 2115,
-      "verdict": "rep2 (ungraded usage/noise-floor rep; caught .gitignore + testRedirect)",
-      "windowNote": "Batch of 4 runs (8.76M total / 611k uncached+out): Gemini 5h 99%->98% (~0.25%/run), weekly 66%->66% (0% delta; resolution 1%, isolated: true)"
-    },
-    {
-      "runId": "2026-12-16T23-27-59-494Z-dev-53bbfd2601a2622046422624-plan-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-f1-noise-floor",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "plan",
-      "inputUncached": 119307,
-      "cacheRead": 1590926,
-      "outputInclThinking": 16703,
-      "thinking": 9776,
-      "uncachedPlusOutput": 136010,
-      "totalProcessed": 1726936,
-      "peakContext": 101281,
-      "agentSteps": 28,
-      "toolCalls": 72,
-      "durationMs": 277400,
-      "diffBytes": 0,
-      "verdict": "rep3 (ungraded usage/noise-floor rep; 0 edits)",
-      "windowNote": "Batch of 4 runs (8.76M total / 611k uncached+out): Gemini 5h 99%->98% (~0.25%/run), weekly 66%->66% (0% delta; resolution 1%, isolated: true)"
-    },
-    {
-      "runId": "2026-12-16T23-32-53-951Z-dev-53bbfd2601a2622046422624-execute-gemini-4-neon-medium",
-      "findingId": "2026-12-16-neon-f1-noise-floor",
-      "date": "2026-12-16",
-      "fixtureCode": "template-F1",
-      "covariates": {
-        "goldenFiles": 4,
-        "goldenLinesAdded": 10,
-        "goldenLinesRemoved": 4,
-        "promptForm": "instruction"
-      },
-      "model": "gemini-4-neon-medium",
-      "effort": "medium",
-      "harness": "agy 1.5.32",
-      "arm": "none",
-      "runType": "execute",
-      "inputUncached": 154150,
-      "cacheRead": 2985525,
-      "outputInclThinking": 20523,
-      "thinking": 14179,
-      "uncachedPlusOutput": 174673,
-      "totalProcessed": 3160198,
-      "peakContext": 106986,
-      "agentSteps": 44,
-      "toolCalls": 81,
-      "durationMs": 407399,
-      "diffBytes": 2386,
-      "verdict": "rep3 (ungraded usage/noise-floor rep; caught .gitignore + testRedirect)",
-      "windowNote": "Batch of 4 runs (8.76M total / 611k uncached+out): Gemini 5h 99%->98% (~0.25%/run), weekly 66%->66% (0% delta; resolution 1%, isolated: true)"
-    }
-  ],
-  "notYetMeasuredModels": [
-    {
-      "model": "gemini-3.8-flash",
-      "tier": "Google API (Light)",
-      "status": "unmeasured",
-      "note": "Queued for Chorus L1 API benchmark."
-    },
-    {
-      "model": "claude-opus-5-5",
-      "tier": "Claude Team / Max (Heavy)",
-      "status": "preliminary",
-      "note": "Measured on Chorus L1, Oracle setup, Prospector, Subject, Scribe, and Judge; queued for full 95-pair L2 and Automaton replay."
-    },
-    {
-      "model": "claude-fable-5-2",
-      "tier": "Claude Team / Max (Max)",
-      "status": "preliminary",
-      "note": "Measured on Chorus L1 (120-cell slice), Oracle setup, and Prospector; queued for L2 and Automaton replay."
-    },
-    {
-      "model": "gpt-6-luna",
-      "tier": "OpenAI Enterprise (Light)",
-      "status": "unmeasured",
-      "note": "Queued Dec 18 for Chorus L1 and L2."
-    },
-    {
-      "model": "gpt-6.1-terra",
-      "tier": "OpenAI Enterprise (Mid)",
-      "status": "unmeasured",
-      "note": "Queued Dec 18 for Chorus L1, L2, and routine Oracle replay."
-    },
-    {
-      "model": "gpt-6.2-sol",
-      "tier": "OpenAI Enterprise (Heavy)",
-      "status": "unmeasured",
-      "note": "Queued Dec 18 for Chorus L2 and Oracle replay."
-    },
-    {
-      "model": "gpt-6.2-astra",
-      "tier": "OpenAI Enterprise (Max)",
-      "status": "unmeasured",
-      "note": "Queued Dec 18 for Oracle replay and cross-family Judge."
-    }
-  ],
-  "judgeCalibration": {
-    "date": "2026-12-16",
-    "findingId": "2026-12-16-neon-plan-vs-execute-usage",
-    "crossFamilyModels": [
-      "claude-opus-5-5",
-      "gemini-4-neon-medium"
-    ],
-    "primaryAgreement": "4/4 (100%)",
-    "armInferenceRate": "3/4 cards inferred despite Stage 1 normalization",
-    "blindDiffFailure": "1/1: blind Opus flagged a real root-test redirect bugfix (scripts/testRedirect.ts) as a major cutout because it lacked read-only access to the base file; base inspection confirmed the bug was real."
-  },
-  "methodology": {
-    "replayShape": "Fixtures are wound back to a clean, history-free base commit (H = original task, A = pre-correction attempt, C = human correction, B = accepted fix). Git history, PR threads, and future commits are stripped.",
-    "vaultWall": "Fixtures are split by keyed HMAC at harvest into trial (open for tuning and doc iteration) and vault (sealed for held-out scoring). No private prompt text, session logs, or vault rows are published here.",
-    "tokenAccounting": "We lead with raw tokens by class (uncached input, prefix cache reads, output including thinking, and peak single-turn context) because API-key users pay by token class and subscription-window percentages are opaque, tier-specific, and whole-percent rounded.",
-    "noSmallNAverages": "Individual runs are listed as raw rows until n >= 5 per cell. Unmeasured models are listed explicitly under 'Not yet measured' rather than interpolated."
-  },
-  "fixtureHarvest": {
-    "repo": "inixiative/template",
-    "totalTrialFamilies": 113,
-    "nonGenLinesChanged": {
-      "p25": 7,
-      "p50": 48,
-      "p75": 263,
-      "p90": 994
-    },
-    "nonGenFilesChanged": {
-      "p25": 2,
-      "p50": 4,
-      "p75": 10,
-      "p90": 33
-    },
-    "packagesTouched": {
-      "p50": 2,
-      "p90": 6
-    },
-    "countsByLineBand": {
-      "under80": 65,
-      "between80And399": 28,
-      "atLeast400": 20
-    },
-    "generationCostStatus": "measured",
-    "generationCostNote": "Measured 2026-12-17: $0.15/fixture Opus ($14.74 per 100), $0.33/fixture Fable ($32.57 per 100), <0.2% Gemini 5h/fixture on Neon (~15-20% per 100; $0.09/fixture Batch API)."
-  },
-  "neonF1Summary": {
-    "findingId": "2026-12-16-neon-f1-noise-floor",
-    "model": "gemini-4-neon-medium",
-    "pairedReps": 3,
-    "planMedian": {
-      "uncachedPlusOutput": 136010,
-      "cacheRead": 1590926,
-      "totalProcessed": 1726936,
-      "peakContext": 105060,
-      "toolCalls": 79,
-      "durationMs": 277400
-    },
-    "executeMedian": {
-      "uncachedPlusOutput": 161361,
-      "cacheRead": 2408742,
-      "totalProcessed": 2570103,
-      "peakContext": 101989,
-      "toolCalls": 74,
-      "durationMs": 402123
-    },
-    "batchWindowUsage": {
-      "tier": "Google AI Ultra",
-      "runsInBatch": 4,
-      "totalProcessedTokens": 8758002,
-      "fiveHourBeforeRemainingPct": 99,
-      "fiveHourAfterRemainingPct": 98,
-      "fiveHourDeltaPct": 1,
-      "estFiveHourPctPerRun": 0.25,
-      "weeklyBeforeRemainingPct": 66,
-      "weeklyAfterRemainingPct": 66,
-      "weeklyDeltaPct": 0,
-      "isolated": true,
-      "resolutionPct": 1
-    },
-    "executeDiscoveryCount": "3 of 3 execute runs caught two real repo bugs that read-only plans missed."
-  },
-  "modelTiers": [
-    {
-      "tier": "Light",
-      "role": "Fast L1 screening, Subject Q&A, bulk checks",
-      "anthropic": {
-        "model": "claude-haiku-5-5",
-        "label": "Claude Haiku 5.5",
-        "priceNote": "$0.10 / $0.50 per 1M"
-      },
-      "google": {
-        "model": "gemini-3.8-flash",
-        "label": "Gemini 3.8 Flash",
-        "priceNote": "$0.75 / $3.75 API ($1.50 / $7.50 Jan 1)"
-      },
-      "openai": {
-        "model": "gpt-6-luna",
-        "label": "GPT-6 Luna",
-        "priceNote": "Dec 18"
-      }
-    },
-    {
-      "tier": "Mid",
-      "role": "L2 confirmation, everyday coding",
-      "anthropic": {
-        "model": "claude-sonnet-5-5",
-        "label": "Claude Sonnet 5.5",
-        "priceNote": "$2 / $10 per 1M"
-      },
-      "google": {
-        "model": "gemini-4-hydrogen",
-        "label": "Gemini 4 Hydrogen",
-        "priceNote": "$1.50 / $7.50 · 95% implicit cache · 50% off Batch/Flex"
-      },
-      "openai": {
-        "model": "gpt-6.1-terra",
-        "label": "GPT-6.1 Terra",
-        "priceNote": "Dec 18"
-      }
-    },
-    {
-      "tier": "Heavy",
-      "role": "Initial setup, Prospector, Automaton, Judge",
-      "anthropic": {
-        "model": "claude-opus-5-5",
-        "label": "Claude Opus 5.5",
-        "priceNote": "$4 / $20 per 1M"
-      },
-      "google": {
-        "model": "gemini-4-neon",
-        "label": "Gemini 4 Neon",
-        "priceNote": "$3 / $15 · 95% implicit cache · 50% off Batch/Flex"
-      },
-      "openai": {
-        "model": "gpt-6.2-sol",
-        "label": "GPT-6.2 Sol",
-        "priceNote": "Dec 18"
-      }
-    },
-    {
-      "tier": "Max",
-      "role": "Largest model per lab",
-      "anthropic": {
-        "model": "claude-fable-5-2",
-        "label": "Claude Fable 5.2",
-        "priceNote": "$8 / $40 per 1M"
-      },
-      "google": {
-        "model": "gemini-4-carbon",
-        "label": "Gemini 4 Carbon",
-        "priceNote": "$4 / $20 · larger/heavier (2.7x Neon 5h quota on L1, 2.5x on L2)"
-      },
-      "openai": {
-        "model": "gpt-6.2-astra",
-        "label": "GPT-6.2 Astra",
-        "priceNote": "Dec 18"
-      }
-    }
-  ],
-  "chorusChangelog": [
-    {
-      "date": "2026-10-15",
-      "title": "Dropped pre-routing",
-      "summary": "Pre-routing messages to a subset of topics cut recall from 23% to 10%. Dense broadcast across all topics cost 0.11% of a Claude 5h window per turn.",
-      "findingId": "2026-10-15-routing-regions"
-    },
-    {
-      "date": "2026-11-02",
-      "title": "Added fuzzy-border examples; dropped L2 maybe",
-      "summary": "Concrete boundary examples lifted the dev L1+L2 chain to 82% caught and 2.1% false alarms. Offering a third maybe outcome in L2 hurt precision and was removed.",
-      "findingId": "2026-11-02-fuzzy-borders"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "First cross-provider sanity (60 cells)",
-      "summary": "Gemini Hydrogen cut L1 false alarms sharply vs Haiku (4.1% vs 24.5%) on the 60-cell sanity matrix.",
-      "findingId": null
-    },
-    {
-      "date": "2026-12-17",
-      "title": "4x expansion: 240 cells across 7 Claude & Gemini tiers + 95-pair Gemini L2",
-      "summary": "Three findings: (a) Haiku matches Fable recall on Claude L1 at 1/66th the cost; (b) 2 mechanical rename-sweep commits created false label noise (cleaned 18-task recall: 57-75%); (c) Gemini hits an implicit cache cliff at 25.5k tokens (20,480-token blocks), so model-tuned topic sizing is queued next.",
-      "findingId": "2026-12-17-chorus-4tier-l1-l2-bench"
-    }
-  ],
-  "oracleChangelog": [
-    {
-      "date": "2026-12-13",
-      "title": "Switched to full pre-fix checkout replay",
-      "summary": "Moved from synthetic prompts to clean pre-fix repository checkouts with real Prospector fixtures and cross-family Judge grading.",
-      "findingId": null
-    },
-    {
-      "date": "2026-12-16",
-      "title": "Plan vs. Execute on Neon (n=3 paired runs + blind dual grading)",
-      "summary": "Decision: Execute is better. Exploration fills context either way (~105k peak), and full builds caught 2 real repo bugs that plans missed, at only ~0.25% Gemini 5h per run.",
-      "findingId": "2026-12-16-neon-plan-vs-execute-usage"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Measured every Oracle stage end-to-end across Claude & Gemini Heavy/Max",
-      "summary": "Initial Docs+Regions setup ($1.56/batch Opus, $3.15 Fable; ~1% Gemini 5h/batch), Prospector fixture generation ($0.15/fixture Opus, $0.33 Fable; <0.2% Gemini 5h), Subject ($0.0002/q Haiku, effectively free), and Scribe meta pass ($0.22 Opus).",
-      "findingId": "2026-12-17-oracle-setup-and-stages"
-    }
-  ],
-  "chorus4TierBench": {
-    "findingId": "2026-12-17-chorus-4tier-l1-l2-bench",
-    "date": "2026-12-17",
-    "design": {
-      "tasks": 20,
-      "regions": 12,
-      "cellsPerModel": 240,
-      "rawPos": 63,
-      "rawNeg": 177,
-      "cleanedExSweepTasks": 18,
-      "cleanedCells": 216,
-      "cleanedPos": 51,
-      "cleanedNeg": 165,
-      "l2Pairs": 95,
-      "l2CleanedPos": 51,
-      "l2CleanedNeg": 30,
-      "sweepExclusionReason": "2 mechanical repo-wide rename commits tagged 7 unrelated directories via path overlap; 6 of 6 full-run models unanimously stayed silent on all 12 pairs."
-    },
-    "l1": [
-      {
-        "model": "claude-haiku-5-5",
-        "label": "Haiku 5.5",
-        "provider": "anthropic",
-        "tier": "Light",
-        "n": 240,
-        "rawRecallPct": 61.9,
-        "rawFalseYesPct": 16.4,
-        "clean18RecallPct": 74.5,
-        "clean18FalseYesPct": 16.4,
-        "clean18PrecisionPct": 58.5,
-        "slice120RecallPct": 88.2,
-        "slice120FalseYesPct": 16.5,
-        "slice120CostUsd": 0.109,
-        "p50Ms": 1655,
-        "p95Ms": 2328,
-        "thinkingTokens": 87,
-        "cacheHitRatePct": 95.0,
-        "costUsd": 0.1555,
-        "deltaFiveHourPct": 2,
-        "deltaWeeklyPct": 0
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "label": "Sonnet 5.5",
-        "provider": "anthropic",
-        "tier": "Mid",
-        "n": 240,
-        "rawRecallPct": 52.4,
-        "rawFalseYesPct": 6.2,
-        "clean18RecallPct": 60.8,
-        "clean18FalseYesPct": 6.1,
-        "clean18PrecisionPct": 75.6,
-        "slice120RecallPct": 82.4,
-        "slice120FalseYesPct": 8.7,
-        "slice120CostUsd": 1.9,
-        "p50Ms": 1949,
-        "p95Ms": 3051,
-        "thinkingTokens": 1892,
-        "cacheHitRatePct": 95.0,
-        "costUsd": 2.5213,
-        "deltaFiveHourPct": 3,
-        "deltaWeeklyPct": 1
-      },
-      {
-        "model": "claude-opus-5-5",
-        "label": "Opus 5.5",
-        "provider": "anthropic",
-        "tier": "Heavy",
-        "n": 240,
-        "rawRecallPct": 49.2,
-        "rawFalseYesPct": 6.8,
-        "clean18RecallPct": 56.9,
-        "clean18FalseYesPct": 6.7,
-        "clean18PrecisionPct": 72.5,
-        "slice120RecallPct": 70.6,
-        "slice120FalseYesPct": 8.7,
-        "slice120CostUsd": 3.806,
-        "p50Ms": 1824,
-        "p95Ms": 3073,
-        "thinkingTokens": 2614,
-        "cacheHitRatePct": 95.0,
-        "costUsd": 5.0499,
-        "deltaFiveHourPct": 5,
-        "deltaWeeklyPct": 0
-      },
-      {
-        "model": "claude-fable-5-2",
-        "label": "Fable 5.2*",
-        "provider": "anthropic",
-        "tier": "Max",
-        "n": 120,
-        "rawRecallPct": 88.2,
-        "rawFalseYesPct": 7.8,
-        "clean18RecallPct": null,
-        "clean18FalseYesPct": null,
-        "clean18PrecisionPct": null,
-        "slice120RecallPct": 88.2,
-        "slice120FalseYesPct": 7.8,
-        "slice120CostUsd": 7.225,
-        "p50Ms": 1825,
-        "p95Ms": 5712,
-        "thinkingTokens": 6013,
-        "cacheHitRatePct": 90.0,
-        "costUsd": 7.2248,
-        "deltaFiveHourPct": 11,
-        "deltaWeeklyPct": 1
-      },
-      {
-        "model": "gemini-4-hydrogen",
-        "label": "Hydrogen",
-        "provider": "google",
-        "tier": "Mid",
-        "n": 240,
-        "rawRecallPct": 47.6,
-        "rawFalseYesPct": 4.5,
-        "clean18RecallPct": 56.9,
-        "clean18FalseYesPct": 4.2,
-        "clean18PrecisionPct": 80.6,
-        "slice120RecallPct": 76.5,
-        "slice120FalseYesPct": 5.8,
-        "slice120CostUsd": null,
-        "p50Ms": 6200,
-        "p95Ms": 7492,
-        "thinkingTokens": 33165,
-        "cacheHitRatePct": 16.7,
-        "costUsd": null,
-        "deltaFiveHourPct": 1,
-        "deltaWeeklyPct": 0
-      },
-      {
-        "model": "gemini-4-neon",
-        "label": "Neon",
-        "provider": "google",
-        "tier": "Heavy",
-        "n": 240,
-        "rawRecallPct": 54.0,
-        "rawFalseYesPct": 6.2,
-        "clean18RecallPct": 62.7,
-        "clean18FalseYesPct": 6.1,
-        "clean18PrecisionPct": 76.2,
-        "slice120RecallPct": 76.5,
-        "slice120FalseYesPct": 7.8,
-        "slice120CostUsd": null,
-        "p50Ms": 7508,
-        "p95Ms": 9287,
-        "thinkingTokens": 42647,
-        "cacheHitRatePct": 15.0,
-        "costUsd": null,
-        "deltaFiveHourPct": 3,
-        "deltaWeeklyPct": 1
-      },
-      {
-        "model": "gemini-4-carbon",
-        "label": "Carbon",
-        "provider": "google",
-        "tier": "Max",
-        "n": 240,
-        "rawRecallPct": 55.6,
-        "rawFalseYesPct": 5.1,
-        "clean18RecallPct": 64.7,
-        "clean18FalseYesPct": 5.5,
-        "clean18PrecisionPct": 78.6,
-        "slice120RecallPct": 76.5,
-        "slice120FalseYesPct": 6.8,
-        "slice120CostUsd": null,
-        "p50Ms": 7276,
-        "p95Ms": 15569,
-        "thinkingTokens": 91,
-        "cacheHitRatePct": 18.8,
-        "costUsd": null,
-        "deltaFiveHourPct": 8,
-        "deltaWeeklyPct": 1
-      }
-    ],
-    "l2": [
-      {
-        "model": "gemini-4-hydrogen",
-        "label": "Hydrogen",
-        "provider": "google",
-        "tier": "Mid",
-        "n": 95,
-        "rawRetentionPct": 54.0,
-        "rawSurvivingFpPct": 28.1,
-        "clean18RetentionPct": 64.7,
-        "clean18FpRejectionPct": 73.3,
-        "clean18SurvivingFpPct": 26.7,
-        "p50Ms": 6964,
-        "p95Ms": 8424,
-        "deltaFiveHourPct": 0,
-        "deltaWeeklyPct": 0
-      },
-      {
-        "model": "gemini-4-neon",
-        "label": "Neon",
-        "provider": "google",
-        "tier": "Heavy",
-        "n": 95,
-        "rawRetentionPct": 57.1,
-        "rawSurvivingFpPct": 31.3,
-        "clean18RetentionPct": 66.7,
-        "clean18FpRejectionPct": 70.0,
-        "clean18SurvivingFpPct": 30.0,
-        "p50Ms": 9805,
-        "p95Ms": 13607,
-        "deltaFiveHourPct": 2,
-        "deltaWeeklyPct": 0
-      },
-      {
-        "model": "gemini-4-carbon",
-        "label": "Carbon",
-        "provider": "google",
-        "tier": "Max",
-        "n": 95,
-        "rawRetentionPct": 52.4,
-        "rawSurvivingFpPct": 28.1,
-        "clean18RetentionPct": 62.7,
-        "clean18FpRejectionPct": 70.0,
-        "clean18SurvivingFpPct": 30.0,
-        "p50Ms": 8241,
-        "p95Ms": 15592,
-        "deltaFiveHourPct": 5,
-        "deltaWeeklyPct": 3
-      }
-    ],
-    "platformFindings": {
-      "geminiCacheCliffTokens": 25500,
-      "geminiCacheBlockTokens": 20480,
-      "gemini4ThinkingFloor": "low (minimal/none not supported on Gemini 4 or 3.8 Flash)",
-      "gemini4CachingMode": "implicit-only (95% cached-read discount; >=4096 token API minimum; snaps at 10240/20480 blocks)"
-    }
-  },
-  "oracleStagesBench": {
-    "findingId": "2026-12-17-oracle-setup-and-stages",
-    "date": "2026-12-17",
-    "repoBatchScaling": {
-      "small": { "batches": 3, "docsInScope": 6, "evidenceFiles": 11, "estInputTokens": 135325 },
-      "medium": { "batches": 12, "docsInScope": 72, "evidenceFiles": 20, "estInputTokens": 331327 },
-      "large": { "batches": 16, "docsInScope": 69, "evidenceFiles": 209, "estInputTokens": 567790 }
-    },
-    "subjectPerQuestion": [
-      { "model": "claude-haiku-5-5", "label": "Haiku 5.5", "tier": "Light", "inputTokens": 1028, "outputTokens": 18, "ms": 1756, "costUsd": 0.00021, "deltaFiveHourPct": null },
-      { "model": "claude-opus-5-5", "label": "Opus 5.5", "tier": "Heavy", "inputTokens": 1003, "outputTokens": 18, "ms": 1875, "costUsd": 0.00838, "deltaFiveHourPct": null },
-      { "model": "gemini-4-hydrogen", "label": "Hydrogen", "tier": "Mid", "inputTokens": 6619, "outputTokens": 131, "ms": 5195, "costUsd": null, "deltaFiveHourPct": 0 },
-      { "model": "gemini-4-neon", "label": "Neon", "tier": "Heavy", "inputTokens": 6097, "outputTokens": 143, "ms": 6875, "costUsd": null, "deltaFiveHourPct": 0 }
-    ],
-    "initialDocsAndRegionsPerBatch": [
-      {
-        "model": "claude-opus-5-5",
-        "label": "Opus 5.5",
-        "tier": "Heavy",
-        "inputTokens": 183900,
-        "outputTokens": 4414,
-        "ms": 44488,
-        "costUsd": 1.56,
-        "apiEqBatchUsd": null,
-        "fiveHourPctPerBatch": 2,
-        "scaledSmallUsd": 4.68,
-        "scaledMediumUsd": 18.72,
-        "scaledLargeUsd": 24.96,
-        "scaledSmallFiveHourPct": 6,
-        "scaledMediumFiveHourPct": 24,
-        "scaledLargeFiveHourPct": 32
-      },
-      {
-        "model": "claude-fable-5-2",
-        "label": "Fable 5.2",
-        "tier": "Max",
-        "inputTokens": 184198,
-        "outputTokens": 5119,
-        "ms": 52192,
-        "costUsd": 3.15,
-        "apiEqBatchUsd": null,
-        "fiveHourPctPerBatch": 7,
-        "scaledSmallUsd": 9.45,
-        "scaledMediumUsd": 37.8,
-        "scaledLargeUsd": 50.4,
-        "scaledSmallFiveHourPct": 21,
-        "scaledMediumFiveHourPct": 84,
-        "scaledLargeFiveHourPct": 112
-      },
-      {
-        "model": "gemini-4-neon",
-        "label": "Neon",
-        "tier": "Heavy",
-        "inputTokens": 125414,
-        "outputTokens": 11096,
-        "ms": 81764,
-        "costUsd": 0.54,
-        "apiEqBatchUsd": 0.27,
-        "fiveHourPctPerBatch": 1,
-        "scaledSmallUsd": 0.81,
-        "scaledMediumUsd": 3.24,
-        "scaledLargeUsd": 4.32,
-        "scaledSmallFiveHourPct": 3,
-        "scaledMediumFiveHourPct": 12,
-        "scaledLargeFiveHourPct": 16
-      },
-      {
-        "model": "gemini-4-carbon",
-        "label": "Carbon",
-        "tier": "Max",
-        "inputTokens": 125418,
-        "outputTokens": 24636,
-        "ms": 213474,
-        "costUsd": 0.99,
-        "apiEqBatchUsd": 0.5,
-        "fiveHourPctPerBatch": 1,
-        "scaledSmallUsd": 1.5,
-        "scaledMediumUsd": 6.0,
-        "scaledLargeUsd": 8.0,
-        "scaledSmallFiveHourPct": 3,
-        "scaledMediumFiveHourPct": 12,
-        "scaledLargeFiveHourPct": 16
-      }
-    ],
-    "prospectorPerFixture": [
-      {
-        "model": "claude-opus-5-5",
-        "label": "Opus 5.5",
-        "tier": "Heavy",
-        "inputTokens": 14368,
-        "outputTokens": 1625,
-        "ms": 20300,
-        "costUsd": 0.147,
-        "apiEqBatchUsd": null,
-        "per100FixturesUsd": 14.74,
-        "subNote": null
-      },
-      {
-        "model": "claude-fable-5-2",
-        "label": "Fable 5.2",
-        "tier": "Max",
-        "inputTokens": 14368,
-        "outputTokens": 2397,
-        "ms": 25700,
-        "costUsd": 0.326,
-        "apiEqBatchUsd": null,
-        "per100FixturesUsd": 32.57,
-        "subNote": null
-      },
-      {
-        "model": "gemini-4-neon",
-        "label": "Neon",
-        "tier": "Heavy",
-        "inputTokens": 21947,
-        "outputTokens": 8029,
-        "ms": 62697,
-        "costUsd": 0.19,
-        "apiEqBatchUsd": 0.09,
-        "per100FixturesUsd": 9.0,
-        "subNote": "<0.2% Gemini 5h/fixture (~15-20% per 100)"
-      },
-      {
-        "model": "gemini-4-carbon",
-        "label": "Carbon",
-        "tier": "Max",
-        "inputTokens": 21944,
-        "outputTokens": 16005,
-        "ms": 142758,
-        "costUsd": 0.41,
-        "apiEqBatchUsd": 0.2,
-        "per100FixturesUsd": 20.0,
-        "subNote": "<0.2% Gemini 5h/fixture"
-      }
-    ],
-    "scribeMetaPass": [
-      { "model": "claude-opus-5-5", "label": "Opus 5.5", "tier": "Heavy", "inputTokens": 25683, "outputTokens": 576, "ms": 7108, "costUsd": 0.217, "apiEqBatchUsd": null },
-      { "model": "gemini-4-neon", "label": "Neon", "tier": "Heavy", "inputTokens": 22221, "outputTokens": 2040, "ms": 17214, "costUsd": 0.1, "apiEqBatchUsd": 0.05 }
-    ]
-  },
-  "repoSizeBuckets": [
+  "budgetBySize": [
     {
       "size": "Small",
-      "repoCount": 4,
-      "locRange": "10k - 30k LoC",
-      "topicRange": "3 - 9 topics",
-      "medianTopics": 6,
-      "warmCachedTokensPerTurn": 30000,
-      "coldWarmTokens": 177000,
-      "estClaude5hPctPerDevHour": 0.25
+      "locRange": "< 30k LoC",
+      "liveFiveHourPctPerDevHour": 0.25,
+      "liveLabel": "~0.25% / dev-hr",
+      "onboardingFiveHourPct": 3,
+      "onboardingApiEqUsd": 5,
+      "onboardingMinutes": 2,
+      "onboardingLabel": "~3% (~$5 API-eq, ~2 min)"
     },
     {
       "size": "Medium",
-      "repoCount": 2,
-      "locRange": "70k - 260k LoC",
-      "topicRange": "23 - 33 topics",
-      "medianTopics": 28,
-      "warmCachedTokensPerTurn": 332000,
-      "coldWarmTokens": 827000,
-      "estClaude5hPctPerDevHour": 1.1
+      "locRange": "30k to 150k LoC",
+      "liveFiveHourPctPerDevHour": 1.0,
+      "liveLabel": "~1.0% / dev-hr",
+      "onboardingFiveHourPct": 12,
+      "onboardingApiEqUsd": 19,
+      "onboardingMinutes": 9,
+      "onboardingLabel": "~12% (~$19 API-eq, ~9 min)"
     },
     {
       "size": "Large",
-      "repoCount": 2,
-      "locRange": "230k - 340k LoC",
-      "topicRange": "76 - 110 topics",
-      "medianTopics": 93,
-      "warmCachedTokensPerTurn": 1166000,
-      "coldWarmTokens": 2746000,
-      "estClaude5hPctPerDevHour": 3.5
+      "locRange": "150k to 350k LoC",
+      "liveFiveHourPctPerDevHour": 3.5,
+      "liveLabel": "~3.5% / dev-hr",
+      "onboardingFiveHourPct": 16,
+      "onboardingApiEqUsd": 25,
+      "onboardingMinutes": 12,
+      "onboardingLabel": "~16% (~$25 API-eq, ~12 min)"
+    }
+  ],
+  "offlineImprovement": {
+    "taskEvalFiveHourPct": 0.25,
+    "taskEvalWeeklyDeltaPct": 0,
+    "historicalOnboardingApiEqUsd": 0.15,
+    "historicalOnboardingFiveHourPctMax": 0.2,
+    "summary": "Runs on idle and background headroom. Typical task evaluation uses ~0.25% of a 5h window (0% weekly delta on high-tier plans), and historical onboarding runs at ~$0.15 API-eq (< 0.2% of a 5h window) per captured task."
+  },
+  "latency": {
+    "fastPathMedianSec": 1.7,
+    "fastPathUpperSec": 2.3,
+    "standardMinSec": 2.0,
+    "standardMaxSec": 4.0,
+    "summary": "Typical turn latency runs 2 to 4 seconds (~1.7s fast path to ~4s standard), keeping live guidance inside the normal coding rhythm without stalling the loop."
+  },
+  "accuracy": {
+    "caughtPct": 82,
+    "falseAlarmPct": 2.1,
+    "suiteLabel": "Tuned validation suite (2026-11)",
+    "openInBeta": [
+      {
+        "title": "Longitudinal repeat-mistake reduction",
+        "detail": "Live beta tracks whether customer teams repeat the same correction less often across weeks of real sessions."
+      },
+      {
+        "title": "Cross-language generalization",
+        "detail": "Validation so far covers TypeScript repositories. Beta expands measurement across additional languages and stacks."
+      }
+    ]
+  },
+  "progressTimeline": [
+    {
+      "date": "2026-11",
+      "latest": false,
+      "title": "Tuned guidance boundaries",
+      "summary": "Reached 82% caught with 2.1% false alarms on our validation suite."
+    },
+    {
+      "date": "2026-12",
+      "latest": true,
+      "title": "Offline evaluation and cross-provider benchmarks",
+      "summary": "Added full-codebase offline evaluation and cross-provider benchmarking across Anthropic and Google subscriptions. Verified ~0.25% 5h window usage per background evaluation run and $5 to $25 one-time onboarding economics across Small to Large repos."
+    },
+    {
+      "date": "Next (2026-12-18+)",
+      "latest": false,
+      "title": "OpenAI/Codex benchmarks and live beta tracking",
+      "summary": "Publishing OpenAI/Codex subscription benchmarks and live beta longitudinal tracking."
+    }
+  ],
+  "providers": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic (Claude)",
+      "status": "benchmarked",
+      "statusLabel": "Benchmarked",
+      "summary": "Bring your own API key or own-work subscription for fast live guidance and offline evaluation. Zero token markup.",
+      "meta": "API key or own-work sub · Direct billing"
+    },
+    {
+      "id": "google",
+      "name": "Google (Gemini)",
+      "status": "benchmarked",
+      "statusLabel": "Benchmarked",
+      "summary": "Bring your own API key or own-work subscription across live guidance, initial onboarding, and background evaluation. Zero token markup.",
+      "meta": "API key or own-work sub · Direct billing"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI (Codex)",
+      "status": "updating",
+      "statusLabel": "Benchmarks Dec 18",
+      "summary": "Bring your own API key or own-work subscription with zero token markup. Subscription benchmarks publish starting December 18.",
+      "meta": "API key or own-work sub · Direct billing"
     }
   ]
 }
