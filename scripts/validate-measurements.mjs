@@ -37,6 +37,10 @@ const EXPECTED_TOP_KEYS = new Set([
   "referenceRepo",
   "modelTiers",
   "repoSizeBuckets",
+  "chorusChangelog",
+  "oracleChangelog",
+  "chorus4TierBench",
+  "oracleStagesBench",
   "claims",
   "repoScale",
   "analyticalModelCheck",
@@ -134,6 +138,29 @@ if (data.judgeCalibration) {
   for (const m of data.judgeCalibration.crossFamilyModels ?? []) {
     checkModel(m, "judgeCalibration.crossFamilyModels");
   }
+}
+for (const entry of data.chorusChangelog ?? []) {
+  checkFindingId(entry.findingId, `chorusChangelog.${entry.date}`);
+}
+for (const entry of data.oracleChangelog ?? []) {
+  checkFindingId(entry.findingId, `oracleChangelog.${entry.date}`);
+}
+if (data.chorus4TierBench) {
+  checkFindingId(data.chorus4TierBench.findingId, "chorus4TierBench");
+  for (const r of data.chorus4TierBench.l1 ?? []) checkModel(r.model, "chorus4TierBench.l1");
+  for (const r of data.chorus4TierBench.l2 ?? []) checkModel(r.model, "chorus4TierBench.l2");
+}
+if (data.oracleStagesBench) {
+  checkFindingId(data.oracleStagesBench.findingId, "oracleStagesBench");
+  for (const r of data.oracleStagesBench.subjectPerQuestion ?? []) checkModel(r.model, "oracleStagesBench.subjectPerQuestion");
+  for (const r of data.oracleStagesBench.initialDocsAndRegionsPerBatch ?? []) checkModel(r.model, "oracleStagesBench.initialDocsAndRegionsPerBatch");
+  for (const r of data.oracleStagesBench.prospectorPerFixture ?? []) checkModel(r.model, "oracleStagesBench.prospectorPerFixture");
+  for (const r of data.oracleStagesBench.scribeMetaPass ?? []) checkModel(r.model, "oracleStagesBench.scribeMetaPass");
+}
+for (const tier of data.modelTiers ?? []) {
+  checkModel(tier.anthropic?.model, `modelTiers.${tier.tier}.anthropic`);
+  checkModel(tier.google?.model, `modelTiers.${tier.tier}.google`);
+  checkModel(tier.openai?.model, `modelTiers.${tier.tier}.openai`);
 }
 
 if (errors.length > 0) {

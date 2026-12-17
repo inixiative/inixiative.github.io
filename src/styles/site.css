@@ -1181,6 +1181,12 @@ a.oss-name:hover {
 .m-swatch-speed {
   background: hsl(var(--app-tertiary));
 }
+.m-swatch-primary {
+  background: hsl(var(--app-primary));
+}
+.m-swatch-warn {
+  background: hsl(var(--warning));
+}
 .m-swatch-whisker {
   background: hsl(var(--foreground));
   height: 2px;
@@ -1227,6 +1233,12 @@ a.oss-name:hover {
   font-size: 11.5px;
   font-weight: 600;
 }
+.m-bar-label-sm {
+  fill: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+}
 .m-bar-inside {
   fill: hsl(var(--background));
   font-family: var(--font-mono);
@@ -1242,6 +1254,12 @@ a.oss-name:hover {
 .m-bar-speed {
   fill: hsl(var(--app-tertiary));
 }
+.m-bar-primary {
+  fill: hsl(var(--app-primary));
+}
+.m-bar-warn {
+  fill: hsl(var(--warning));
+}
 .m-bar-queued {
   stroke: hsl(var(--muted-foreground) / 0.55);
   stroke-width: 1.25;
@@ -1250,13 +1268,13 @@ a.oss-name:hover {
 .m-val-up {
   fill: hsl(var(--success));
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 .m-val-down {
   fill: hsl(var(--error));
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 .m-whisker {
@@ -1268,6 +1286,128 @@ a.oss-name:hover {
   margin: var(--gap-3) 0 0;
   font-size: var(--text-small);
   color: hsl(var(--muted-foreground));
+}
+.m-chart-stack {
+  display: grid;
+  gap: var(--gap-5);
+}
+
+/* Progress headline strip & dated changelog timeline */
+.m-progress {
+  display: grid;
+  gap: var(--gap-5);
+  padding: var(--gap-5);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-3);
+  background: hsl(var(--card));
+}
+.m-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-2) var(--gap-4);
+}
+.m-progress-head h2 {
+  margin: 0;
+  font-size: var(--text-heading-3);
+}
+.m-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-3);
+}
+@media (max-width: 860px) {
+  .m-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .m-stat-strip {
+    grid-template-columns: 1fr;
+  }
+}
+.m-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--gap-3) var(--gap-4);
+  border-radius: var(--radius-2);
+  background: hsl(var(--muted) / 0.55);
+  border: 1px solid hsl(var(--border));
+}
+.m-stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+.m-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground));
+}
+.m-stat-sub {
+  font-size: var(--text-caption);
+  color: hsl(var(--muted-foreground));
+  line-height: 1.35;
+}
+.m-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.m-timeline-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--gap-2) var(--gap-5);
+  padding: var(--gap-3) 0;
+  border-top: 1px solid hsl(var(--border));
+  align-items: baseline;
+}
+.m-timeline-item[data-latest="true"] {
+  background: hsl(var(--app-primary) / 0.06);
+  margin-inline: calc(var(--gap-5) * -1);
+  padding-inline: var(--gap-5);
+  border-top-color: hsl(var(--app-primary) / 0.35);
+}
+.m-timeline-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--subtle-foreground));
+  white-space: nowrap;
+}
+.m-timeline-item[data-latest="true"] .m-timeline-date {
+  color: hsl(var(--app-primary));
+  font-weight: 700;
+}
+.m-timeline-body {
+  display: grid;
+  gap: 0.2rem;
+}
+.m-timeline-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.m-timeline-summary {
+  margin: 0;
+  font-size: var(--text-small);
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .m-timeline-item {
+    grid-template-columns: 1fr;
+    gap: var(--gap-1);
+  }
 }
 
 .m-accordion {

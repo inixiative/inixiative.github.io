@@ -17,7 +17,7 @@ const batch = data.neonF1Summary.batchWindowUsage;
     <span class="eyebrow">Measurements · Updated {data.updatedAt}</span>
     <h1 class="display-1">How fast, how accurate, and how much of your sub?</h1>
     <p class="lede">
-      Chorus and Oracle do two different jobs, with different latency and token profiles. Pick either side for its charts and numbers.
+      Chorus and Oracle do two different jobs, with different latency and token profiles. Pick either side for its progress log, charts, and measured numbers.
     </p>
   </section>
 
@@ -28,9 +28,9 @@ const batch = data.neonF1Summary.batchWindowUsage;
         <h2 class="display-3">Chorus: Reminders</h2>
         <p>Checks every prompt in two fast passes: <strong>L1</strong> screens all topics, and <strong>L2</strong> confirms hits and writes the reminder.</p>
         <ul class="m-facts">
-          <li><strong>Accuracy:</strong> up to 91% caught with 4% false alarms (L1), 82% caught with 2.1% false alarms (L1+L2 dev set).</li>
-          <li><strong>Speed:</strong> 2.2s to 4.8s at L1; 3.3s to 8.1s at L2.</li>
-          <li><strong>Cost by repo size:</strong> 30k cached tokens/turn (Small) to 1.17M (Large); ~0.25% to 3.5% of a Claude 5h window per dev-hour.</li>
+          <li><strong>Accuracy (240-cell bench):</strong> 57% to 75% clean L1 recall across 7 Claude &amp; Gemini tiers; Gemini Hydrogen holds L1 false alarms to 4.2%, and L2 drops 70% to 73% of noise.</li>
+          <li><strong>Speed:</strong> 1.7s to 1.9s median on Claude L1 (95% cache hit); 6.2s to 7.5s on Gemini L1 (25.5k cache cliff + thinking tokens).</li>
+          <li><strong>Cost &amp; quota:</strong> Haiku matches Fable recall on L1 at 1/66th the cost ($0.16 / +2% Claude 5h per 240 cells); scales from 30k cached tokens/turn (Small) to 1.17M (Large).</li>
         </ul>
         <div class="actions">
           <a class="button" href="/measurements/chorus/">Open Chorus charts</a>
@@ -40,11 +40,11 @@ const batch = data.neonF1Summary.batchWindowUsage;
       <article class="card">
         <span class="eyebrow">Offline background jobs</span>
         <h2 class="display-3">Oracle: Fixtures, Replay &amp; Grading</h2>
-        <p>Extracts real past mistakes (<strong>Prospector</strong>), updates docs (<strong>Scribe</strong>), replays tasks (<strong>Automaton</strong>), and grades results (<strong>Judge</strong>).</p>
+        <p>Extracts real past mistakes (<strong>Prospector</strong>), updates docs (<strong>Scribe</strong>), replays tasks (<strong>Automaton</strong> + <strong>Subject</strong>), and grades results (<strong>Judge</strong>).</p>
         <ul class="m-facts">
-          <li><strong>Fixture corpus:</strong> {harvest.totalTrialFamilies} real tasks ({harvest.countsByLineBand.under80} Small, {harvest.countsByLineBand.between80And399} Medium, {harvest.countsByLineBand.atLeast400} Large).</li>
-          <li><strong>Replay speed (Neon):</strong> 4m 37s for a detailed plan vs. 6m 42s for a full build.</li>
-          <li><strong>Sub usage (Neon):</strong> ~{batch.estFiveHourPctPerRun}% of a Google AI Ultra 5h window per Small run (0% weekly across 4 runs).</li>
+          <li><strong>Setup &amp; harvest:</strong> Initial Docs+Regions costs $1.56/batch on Opus ($4.70 Small to $25 Large) or ~1% Gemini 5h/batch ($0.27 Neon Batch API); Prospector costs $0.15/fixture Opus (&lt;0.2% Gemini 5h).</li>
+          <li><strong>Replay verdict (Neon):</strong> Tested Plan vs. Execute on {harvest.totalTrialFamilies} harvested tasks and chose Execute: full builds caught 2 real bugs plans missed, at 6.7m and ~{batch.estFiveHourPctPerRun}% Gemini 5h per Small run.</li>
+          <li><strong>Supporting stages:</strong> Subject costs $0.0002/question on Haiku (1.8s, effectively free); Scribe meta pass costs $0.22 Opus (7.1s); Judge grades 4 runs in 1.1m (2% Claude 5h).</li>
         </ul>
         <div class="actions">
           <a class="button" href="/measurements/oracle/">Open Oracle charts</a>
@@ -55,15 +55,15 @@ const batch = data.neonF1Summary.batchWindowUsage;
 
   <section class="section" id="tiers">
     <div class="section-heading">
-      <span class="eyebrow" data-quiet>Four model tiers · ordered by size and price</span>
+      <span class="eyebrow" data-quiet>Four model tiers · ordered by size and Dec 2026 API price</span>
       <h2>Light, Mid, Heavy, and Max across providers.</h2>
       <p class="lede">
-        We rank models by size and API cost rather than vendor marketing labels. That way the charts expose when a smaller, cheaper model outperforms a larger one (for example, Gemini Neon vs. Carbon).
+        We rank models strictly by model size and official Dec 2026 API pricing rather than vendor marketing labels. That way the charts surface real idiosyncrasies, such as Gemini 4 Carbon burning 2.7x Neon's 5h quota on L1 and 2.5x on L2.
       </p>
     </div>
     <div tabindex="0" role="region" aria-labelledby="tiers-caption" class="m-table-wrap">
       <table class="m-table m-table-tiers">
-        <caption id="tiers-caption" class="sr-only">Four model tiers ordered by model size and price across Anthropic, Google, and OpenAI</caption>
+        <caption id="tiers-caption" class="sr-only">Four model tiers ordered by model size and official Dec 2026 API price across Anthropic, Google, and OpenAI</caption>
         <thead>
           <tr>
             <th scope="col">Tier</th>
