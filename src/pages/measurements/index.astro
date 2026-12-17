@@ -1,0 +1,90 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/measurements.json";
+
+const tiers = data.modelTiers;
+const harvest = data.fixtureHarvest;
+const batch = data.neonF1Summary.batchWindowUsage;
+---
+<Base
+  title="Measurements · Chorus & Oracle · inixiative"
+  description="Graphs and summaries of speed, accuracy, token cost, and subscription usage for Chorus live reminders and Oracle offline evaluation."
+  domain="agentic"
+  current="agentic"
+  signoff
+>
+  <section class="hero">
+    <span class="eyebrow">Measurements · Updated {data.updatedAt}</span>
+    <h1 class="display-1">How fast, how accurate, and how much of your sub?</h1>
+    <p class="lede">
+      Chorus and Oracle do two different jobs, with different latency and token profiles. Pick either side for its charts and numbers.
+    </p>
+  </section>
+
+  <section class="section" data-compact aria-label="Choose Chorus or Oracle measurements">
+    <div class="card-grid m-grid-2">
+      <article class="card">
+        <span class="eyebrow">Live during coding</span>
+        <h2 class="display-3">Chorus: Reminders</h2>
+        <p>Checks every prompt in two fast passes: <strong>L1</strong> screens all topics, and <strong>L2</strong> confirms hits and writes the reminder.</p>
+        <ul class="m-facts">
+          <li><strong>Accuracy:</strong> up to 91% caught with 4% false alarms (L1), 82% caught with 2.1% false alarms (L1+L2 dev set).</li>
+          <li><strong>Speed:</strong> 2.2s to 4.8s at L1; 3.3s to 8.1s at L2.</li>
+          <li><strong>Cost by repo size:</strong> 30k cached tokens/turn (Small) to 1.17M (Large); ~0.25% to 3.5% of a Claude 5h window per dev-hour.</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="/measurements/chorus/">Open Chorus charts</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="eyebrow">Offline background jobs</span>
+        <h2 class="display-3">Oracle: Fixtures, Replay &amp; Grading</h2>
+        <p>Extracts real past mistakes (<strong>Prospector</strong>), updates docs (<strong>Scribe</strong>), replays tasks (<strong>Automaton</strong>), and grades results (<strong>Judge</strong>).</p>
+        <ul class="m-facts">
+          <li><strong>Fixture corpus:</strong> {harvest.totalTrialFamilies} real tasks ({harvest.countsByLineBand.under80} Small, {harvest.countsByLineBand.between80And399} Medium, {harvest.countsByLineBand.atLeast400} Large).</li>
+          <li><strong>Replay speed (Neon):</strong> 4m 37s for a detailed plan vs. 6m 42s for a full build.</li>
+          <li><strong>Sub usage (Neon):</strong> ~{batch.estFiveHourPctPerRun}% of a Google AI Ultra 5h window per Small run (0% weekly across 4 runs).</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="/measurements/oracle/">Open Oracle charts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Four model tiers · ordered by size and price</span>
+      <h2>Light, Mid, Heavy, and Max across providers.</h2>
+      <p class="lede">
+        We rank models by size and API cost rather than vendor marketing labels. That way the charts expose when a smaller, cheaper model outperforms a larger one (for example, Gemini Neon vs. Carbon).
+      </p>
+    </div>
+    <div tabindex="0" role="region" aria-labelledby="tiers-caption" class="m-table-wrap">
+      <table class="m-table m-table-tiers">
+        <caption id="tiers-caption" class="sr-only">Four model tiers ordered by model size and price across Anthropic, Google, and OpenAI</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tier</th>
+            <th scope="col">Anthropic (Claude)</th>
+            <th scope="col">Google (Gemini)</th>
+            <th scope="col">OpenAI (Codex)</th>
+            <th scope="col">Typical job</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tiers.map((row) => (
+            <tr>
+              <th scope="row"><span class="tag" data-tone="open">{row.tier}</span></th>
+              <td><strong>{row.anthropic.label}</strong><br /><span class="m-sub">{row.anthropic.priceNote}</span></td>
+              <td><strong>{row.google.label}</strong><br /><span class="m-sub">{row.google.priceNote}</span></td>
+              <td><strong>{row.openai.label}</strong><br /><span class="m-sub">{row.openai.priceNote}</span></td>
+              <td>{row.role}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

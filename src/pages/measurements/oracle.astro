@@ -1,0 +1,266 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/measurements.json";
+
+const harvest = data.fixtureHarvest;
+const neon = data.neonF1Summary;
+const batch = neon.batchWindowUsage;
+const totalF = harvest.totalTrialFamilies;
+const smallPct = Math.round((harvest.countsByLineBand.under80 / totalF) * 100);
+const medPct = Math.round((harvest.countsByLineBand.between80And399 / totalF) * 100);
+const largePct = 100 - smallPct - medPct;
+
+const fmtTok = (n: number) => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
+  return String(n);
+};
+
+// Graph 1: Oracle stage cost & sub %
+const stageCostRows = [
+  { label: "Prospector · Fixture generation", uncached: 0, cached: 0, subNote: "Not yet measured", measured: false },
+  { label: "Scribe · Doc & region update", uncached: 0, cached: 0, subNote: "Not yet measured", measured: false },
+  { label: "Automaton · Small Plan (Neon)", uncached: neon.planMedian.uncachedPlusOutput, cached: neon.planMedian.cacheRead, subNote: "~0.25% 5h · 0% wk", measured: true },
+  { label: "Automaton · Small Build (Neon)", uncached: neon.executeMedian.uncachedPlusOutput, cached: neon.executeMedian.cacheRead, subNote: "~0.25% 5h · 0% wk", measured: true },
+  { label: "Automaton · Medium / Large", uncached: 0, cached: 0, subNote: "Queued (Neon + Opus + Codex)", measured: false },
+  { label: "Judge · Grade 4 runs (Opus)", uncached: 90000, cached: 0, subNote: "2% Claude 5h · 0% wk", measured: true },
+];
+const maxStageTok = 2_800_000;
+
+// Graph 2: Speed by stage (minutes)
+const stageTimeRows = [
+  { label: "Prospector · Generate fixture", min: 0, max: 0, med: 0, measured: false },
+  { label: "Automaton · Small Plan (Neon)", min: 273.6 / 60, med: 277.4 / 60, max: 279.2 / 60, measured: true },
+  { label: "Automaton · Small Build (Neon)", min: 306.2 / 60, med: 402.1 / 60, max: 407.4 / 60, measured: true },
+  { label: "Automaton · Medium / Large", min: 0, med: 0, max: 0, measured: false },
+  { label: "Judge · Grade 4 runs (Opus)", min: 1.0, med: 1.07, max: 1.1, measured: true },
+];
+const maxMin = 8;
+
+const unmeasuredClaims = data.claims.filter((c) => c.status === "unmeasured");
+---
+<Base
+  title="Oracle Measurements · Offline Improvement · inixiative"
+  description="Measured fixture sizes, replay speed, token cost, subscription usage, and grading calibration across Oracle's offline stages."
+  domain="agentic"
+  current="agentic"
+  signoff
+>
+  <section class="hero">
+    <span class="eyebrow">Measurements · Oracle (Offline Improvement)</span>
+    <h1 class="display-1">Fixture sizing, replay cost, and time per stage.</h1>
+    <p class="lede">
+      Oracle runs offline in four stages: harvest real mistakes into fixtures, update docs, replay tasks to test whether guidance helped, and grade the output against the accepted fix.
+    </p>
+    <div class="actions">
+      <a class="button" href="#cost">Cost &amp; sub %</a>
+      <a class="button button-secondary" href="#speed">Time per stage</a>
+      <a class="button button-secondary" href="#accuracy">Plan vs. build</a>
+      <a class="button button-secondary" href="/measurements/chorus/">Switch to Chorus charts</a>
+    </div>
+  </section>
+
+  <!-- Visual explainer: 4 Oracle stages -->
+  <section class="section" data-compact aria-label="Four Oracle stages">
+    <figure class="m-chart-card">
+      <figcaption class="m-chart-title">How Oracle’s offline loop works</figcaption>
+      <svg viewBox="0 0 880 116" class="m-svg" role="img" aria-label="Prospector generates fixtures from past corrections, Scribe updates docs, Automaton replays tasks by planning or building, and Judge grades results against the golden commit.">
+        <rect x="8" y="18" width="188" height="80" rx="10" class="m-node" />
+        <text x="102" y="48" text-anchor="middle" class="m-node-title">1. Prospector</text>
+        <text x="102" y="69" text-anchor="middle" class="m-node-sub">Turns corrections into</text>
+        <text x="102" y="85" text-anchor="middle" class="m-node-sub">Small / Med / Large fixtures</text>
+
+        <line x1="196" y1="58" x2="224" y2="58" class="m-arrow" />
+        <polygon points="224,53 234,58 224,63" class="m-arrowhead" />
+
+        <rect x="234" y="18" width="188" height="80" rx="10" class="m-node" />
+        <text x="328" y="48" text-anchor="middle" class="m-node-title">2. Scribe</text>
+        <text x="328" y="69" text-anchor="middle" class="m-node-sub">Updates repo docs</text>
+        <text x="328" y="85" text-anchor="middle" class="m-node-sub">&amp; Chorus topic summaries</text>
+
+        <line x1="422" y1="58" x2="450" y2="58" class="m-arrow" />
+        <polygon points="450,53 460,58 450,63" class="m-arrowhead" />
+
+        <rect x="460" y="18" width="194" height="80" rx="10" class="m-node m-node-accent" />
+        <text x="557" y="48" text-anchor="middle" class="m-node-title">3. Automaton</text>
+        <text x="557" y="69" text-anchor="middle" class="m-node-sub">Replays task (Investigate,</text>
+        <text x="557" y="85" text-anchor="middle" class="m-node-sub">Plan, or Full Build)</text>
+
+        <line x1="654" y1="58" x2="682" y2="58" class="m-arrow" />
+        <polygon points="682,53 692,58 682,63" class="m-arrowhead" />
+
+        <rect x="692" y="18" width="180" height="80" rx="10" class="m-node m-node-accent" />
+        <text x="782" y="48" text-anchor="middle" class="m-node-title">4. Judge</text>
+        <text x="782" y="69" text-anchor="middle" class="m-node-sub">Blind cross-family grade</text>
+        <text x="782" y="85" text-anchor="middle" class="m-node-sub">against accepted fix</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- FIXTURE SIZE DISTRIBUTION -->
+  <section class="section" data-compact id="fixtures">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Fixture sizing · {totalF} harvested tasks</span>
+      <h2>Small, Medium, and Large task distribution.</h2>
+    </div>
+    <figure class="m-chart-card">
+      <svg viewBox="0 0 880 96" class="m-svg" role="img" aria-label="Horizontal stacked bar showing 65 Small fixtures (58%), 28 Medium fixtures (25%), and 20 Large fixtures (18%).">
+        <rect x="12" y="16" width={(smallPct / 100) * 856} height="34" rx="5" class="m-bar-up" />
+        <text x={12 + ((smallPct / 100) * 856) / 2} y="38" text-anchor="middle" class="m-bar-inside">Small · {harvest.countsByLineBand.under80} ({smallPct}%)</text>
+
+        <rect x={12 + (smallPct / 100) * 856 + 4} y="16" width={(medPct / 100) * 856 - 4} height="34" rx="5" class="m-bar-speed" />
+        <text x={12 + (smallPct / 100) * 856 + ((medPct / 100) * 856) / 2} y="38" text-anchor="middle" class="m-bar-inside">Medium · {harvest.countsByLineBand.between80And399} ({medPct}%)</text>
+
+        <rect x={12 + ((smallPct + medPct) / 100) * 856 + 4} y="16" width={(largePct / 100) * 856 - 4} height="34" rx="5" class="m-bar-down" />
+        <text x={12 + ((smallPct + medPct) / 100) * 856 + ((largePct / 100) * 856) / 2} y="38" text-anchor="middle" class="m-bar-inside">Large · {harvest.countsByLineBand.atLeast400}</text>
+
+        <text x="12" y="76" class="m-axis">Small: &lt;80 lines changed (median 4 files)</text>
+        <text x="440" y="76" text-anchor="middle" class="m-axis">Medium: 80 to 399 lines (p75: 10 files)</text>
+        <text x="868" y="76" text-anchor="end" class="m-axis">Large: 400+ lines (p90: 33 files)</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- GRAPH 1: COST, CACHE & SUB % BY ORACLE STAGE -->
+  <section class="section" id="cost">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 1 · Cost, cache &amp; subscription %</span>
+      <h2>Tokens and subscription share per Oracle stage.</h2>
+      <p class="lede">
+        On Google AI Ultra, 4 full Gemini 4 Neon replay runs ({fmtTok(batch.totalProcessedTokens)} total tokens) spent <strong>1% of the 5-hour window</strong> (~{batch.estFiveHourPctPerRun}% per run) and <strong>0% of the weekly window</strong>.
+        Prospector, Scribe, Medium/Large fixtures, and Claude/Codex models are queued next.
+      </p>
+    </div>
+
+    <figure class="m-chart-card">
+      <div class="m-legend">
+        <span><i class="m-swatch m-swatch-up"></i> Uncached input + output</span>
+        <span><i class="m-swatch m-swatch-speed"></i> Cached prompt reads</span>
+        <span><i class="m-swatch m-swatch-queued"></i> Not yet measured</span>
+      </div>
+      <svg viewBox="0 0 880 265" class="m-svg" role="img" aria-label="Horizontal stacked bar chart of uncached plus output tokens and cached prompt reads across Oracle stages, with subscription percentage annotations.">
+        <defs>
+          <pattern id="m-hatch-o" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="hsl(var(--muted-foreground) / 0.35)" stroke-width="2" />
+          </pattern>
+        </defs>
+        {[0, 1_000_000, 2_000_000].map((tok) => {
+          const x = 250 + (tok / maxStageTok) * 370;
+          return (
+            <g>
+              <line x1={x} y1="16" x2={x} y2="230" class="m-grid" />
+              <text x={x} y="250" text-anchor="middle" class="m-axis">{tok === 0 ? "0" : fmtTok(tok)}</text>
+            </g>
+          );
+        })}
+        {stageCostRows.map((row, idx) => {
+          const y = 26 + idx * 34;
+          const wUnc = (row.uncached / maxStageTok) * 370;
+          const wCac = (row.cached / maxStageTok) * 370;
+          const endX = 250 + Math.max(wUnc, 8) + (row.cached > 0 ? 2 + wCac : 0);
+          return (
+            <g>
+              <text x="240" y={y + 15} text-anchor="end" class="m-bar-label">{row.label}</text>
+              {row.measured ? (
+                <>
+                  <rect x="250" y={y + 2} width={Math.max(wUnc, 8)} height="18" rx="3" class="m-bar-up" />
+                  {row.cached > 0 && (
+                    <rect x={250 + Math.max(wUnc, 8) + 2} y={y + 2} width={wCac} height="18" rx="3" class="m-bar-speed" />
+                  )}
+                  <text x={endX + 10} y={y + 15} class="m-axis">
+                    {fmtTok(row.uncached + row.cached)} tok · {row.subNote}
+                  </text>
+                </>
+              ) : (
+                <>
+                  <rect x="250" y={y + 2} width="120" height="18" rx="3" fill="url(#m-hatch-o)" class="m-bar-queued" />
+                  <text x="380" y={y + 15} class="m-axis">{row.subNote}</text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </figure>
+  </section>
+
+  <!-- GRAPH 2: TIME BY STAGE -->
+  <section class="section" id="speed">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 2 · Time</span>
+      <h2>Wall-clock minutes per stage (median and range).</h2>
+      <p class="lede">
+        Across 3 paired runs on Gemini 4 Neon, read-only planning finished in <strong>4m 37s</strong> (4m34s to 4m39s) vs. <strong>6m 42s</strong> (5m06s to 6m47s) for a full build, saving 31% on wall time.
+      </p>
+    </div>
+
+    <figure class="m-chart-card">
+      <svg viewBox="0 0 880 215" class="m-svg" role="img" aria-label="Horizontal bar chart of wall-clock duration in minutes for Oracle stages, showing median and min-max range.">
+        {[0, 2, 4, 6, 8].map((m) => {
+          const x = 250 + (m / maxMin) * 520;
+          return (
+            <g>
+              <line x1={x} y1="16" x2={x} y2="182" class="m-grid" />
+              <text x={x} y="202" text-anchor="middle" class="m-axis">{m}m</text>
+            </g>
+          );
+        })}
+        {stageTimeRows.map((row, idx) => {
+          const y = 26 + idx * 32;
+          const wMed = (row.med / maxMin) * 520;
+          const xMin = 250 + (row.min / maxMin) * 520;
+          const xMax = 250 + (row.max / maxMin) * 520;
+          return (
+            <g>
+              <text x="240" y={y + 15} text-anchor="end" class="m-bar-label">{row.label}</text>
+              {row.measured ? (
+                <>
+                  <rect x="250" y={y + 2} width={wMed} height="18" rx="4" class="m-bar-speed" />
+                  <line x1={xMin} y1={y + 11} x2={xMax} y2={y + 11} class="m-whisker" />
+                  <line x1={xMax} y1={y + 5} x2={xMax} y2={y + 17} class="m-whisker" />
+                  <text x={xMax + 10} y={y + 15} class="m-axis">{row.med.toFixed(1)}m</text>
+                </>
+              ) : (
+                <>
+                  <rect x="250" y={y + 2} width="110" height="18" rx="4" fill="url(#m-hatch-o)" class="m-bar-queued" />
+                  <text x="370" y={y + 15} class="m-axis">Not yet measured</text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </figure>
+  </section>
+
+  <!-- GRAPH 3: ACCURACY, PLAN VS BUILD & JUDGE CALIBRATION -->
+  <section class="section" id="accuracy">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 3 · Accuracy &amp; trade-offs</span>
+      <h2>What planning misses vs. full builds, and what is still unproved.</h2>
+    </div>
+
+    <div class="card-grid m-grid-2">
+      <article class="card">
+        <span class="tag" data-tone="open">Measured · 3 paired Neon runs</span>
+        <h3 class="m-card-title">Detailed plan vs. full build</h3>
+        <ul class="m-facts">
+          <li><strong>Context &amp; tools:</strong> identical (~105k vs. ~102k peak context; 79 vs. 74 tool calls). Exploration fills context in both modes.</li>
+          <li><strong>Token savings:</strong> planning saved 34% on cached reads and 16% on uncached+output.</li>
+          <li><strong>Bug discovery:</strong> <strong>3 of 3 full builds</strong> caught two real repo bugs that <strong>0 of 3 plans</strong> saw because plans never edited files or ran tests.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="tag" data-tone="progress">Judge calibration &amp; open gaps</span>
+        <h3 class="m-card-title">Grading limits and unproved claims</h3>
+        <ul class="m-facts">
+          <li><strong>Cross-family grading:</strong> Opus 5.5 and Neon agreed 4 of 4 times, but blind diff-only Opus misread a real bugfix as a cutout until given the base file.</li>
+          {unmeasuredClaims.slice(0, 3).map((c) => (
+            <li><strong>Unmeasured:</strong> {c.claim}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+</Base>

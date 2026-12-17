@@ -1,0 +1,297 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/measurements.json";
+
+const sanity = data.stage1And2Probes.crossProviderSanity;
+const dev = data.stage1And2Probes.devBaseline;
+const buckets = data.repoSizeBuckets;
+
+const fmtTok = (n: number) => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
+  return String(n);
+};
+
+// Graph 1: Diverging accuracy bars (UP = % caught, DOWN = % false alarms)
+const l1Haiku = sanity.stage1.find((r) => r.model === "claude-haiku-5-5")!;
+const l1Hydro = sanity.stage1.find((r) => r.model === "gemini-4-hydrogen")!;
+const l1Carbon = sanity.stage1.find((r) => r.model === "gemini-4-carbon")!;
+const l2Sonnet = sanity.stage2.find((r) => r.model === "claude-sonnet-5-5")!;
+const l2Neon = sanity.stage2.find((r) => r.model === "gemini-4-neon")!;
+
+const accuracyBars = [
+  { group: "L1", name: "Haiku 5.5", tier: "Light", caught: l1Haiku.recallPct, falseAlarm: l1Haiku.falseYesPct, measured: true },
+  { group: "L1", name: "Hydrogen", tier: "Light/Mid", caught: l1Hydro.recallPct, falseAlarm: l1Hydro.falseYesPct, measured: true },
+  { group: "L1", name: "Carbon", tier: "Max", caught: l1Carbon.recallPct, falseAlarm: l1Carbon.falseYesPct, measured: true },
+  { group: "L1", name: "Sonnet/Neon", tier: "Mid/Heavy", caught: 0, falseAlarm: 0, measured: false },
+  { group: "L1", name: "Luna/Terra", tier: "Dec 18", caught: 0, falseAlarm: 0, measured: false },
+  { group: "L2", name: "Sonnet 5.5", tier: "Mid", caught: Math.round((l2Sonnet.keptPos / l2Sonnet.posTotal) * 1000) / 10, falseAlarm: Math.round(((l2Sonnet.negTotal - l2Sonnet.droppedNeg) / l2Sonnet.negTotal) * 1000) / 10, measured: true },
+  { group: "L2", name: "Neon", tier: "Heavy", caught: Math.round((l2Neon.keptPos / l2Neon.posTotal) * 1000) / 10, falseAlarm: Math.round(((l2Neon.negTotal - l2Neon.droppedNeg) / l2Neon.negTotal) * 1000) / 10, measured: true },
+  { group: "L2", name: "Hydro/Carbon", tier: "Queued", caught: 0, falseAlarm: 0, measured: false },
+  { group: "L2", name: "Sol/Astra", tier: "Dec 18", caught: 0, falseAlarm: 0, measured: false },
+];
+
+// Graph 2: Speed (p50 solid bar + p95 whisker)
+const speedBars = [
+  { label: "L1 · Haiku 5.5 (Light)", p50: l1Haiku.p50Ms / 1000, p95: l1Haiku.p95Ms / 1000, measured: true },
+  { label: "L1 · Hydrogen (Light/Mid)", p50: l1Hydro.p50Ms / 1000, p95: l1Hydro.p95Ms / 1000, measured: true },
+  { label: "L1 · Carbon (Max)", p50: l1Carbon.p50Ms / 1000, p95: l1Carbon.p95Ms / 1000, measured: true },
+  { label: "L2 · Sonnet 5.5 (Mid)", p50: l2Sonnet.p50Ms / 1000, p95: l2Sonnet.p95Ms / 1000, measured: true },
+  { label: "L2 · Neon (Heavy)", p50: l2Neon.p50Ms / 1000, p95: l2Neon.p95Ms / 1000, measured: true },
+  { label: "L1/L2 · Codex Luna / Terra / Sol", p50: 0, p95: 0, measured: false },
+];
+const maxSec = 10;
+
+// Graph 3: Cost & cache by repo size
+const maxTokens = 3_000_000;
+---
+<Base
+  title="Chorus Measurements · Live Reminders · inixiative"
+  description="Accuracy, speed, token cost, and subscription usage graphs for Chorus L1 screening and L2 confirmation across models and repository sizes."
+  domain="agentic"
+  current="agentic"
+  signoff
+>
+  <section class="hero">
+    <span class="eyebrow">Measurements · Chorus (Live Reminders)</span>
+    <h1 class="display-1">L1 screen, L2 confirm, and cost by repo size.</h1>
+    <p class="lede">
+      Every developer prompt passes through two lightweight steps before your coding agent answers.{" "}
+      <strong>L1</strong> asks a fast model yes/no across every topic in your repo.{" "}
+      <strong>L2</strong> checks only the hits and writes the reminder.
+    </p>
+    <div class="actions">
+      <a class="button" href="#accuracy">Accuracy</a>
+      <a class="button button-secondary" href="#speed">Speed</a>
+      <a class="button button-secondary" href="#cost">Cost &amp; sub %</a>
+      <a class="button button-secondary" href="/measurements/oracle/">Switch to Oracle charts</a>
+    </div>
+  </section>
+
+  <!-- Visual explainer: L1 vs L2 -->
+  <section class="section" data-compact aria-label="How L1 and L2 work">
+    <figure class="m-chart-card">
+      <figcaption class="m-chart-title">How Chorus works on every turn</figcaption>
+      <svg viewBox="0 0 880 120" class="m-svg" role="img" aria-label="Developer prompt fans out to L1 fast screeners across all cached topics, only yes hits go to L2 confirmation, which sends concise doc reminders to the coding agent.">
+        <rect x="8" y="24" width="165" height="72" rx="10" class="m-node" />
+        <text x="90" y="54" text-anchor="middle" class="m-node-title">Developer prompt</text>
+        <text x="90" y="75" text-anchor="middle" class="m-node-sub">~500 uncached tok</text>
+
+        <line x1="173" y1="60" x2="215" y2="60" class="m-arrow" />
+        <polygon points="215,55 225,60 215,65" class="m-arrowhead" />
+
+        <rect x="225" y="16" width="210" height="88" rx="10" class="m-node m-node-accent" />
+        <text x="330" y="45" text-anchor="middle" class="m-node-title">L1 · Fast Screen</text>
+        <text x="330" y="66" text-anchor="middle" class="m-node-sub">Checks all topics in parallel</text>
+        <text x="330" y="84" text-anchor="middle" class="m-node-sub">Yes / No · cached ~20k/topic</text>
+
+        <line x1="435" y1="60" x2="477" y2="60" class="m-arrow" />
+        <polygon points="477,55 487,60 477,65" class="m-arrowhead" />
+
+        <rect x="487" y="16" width="210" height="88" rx="10" class="m-node m-node-accent" />
+        <text x="592" y="45" text-anchor="middle" class="m-node-title">L2 · Confirm &amp; Remind</text>
+        <text x="592" y="66" text-anchor="middle" class="m-node-sub">Only on L1 hits (2-5 topics)</text>
+        <text x="592" y="84" text-anchor="middle" class="m-node-sub">Drops noise · points to doc</text>
+
+        <line x1="697" y1="60" x2="735" y2="60" class="m-arrow" />
+        <polygon points="735,55 745,60 735,65" class="m-arrowhead" />
+
+        <rect x="745" y="24" width="127" height="72" rx="10" class="m-node" />
+        <text x="808" y="54" text-anchor="middle" class="m-node-title">Coding agent</text>
+        <text x="808" y="75" text-anchor="middle" class="m-node-sub">Decides what to use</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- GRAPH 1: ACCURACY (DIVERGING UP / DOWN BAR CHART) -->
+  <section class="section" id="accuracy">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 1 · Accuracy</span>
+      <h2>Caught (up) vs. false alarms (down).</h2>
+      <p class="lede">
+        Green bars going <strong>up</strong> show how many real reminders the model caught (higher is better).
+        Red bars going <strong>down</strong> show false alarms (shorter is better). Full dev-set L1+L2 chain: <strong>{Math.round((dev.coreHits / dev.coreTotal) * 100)}% caught</strong>, <strong>{((dev.falseYes / dev.negativeTotal) * 100).toFixed(1)}% false alarms</strong>.
+      </p>
+    </div>
+
+    <figure class="m-chart-card">
+      <div class="m-legend">
+        <span><i class="m-swatch m-swatch-up"></i> Caught (% up)</span>
+        <span><i class="m-swatch m-swatch-down"></i> False alarms (% down)</span>
+        <span><i class="m-swatch m-swatch-queued"></i> Queued (not yet tested)</span>
+      </div>
+      <svg viewBox="0 0 880 330" class="m-svg" role="img" aria-label="Diverging bar chart of L1 and L2 accuracy. Upward bars show percent caught, downward bars show percent false alarms.">
+        <defs>
+          <pattern id="m-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="hsl(var(--muted-foreground) / 0.35)" stroke-width="2" />
+          </pattern>
+        </defs>
+
+        <!-- Horizontal grid lines: y=180 is 0%, 100% up = y=30 (1.5px/%), 50% down = y=255 -->
+        <line x1="56" y1="30" x2="860" y2="30" class="m-grid" />
+        <text x="48" y="34" text-anchor="end" class="m-axis">100%</text>
+        <line x1="56" y1="105" x2="860" y2="105" class="m-grid" />
+        <text x="48" y="109" text-anchor="end" class="m-axis">50%</text>
+        <line x1="56" y1="180" x2="860" y2="180" class="m-baseline" />
+        <text x="48" y="184" text-anchor="end" class="m-axis">0%</text>
+        <line x1="56" y1="217.5" x2="860" y2="217.5" class="m-grid" />
+        <text x="48" y="221" text-anchor="end" class="m-axis">-25%</text>
+        <line x1="56" y1="255" x2="860" y2="255" class="m-grid" />
+        <text x="48" y="259" text-anchor="end" class="m-axis">-50%</text>
+
+        <!-- Divider between L1 and L2 -->
+        <line x1="502" y1="18" x2="502" y2="275" class="m-divider" />
+        <text x="275" y="16" text-anchor="middle" class="m-group-label">L1 · SCREENING (60 CHECKS)</text>
+        <text x="680" y="16" text-anchor="middle" class="m-group-label">L2 · CONFIRMATION (23 HITS)</text>
+
+        {accuracyBars.map((b, i) => {
+          const x = i < 5 ? 74 + i * 84 : 522 + (i - 5) * 84;
+          const upH = b.caught * 1.5;
+          const downH = b.falseAlarm * 1.5;
+          return (
+            <g>
+              {b.measured ? (
+                <>
+                  <rect x={x} y={180 - upH} width="46" height={upH} rx="4" class="m-bar-up" />
+                  <text x={x + 23} y={174 - upH} text-anchor="middle" class="m-val-up">{b.caught}%</text>
+                  <rect x={x} y={180} width="46" height={Math.max(downH, 3)} rx="4" class="m-bar-down" />
+                  <text x={x + 23} y={196 + Math.max(downH, 3)} text-anchor="middle" class="m-val-down">{b.falseAlarm}%</text>
+                </>
+              ) : (
+                <>
+                  <rect x={x} y="120" width="46" height="60" rx="4" fill="url(#m-hatch)" class="m-bar-queued" />
+                  <text x={x + 23} y="112" text-anchor="middle" class="m-axis">Queued</text>
+                </>
+              )}
+              <text x={x + 23} y="294" text-anchor="middle" class="m-bar-label">{b.name}</text>
+              <text x={x + 23} y="310" text-anchor="middle" class="m-axis">{b.tier}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p class="meta m-footnote">
+        L2 downward bars show the share of L1 false alarms that survived L2 (25% = L2 rejected 9 of 12 false alarms). Next: fill all 4 tiers across Claude, Gemini, and Codex (Dec 18).
+      </p>
+    </figure>
+  </section>
+
+  <!-- GRAPH 2: SPEED -->
+  <section class="section" id="speed">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 2 · Speed</span>
+      <h2>Median response time and tail latency (p95).</h2>
+      <p class="lede">
+        Live reminders sit in the developer’s turn loop, so tail speed matters. Haiku is fastest at L1 (2.2s); Sonnet is 2.5x faster than Neon at L2 (3.3s vs. 8.1s).
+      </p>
+    </div>
+
+    <figure class="m-chart-card">
+      <div class="m-legend">
+        <span><i class="m-swatch m-swatch-speed"></i> Median (p50)</span>
+        <span><i class="m-swatch m-swatch-whisker"></i> Tail (p95)</span>
+        <span><i class="m-swatch m-swatch-queued"></i> Queued</span>
+      </div>
+      <svg viewBox="0 0 880 250" class="m-svg" role="img" aria-label="Horizontal bar chart of median and p95 response times for L1 and L2 models in seconds.">
+        {[0, 2, 4, 6, 8, 10].map((sec) => {
+          const x = 235 + (sec / maxSec) * 490;
+          return (
+            <g>
+              <line x1={x} y1="16" x2={x} y2="215" class="m-grid" />
+              <text x={x} y="236" text-anchor="middle" class="m-axis">{sec}s</text>
+            </g>
+          );
+        })}
+        {speedBars.map((s, idx) => {
+          const y = 26 + idx * 32;
+          const w50 = (s.p50 / maxSec) * 490;
+          const x95 = 235 + (s.p95 / maxSec) * 490;
+          return (
+            <g>
+              <text x="225" y={y + 15} text-anchor="end" class="m-bar-label">{s.label}</text>
+              {s.measured ? (
+                <>
+                  <rect x="235" y={y + 2} width={w50} height="18" rx="4" class="m-bar-speed" />
+                  <line x1={235 + w50} y1={y + 11} x2={x95} y2={y + 11} class="m-whisker" />
+                  <line x1={x95} y1={y + 5} x2={x95} y2={y + 17} class="m-whisker" />
+                  <text x={x95 + 8} y={y + 15} class="m-axis">{s.p50.toFixed(1)}s (p95 {s.p95.toFixed(1)}s)</text>
+                </>
+              ) : (
+                <>
+                  <rect x="235" y={y + 2} width="120" height="18" rx="4" fill="url(#m-hatch)" class="m-bar-queued" />
+                  <text x="364" y={y + 15} class="m-axis">Queued (Dec 18)</text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </figure>
+  </section>
+
+  <!-- GRAPH 3: COST, CACHE & SUB % BY PROJECT SIZE -->
+  <section class="section" id="cost">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Graph 3 · Cost, cache &amp; subscription usage by repo size</span>
+      <h2>How tokens and subscription quota scale with project size.</h2>
+      <p class="lede">
+        Measured across {buckets.reduce((s, b) => s + b.repoCount, 0)} real repositories grouped by size.
+        Cold warm runs once when a project starts (29.5k cache-write tokens/topic); warm turns read from prefix cache (~21k tokens/topic).
+      </p>
+    </div>
+
+    <figure class="m-chart-card">
+      <div class="m-legend">
+        <span><i class="m-swatch m-swatch-up"></i> Warm cached reads / turn</span>
+        <span><i class="m-swatch m-swatch-speed"></i> First cold cache warm</span>
+      </div>
+      <svg viewBox="0 0 880 250" class="m-svg" role="img" aria-label="Grouped horizontal bar chart comparing warm cached reads per turn and first cold cache warm across Small, Medium, and Large repositories.">
+        {[0, 1_000_000, 2_000_000, 3_000_000].map((tok) => {
+          const x = 242 + (tok / maxTokens) * 490;
+          return (
+            <g>
+              <line x1={x} y1="16" x2={x} y2="210" class="m-grid" />
+              <text x={x} y="232" text-anchor="middle" class="m-axis">{tok === 0 ? "0" : fmtTok(tok)}</text>
+            </g>
+          );
+        })}
+        {buckets.map((b, idx) => {
+          const y = 26 + idx * 62;
+          const wWarm = Math.max((b.warmCachedTokensPerTurn / maxTokens) * 490, 6);
+          const wCold = Math.max((b.coldWarmTokens / maxTokens) * 490, 10);
+          return (
+            <g>
+              <text x="230" y={y + 16} text-anchor="end" class="m-node-title">{b.size} ({b.repoCount} repos)</text>
+              <text x="230" y={y + 34} text-anchor="end" class="m-axis">{b.topicRange} · {b.locRange}</text>
+
+              <rect x="242" y={y + 2} width={wWarm} height="17" rx="4" class="m-bar-up" />
+              <text x={250 + wWarm} y={y + 15} class="m-axis">{fmtTok(b.warmCachedTokensPerTurn)} / turn (~{b.estClaude5hPctPerDevHour}% Claude 5h/hr)</text>
+
+              <rect x="242" y={y + 24} width={wCold} height="17" rx="4" class="m-bar-speed" />
+              <text x={250 + wCold} y={y + 37} class="m-axis">{fmtTok(b.coldWarmTokens)} cold warm</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p class="meta m-footnote">
+        Claude 5h/hr estimate scales from our measured 0.11% per turn at 53 topics (~15 turns/hr). Gemini and OpenAI per-turn sub % and hourly keep-warm costs are queued for batch measurement.
+      </p>
+    </figure>
+  </section>
+
+  <!-- SHORT WHAT DIDN'T WORK STRIP -->
+  <section class="section" id="rejected">
+    <div class="section-heading">
+      <span class="eyebrow" data-quiet>Tested and dropped</span>
+      <h2>Three Chorus ideas that failed.</h2>
+    </div>
+    <div class="card-grid">
+      {data.whatDidntWork.slice(0, 3).map((item) => (
+        <article class="card">
+          <span class="tag" data-tone="negative">Dropped</span>
+          <h3 class="m-card-title">{item.title}</h3>
+          <p>{item.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

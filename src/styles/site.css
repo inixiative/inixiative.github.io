@@ -968,6 +968,14 @@ a.oss-name:hover {
 .m-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.m-grid-2 .card {
+  display: flex;
+  flex-direction: column;
+}
+.m-grid-2 .card .actions {
+  margin-top: auto;
+  padding-top: var(--gap-4);
+}
 @media (max-width: 720px) {
   .m-grid-2 {
     grid-template-columns: 1fr;
@@ -1089,6 +1097,177 @@ a.oss-name:hover {
   .m-table-runs td:nth-child(5)::before { content: "Peak context:"; }
   .m-table-runs td:nth-child(6)::before { content: "Tools:"; }
   .m-table-runs td:nth-child(7)::before { content: "Time:"; }
+  .m-table-tiers td:nth-child(2)::before { content: "Anthropic:"; }
+  .m-table-tiers td:nth-child(3)::before { content: "Google:"; }
+  .m-table-tiers td:nth-child(4)::before { content: "OpenAI:"; }
+  .m-table-tiers td:nth-child(5)::before { content: "Typical job:"; }
+}
+
+/* SVG measurement charts and pipeline diagrams */
+.m-chart-card {
+  margin: 0;
+  padding: var(--gap-5);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-3);
+  background: hsl(var(--card));
+}
+.m-chart-title {
+  margin: 0 0 var(--gap-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+.m-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.m-node {
+  fill: hsl(var(--muted) / 0.55);
+  stroke: hsl(var(--border));
+  stroke-width: 1.5;
+}
+.m-node-accent {
+  fill: hsl(var(--app-primary) / 0.12);
+  stroke: hsl(var(--app-primary) / 0.65);
+}
+.m-node-title {
+  fill: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+.m-node-sub {
+  fill: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.m-arrow {
+  stroke: hsl(var(--muted-foreground) / 0.7);
+  stroke-width: 1.75;
+}
+.m-arrowhead {
+  fill: hsl(var(--muted-foreground) / 0.7);
+}
+.m-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-4);
+  margin: 0 0 var(--gap-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: hsl(var(--muted-foreground));
+}
+.m-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.m-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+.m-swatch-up {
+  background: hsl(var(--success));
+}
+.m-swatch-down {
+  background: hsl(var(--error));
+}
+.m-swatch-speed {
+  background: hsl(var(--app-tertiary));
+}
+.m-swatch-whisker {
+  background: hsl(var(--foreground));
+  height: 2px;
+  border-radius: 1px;
+}
+.m-swatch-queued {
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(var(--muted-foreground) / 0.35) 0 2px,
+    transparent 2px 5px
+  );
+  border: 1px dashed hsl(var(--muted-foreground) / 0.55);
+}
+.m-grid {
+  stroke: hsl(var(--border));
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.m-baseline {
+  stroke: hsl(var(--foreground) / 0.45);
+  stroke-width: 1.5;
+}
+.m-divider {
+  stroke: hsl(var(--border));
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.m-group-label {
+  fill: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.m-axis {
+  fill: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.m-bar-label {
+  fill: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.m-bar-inside {
+  fill: hsl(var(--background));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-bar-up {
+  fill: hsl(var(--success));
+}
+.m-bar-down {
+  fill: hsl(var(--error));
+}
+.m-bar-speed {
+  fill: hsl(var(--app-tertiary));
+}
+.m-bar-queued {
+  stroke: hsl(var(--muted-foreground) / 0.55);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+.m-val-up {
+  fill: hsl(var(--success));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-val-down {
+  fill: hsl(var(--error));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-whisker {
+  stroke: hsl(var(--foreground));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.m-footnote {
+  margin: var(--gap-3) 0 0;
+  font-size: var(--text-small);
+  color: hsl(var(--muted-foreground));
 }
 
 .m-accordion {

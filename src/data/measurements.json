@@ -1,6 +1,6 @@
 {
   "schemaVersion": "measurements/1",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "oracleCommit": "4d606ae",
   "referenceRepo": {
     "name": "inixiative/template",
@@ -605,33 +605,39 @@
   "notYetMeasuredModels": [
     {
       "model": "claude-opus-5-5",
-      "tier": "Claude Team / Max",
+      "tier": "Claude Team / Max (Heavy)",
       "status": "unmeasured",
-      "note": "Design reviewed go (2026-12-15); queued pending isolated replay token refresh. Single-turn blind grading only measured (+2% 5h / +0% 7d for 4x Sonnet + 1x Opus)."
+      "note": "Queued for L1, L2, and Oracle replay."
     },
     {
       "model": "claude-fable-5-2",
-      "tier": "Claude Team / Max",
+      "tier": "Claude Team / Max (Max)",
       "status": "unmeasured",
-      "note": "Queued for cross-model Automaton parity and blind A-vs-B evaluator calibration."
-    },
-    {
-      "model": "gpt-6.3-astra",
-      "tier": "OpenAI Enterprise (~125 tier; 500 tier unmeasured)",
-      "status": "unmeasured",
-      "note": "Scheduled for cross-provider evaluation once Codex auth resumes (2026-12-18)."
+      "note": "Queued for L2, Oracle replay, and cross-family Judge calibration."
     },
     {
       "model": "gpt-6-luna",
-      "tier": "OpenAI Codex",
+      "tier": "OpenAI Enterprise (Light)",
       "status": "unmeasured",
-      "note": "Queued for Stage 1 screening comparison against Haiku and Hydrogen."
+      "note": "Queued Dec 18 for Chorus L1 and L2."
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "tier": "OpenAI Enterprise (Mid)",
+      "status": "unmeasured",
+      "note": "Queued Dec 18 for Chorus L1, L2, and routine Oracle replay."
     },
     {
       "model": "gpt-6.2-sol",
-      "tier": "OpenAI Codex",
+      "tier": "OpenAI Enterprise (Heavy)",
       "status": "unmeasured",
-      "note": "Queued for Stage 2 confirmation comparison against Sonnet and Neon."
+      "note": "Queued Dec 18 for Chorus L2 and Oracle replay."
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "tier": "OpenAI Enterprise (Max)",
+      "status": "unmeasured",
+      "note": "Queued Dec 18 for Oracle replay and cross-family Judge."
     }
   ],
   "judgeCalibration": {
@@ -713,5 +719,115 @@
       "resolutionPct": 1
     },
     "executeDiscoveryCount": "3 of 3 execute runs caught two real repo bugs that read-only plans missed."
-  }
+  },
+  "modelTiers": [
+    {
+      "tier": "Light",
+      "role": "Fast L1 screening, bulk checks",
+      "anthropic": {
+        "model": "claude-haiku-5-5",
+        "label": "Haiku 5.5",
+        "priceNote": "$0.10 / $0.50 per 1M"
+      },
+      "google": {
+        "model": "gemini-3.8-flash",
+        "label": "3.8 Flash (API) / Hydrogen (sub)",
+        "priceNote": "$0.75 / $3.75 API"
+      },
+      "openai": {
+        "model": "gpt-6-luna",
+        "label": "GPT-6 Luna",
+        "priceNote": "Codex Light"
+      }
+    },
+    {
+      "tier": "Mid",
+      "role": "L2 confirmation, everyday coding",
+      "anthropic": {
+        "model": "claude-sonnet-5-5",
+        "label": "Sonnet 5.5",
+        "priceNote": "$2 / $10 per 1M"
+      },
+      "google": {
+        "model": "gemini-4-argon",
+        "label": "Hydrogen (sub) / Argon (API)",
+        "priceNote": "$2 / $10 API"
+      },
+      "openai": {
+        "model": "gpt-6.1-terra",
+        "label": "GPT-6.1 Terra",
+        "priceNote": "Codex Mid"
+      }
+    },
+    {
+      "tier": "Heavy",
+      "role": "Complex planning, builds, grading",
+      "anthropic": {
+        "model": "claude-opus-5-5",
+        "label": "Opus 5.5",
+        "priceNote": "$4 / $20 per 1M"
+      },
+      "google": {
+        "model": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "priceNote": "Smaller/cheaper than Carbon"
+      },
+      "openai": {
+        "model": "gpt-6.2-sol",
+        "label": "GPT-6.2 Sol",
+        "priceNote": "Codex Heavy"
+      }
+    },
+    {
+      "tier": "Max",
+      "role": "Largest model per lab",
+      "anthropic": {
+        "model": "claude-fable-5-2",
+        "label": "Fable 5.2",
+        "priceNote": "$8 / $40 per 1M"
+      },
+      "google": {
+        "model": "gemini-4-carbon",
+        "label": "Gemini 4 Carbon",
+        "priceNote": "Larger/pricier than Neon"
+      },
+      "openai": {
+        "model": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "priceNote": "Codex Max"
+      }
+    }
+  ],
+  "repoSizeBuckets": [
+    {
+      "size": "Small",
+      "repoCount": 4,
+      "locRange": "10k - 30k LoC",
+      "topicRange": "3 - 9 topics",
+      "medianTopics": 6,
+      "warmCachedTokensPerTurn": 30000,
+      "coldWarmTokens": 177000,
+      "estClaude5hPctPerDevHour": 0.25
+    },
+    {
+      "size": "Medium",
+      "repoCount": 2,
+      "locRange": "70k - 260k LoC",
+      "topicRange": "23 - 33 topics",
+      "medianTopics": 28,
+      "warmCachedTokensPerTurn": 332000,
+      "coldWarmTokens": 827000,
+      "estClaude5hPctPerDevHour": 1.1
+    },
+    {
+      "size": "Large",
+      "repoCount": 2,
+      "locRange": "230k - 340k LoC",
+      "topicRange": "76 - 110 topics",
+      "medianTopics": 93,
+      "warmCachedTokensPerTurn": 1166000,
+      "coldWarmTokens": 2746000,
+      "estClaude5hPctPerDevHour": 3.5
+    }
+  ]
 }
