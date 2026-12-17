@@ -925,8 +925,8 @@ a.oss-name:hover {
 
 /* Measurements ledger tables & native <details> accordions */
 .tag[data-tone="negative"] {
-  color: hsl(var(--destructive));
-  box-shadow: inset 0 0 0 1px hsl(var(--destructive) / 0.45);
+  color: hsl(var(--error));
+  box-shadow: inset 0 0 0 1px hsl(var(--error) / 0.45);
 }
 .sr-only {
   position: absolute;
@@ -941,12 +941,37 @@ a.oss-name:hover {
   margin: 0 0 var(--gap-4);
   color: hsl(var(--muted-foreground));
 }
-.m-gap {
-  margin-block-start: var(--gap-6);
+.m-subblock {
+  margin-block-start: var(--gap-7);
+}
+.m-subblock:first-of-type {
+  margin-block-start: var(--gap-4);
+}
+.m-subblock > h3 {
+  margin: 0 0 var(--gap-3);
+}
+.m-facts {
+  margin: var(--gap-3) 0 0;
+  padding-inline-start: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  color: hsl(var(--muted-foreground));
+}
+.m-facts strong {
+  color: hsl(var(--foreground));
 }
 .m-card-title {
   margin: var(--gap-2) 0 var(--gap-1);
-  font-size: 1rem;
+  font-size: 1.05rem;
+}
+.m-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 720px) {
+  .m-grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 .m-table-wrap {
   overflow: auto;
@@ -961,8 +986,8 @@ a.oss-name:hover {
   inline-size: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 .m-table thead {
   position: sticky;
@@ -991,6 +1016,7 @@ a.oss-name:hover {
   z-index: 1;
   background: hsl(var(--card));
   font-weight: 600;
+  white-space: nowrap;
 }
 .m-table tbody tr:last-child th,
 .m-table tbody tr:last-child td {
@@ -1004,13 +1030,10 @@ a.oss-name:hover {
 .m-mono {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
+  white-space: nowrap;
 }
 .m-sub {
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
-}
-.m-id {
-  font-size: var(--text-caption);
   color: hsl(var(--muted-foreground));
 }
 
@@ -1036,6 +1059,7 @@ a.oss-name:hover {
     z-index: 2;
     background: hsl(var(--muted));
     border-block-end: 1px solid hsl(var(--border));
+    white-space: normal;
   }
   .m-table td {
     border-block-end: 0;
@@ -1048,35 +1072,23 @@ a.oss-name:hover {
     color: hsl(var(--muted-foreground));
     margin-inline-end: 0.5ch;
   }
-  .m-table-claims td:nth-child(2)::before { content: "Status:"; }
-  .m-table-claims td:nth-child(3)::before { content: "Sample:"; }
-  .m-table-claims td:nth-child(4)::before { content: "Summary:"; }
-  .m-table-scale td:nth-child(2)::before { content: "Class:"; }
-  .m-table-scale td:nth-child(3)::before { content: "Code LoC:"; }
-  .m-table-scale td:nth-child(4)::before { content: "Docs:"; }
-  .m-table-scale td:nth-child(5)::before { content: "Regions:"; }
-  .m-table-scale td:nth-child(6)::before { content: "Bundle:"; }
-  .m-table-scale td:nth-child(7)::before { content: "Median region:"; }
-  .m-table-scale td:nth-child(8)::before { content: "Est. Stage 1 reads/turn:"; }
-  .m-table-l1 td:nth-child(2)::before { content: "Cells:"; }
-  .m-table-l1 td:nth-child(3)::before { content: "Recall:"; }
-  .m-table-l1 td:nth-child(4)::before { content: "False-yes:"; }
-  .m-table-l1 td:nth-child(5)::before { content: "Precision:"; }
-  .m-table-l1 td:nth-child(6)::before { content: "p50 / p95:"; }
-  .m-table-l1 td:nth-child(7)::before { content: "Cache R/W:"; }
-  .m-table-l2 td:nth-child(2)::before { content: "Cells:"; }
-  .m-table-l2 td:nth-child(3)::before { content: "Hits kept:"; }
-  .m-table-l2 td:nth-child(4)::before { content: "FPs dropped:"; }
-  .m-table-l2 td:nth-child(5)::before { content: "Pointers:"; }
-  .m-table-l2 td:nth-child(6)::before { content: "p50 / p95:"; }
-  .m-table-runs td:nth-child(2)::before { content: "Covariates:"; }
-  .m-table-runs td:nth-child(3)::before { content: "Model:"; }
-  .m-table-runs td:nth-child(4)::before { content: "Uncached + Out:"; }
-  .m-table-runs td:nth-child(5)::before { content: "Cache reads:"; }
-  .m-table-runs td:nth-child(6)::before { content: "Peak ctx:"; }
-  .m-table-runs td:nth-child(7)::before { content: "Tools / Turns:"; }
-  .m-table-runs td:nth-child(8)::before { content: "Wall time:"; }
-  .m-table-runs td:nth-child(9)::before { content: "Verdict:"; }
+  .m-table-models td:nth-child(2)::before { content: "Caught:"; }
+  .m-table-models td:nth-child(3)::before { content: "False alarms:"; }
+  .m-table-models td:nth-child(4)::before { content: "Median speed:"; }
+  .m-table-models td:nth-child(5)::before { content: "Sample:"; }
+  .m-table-scale td:nth-child(2)::before { content: "Codebase size:"; }
+  .m-table-scale td:nth-child(3)::before { content: "Topics:"; }
+  .m-table-scale td:nth-child(4)::before { content: "Cached tokens / turn:"; }
+  .m-table-scale td:nth-child(5)::before { content: "First cold warm:"; }
+  .m-table-compare td:nth-child(2)::before { content: "Detailed plan:"; }
+  .m-table-compare td:nth-child(3)::before { content: "Full build:"; }
+  .m-table-compare td:nth-child(4)::before { content: "Takeaway:"; }
+  .m-table-runs td:nth-child(2)::before { content: "Model:"; }
+  .m-table-runs td:nth-child(3)::before { content: "Uncached + out:"; }
+  .m-table-runs td:nth-child(4)::before { content: "Cache reads:"; }
+  .m-table-runs td:nth-child(5)::before { content: "Peak context:"; }
+  .m-table-runs td:nth-child(6)::before { content: "Tools:"; }
+  .m-table-runs td:nth-child(7)::before { content: "Time:"; }
 }
 
 .m-accordion {

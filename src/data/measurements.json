@@ -650,5 +650,68 @@
     "vaultWall": "Fixtures are split by keyed HMAC at harvest into trial (open for tuning and doc iteration) and vault (sealed for held-out scoring). No private prompt text, session logs, or vault rows are published here.",
     "tokenAccounting": "We lead with raw tokens by class (uncached input, prefix cache reads, output including thinking, and peak single-turn context) because API-key users pay by token class and subscription-window percentages are opaque, tier-specific, and whole-percent rounded.",
     "noSmallNAverages": "Individual runs are listed as raw rows until n >= 5 per cell. Unmeasured models are listed explicitly under 'Not yet measured' rather than interpolated."
+  },
+  "fixtureHarvest": {
+    "repo": "inixiative/template",
+    "totalTrialFamilies": 113,
+    "nonGenLinesChanged": {
+      "p25": 7,
+      "p50": 48,
+      "p75": 263,
+      "p90": 994
+    },
+    "nonGenFilesChanged": {
+      "p25": 2,
+      "p50": 4,
+      "p75": 10,
+      "p90": 33
+    },
+    "packagesTouched": {
+      "p50": 2,
+      "p90": 6
+    },
+    "countsByLineBand": {
+      "under80": 65,
+      "between80And399": 28,
+      "atLeast400": 20
+    },
+    "generationCostStatus": "unmeasured",
+    "generationCostNote": "Token usage and runtime to generate fixtures from git and session history have not been measured yet."
+  },
+  "neonF1Summary": {
+    "findingId": "2026-12-16-neon-f1-noise-floor",
+    "model": "gemini-4-neon-medium",
+    "pairedReps": 3,
+    "planMedian": {
+      "uncachedPlusOutput": 136010,
+      "cacheRead": 1590926,
+      "totalProcessed": 1726936,
+      "peakContext": 105060,
+      "toolCalls": 79,
+      "durationMs": 277400
+    },
+    "executeMedian": {
+      "uncachedPlusOutput": 161361,
+      "cacheRead": 2408742,
+      "totalProcessed": 2570103,
+      "peakContext": 101989,
+      "toolCalls": 74,
+      "durationMs": 402123
+    },
+    "batchWindowUsage": {
+      "tier": "Google AI Ultra",
+      "runsInBatch": 4,
+      "totalProcessedTokens": 8758002,
+      "fiveHourBeforeRemainingPct": 99,
+      "fiveHourAfterRemainingPct": 98,
+      "fiveHourDeltaPct": 1,
+      "estFiveHourPctPerRun": 0.25,
+      "weeklyBeforeRemainingPct": 66,
+      "weeklyAfterRemainingPct": 66,
+      "weeklyDeltaPct": 0,
+      "isolated": true,
+      "resolutionPct": 1
+    },
+    "executeDiscoveryCount": "3 of 3 execute runs caught two real repo bugs that read-only plans missed."
   }
 }

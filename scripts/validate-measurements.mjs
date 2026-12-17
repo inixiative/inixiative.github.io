@@ -37,6 +37,8 @@ const EXPECTED_TOP_KEYS = new Set([
   "stage1And2Probes",
   "whatDidntWork",
   "initialSetupCost",
+  "fixtureHarvest",
+  "neonF1Summary",
   "automatonRuns",
   "notYetMeasuredModels",
   "judgeCalibration",
