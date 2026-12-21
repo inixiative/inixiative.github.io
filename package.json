@@ -7,7 +7,7 @@
     "dev": "bun run prepare-static && bun --bun astro dev",
     "build": "bun run prepare-static && bun --bun astro build",
     "preview": "bun --bun astro preview",
-    "check": "bun scripts/validate-measurements.mjs && bun run build && bun scripts/check-dist.mjs"
+    "check": "bun scripts/validate-measurements.mjs && bun scripts/validate-bench.mjs && bun run build && bun scripts/check-dist.mjs"
   },
   "dependencies": {
     "@inixiative/config": "^0.5.184",

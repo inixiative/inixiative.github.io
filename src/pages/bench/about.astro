@@ -1,0 +1,77 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base
+  title="About · Inixiative Bench"
+  description="How Inixiative Bench evaluates solo coding agents against human-steered reference implementations."
+  domain="agentic"
+  current="agentic"
+  light
+  signoff
+>
+  <header class="article-header">
+    <nav class="article-crumbs" aria-label="Breadcrumb">
+      <a class="text-link" href="/bench/"><span aria-hidden="true">←</span> Inixiative Bench</a>
+      <a class="text-link" href="/bench/prompt/">The system prompt</a>
+    </nav>
+    <h1 class="display-2">How worried should you be?</h1>
+  </header>
+
+  <article class="prose article-body">
+    <p>
+      Not very. Any model can write code that runs. That's the floor, and the
+      floor is crowded. <strong>Do I Still Have a Job?</strong> measures what the
+      demos skip: the judgment to build the <em>real</em> thing (small, deep,
+      complete) instead of a thin MVP that passes its own tests or a tower of
+      machinery the problem never asked for.
+    </p>
+
+    <h2>How a run works</h2>
+    <ol>
+      <li>
+        We hand the agent a <strong>product spec</strong>, the kind a PM and a
+        senior engineer would leave a kickoff with. Requirements and why they
+        matter. Not the design, not the data shapes, not the failure handling.
+        Working those out is the job.
+      </li>
+      <li>
+        It builds the thing in a sealed sandbox, with the real inixiative
+        foundations sitting right there to build on, and writes a
+        <strong>DEVLOG.md</strong> defending its choices, including how hard it
+        <em>thinks</em> the problem was. (It is usually wrong about that.)
+      </li>
+      <li>
+        A <strong>judge</strong> that has read the real implementation front to
+        back grades it against a weighted rubric. It traces the data flow and
+        gives no points for code that merely looks confident.
+      </li>
+    </ol>
+
+    <h2>Where the human came in</h2>
+    <p>
+      Aron Greenspan used AI to build the reference implementations. He could
+      reject a design, explain a constraint or ask the agent to try again.
+      The leaderboard shows what agents submitted without that help.
+      The scores measure how close each run came to the reference on these tasks.
+    </p>
+
+    <h2>What we score (separately, with no single vanity number)</h2>
+    <ul>
+      <li><strong>Completion:</strong> fail, partial or complete. Mostly the first one.</li>
+      <li><strong>Score vs the reference:</strong> how much of the reference it reached.</li>
+      <li><strong>Corner cases:</strong> the nasty ones the reference handles and the candidate quietly hoped you'd forget.</li>
+      <li><strong>Violations:</strong> over-building, and the modern classic: not trusting the library and slathering on guards.</li>
+      <li><strong>Good ideas:</strong> divergences that beat the reference. The count is, so far, humbling.</li>
+      <li><strong>Calibration:</strong> the difficulty the model assessed vs the truth. It keeps under-guessing.</li>
+      <li><strong>Cost:</strong> tokens, wall-clock, lines of code. More effort, it turns out, does not reliably buy better engineering.</li>
+    </ul>
+
+    <h2>What we withhold</h2>
+    <p>
+      The challenges come from the <a href="https://github.com/inixiative">inixiative libraries</a>.
+      We publish <a href="/bench/prompt/">the system prompt</a>, the test number and the difficulty.
+      We keep each product spec, its rubric and the matching repository off the board.
+      The libraries are public, so we cannot rule out prior exposure during training.
+    </p>
+  </article>
+</Base>

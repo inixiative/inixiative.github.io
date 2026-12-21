@@ -70,7 +70,8 @@ const articles = pages.filter((page) => {
   const path = page.replace(dist, "");
   if (/^\/proposals\/governance\/(?!index\.html|mindmap\/)[^/]+\/index\.html$/.test(path)) return true;
   if (/^\/moving-forward\/reflections\/(?:[^/]+\/)?index\.html$/.test(path)) return true;
-  return ["/proposals/platform/index.html", "/proposals/platform/timeline/index.html", "/moving-forward/index.html"].includes(path);
+  if (/^\/dispatch\/(?!index\.html$)[^/]+\/index\.html$/.test(path)) return true;
+  return ["/proposals/platform/index.html", "/proposals/platform/timeline/index.html", "/moving-forward/index.html", "/bench/about/index.html", "/bench/prompt/index.html"].includes(path);
 });
 for (const page of articles) {
   if (!/class="signoff"[^>]*>(?:(?!<\/p>).)*&lt;\/<\/span><span class="(?:ixi-)?mark">iXi</.test(readFileSync(page, "utf8")))

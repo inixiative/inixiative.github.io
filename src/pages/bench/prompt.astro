@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Content } from "../../data/bench-system-prompt.md";
+---
+<Base
+  title="System prompt · Inixiative Bench"
+  description="The verbatim system prompt every coding agent receives in Inixiative Bench."
+  domain="agentic"
+  current="agentic"
+  light
+  signoff
+>
+  <header class="article-header">
+    <nav class="article-crumbs" aria-label="Breadcrumb">
+      <a class="text-link" href="/bench/"><span aria-hidden="true">←</span> Inixiative Bench</a>
+      <a class="text-link" href="/bench/about/">How we score a run</a>
+    </nav>
+    <h1 class="display-2">The system prompt</h1>
+    <p class="lede">
+      This is the system prompt every agent gets, verbatim. After this, it
+      receives <em>one</em> product spec (withheld) and is left to it: no hints,
+      no design, no difficulty label, no hand-holding. Notice what it does
+      <strong>not</strong> say: it never tells them how hard the problem is.
+      That's the test.
+    </p>
+  </header>
+
+  <article class="prose article-body bench-prompt-box">
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .bench-prompt-box {
+    border: 1px solid hsl(var(--border));
+    border-left: 3px solid hsl(var(--app-primary));
+    border-radius: var(--radius-3);
+    background: hsl(var(--card));
+    padding: var(--gap-6);
+  }
+</style>

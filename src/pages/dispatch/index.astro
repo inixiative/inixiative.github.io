@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  dispatchLabel,
+  dispatchSlug,
+  fetchDispatchEntries,
+  formatDispatchDate,
+} from "../../data/dispatch";
+import { substack } from "../../data/elsewhere";
+
+const entries = await fetchDispatchEntries();
+---
+<Base
+  title="The Inixiative Dispatch · inixiative"
+  description="Weekly issues and standalone essays from Inixiative across Building blocks, Agentic tools, and Governance."
+  domain="inixiative"
+  current="dispatch"
+  light
+>
+  <section class="hero dispatch-hero">
+    <span class="eyebrow">The Inixiative Dispatch</span>
+    <h1 class="display-1">What we shipped, tested, and changed our minds on.</h1>
+    <p class="lede">
+      Weekly issues and essays across our open-source Building blocks, our Agentic tools for
+      coding with AI, and our Governance research. Full issues, comparison tables, and diagrams
+      live here; email editions go out on Substack.
+    </p>
+    <div class="actions">
+      <a class="button" href={substack}>Subscribe on Substack <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/dispatch/rss.xml">RSS feed</a>
+    </div>
+  </section>
+
+  <section class="section" data-rule aria-label="Published issues and essays">
+    <ol class="dispatch-list">
+      {entries.map((entry) => {
+        const slug = dispatchSlug(entry);
+        const cta = entry.data.kind === "essay" ? "Read essay" : "Read issue";
+        return (
+          <li class="dispatch-row" data-domain={entry.data.leadDomain}>
+            <div class="dispatch-row-meta">
+              <span class="tag" data-tone="open">{dispatchLabel(entry)}</span>
+              <time class="meta" datetime={entry.data.date}>{formatDispatchDate(entry.data.date)}</time>
+            </div>
+            <div class="dispatch-row-body">
+              <h2 class="display-3">
+                <a href={`/dispatch/${slug}/`}>{entry.data.title}</a>
+              </h2>
+              {entry.data.subtitle && <p class="dispatch-row-sub">{entry.data.subtitle}</p>}
+              <a class="text-link" href={`/dispatch/${slug}/`}>{cta} <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>

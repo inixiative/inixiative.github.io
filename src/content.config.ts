@@ -54,4 +54,60 @@ const reflections = defineCollection({
   }),
 });
 
-export const collections = { reflections };
+const isValidIsoCalendarDate = (value: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
+
+const isValidSubstackPostUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "inixiative.substack.com" &&
+      !url.port &&
+      !url.username &&
+      !url.password &&
+      !url.search &&
+      /^\/[ps]\/[a-z0-9-]+\/?$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+};
+
+const isValidHttpsUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.port && !url.username && !url.password && !url.search;
+  } catch {
+    return false;
+  }
+};
+
+const dispatch = defineCollection({
+  loader: glob({
+    pattern: ["**/*.md", "!README.md"],
+    base: resolve(repoRoot, "src/content/dispatch"),
+  }),
+  schema: z.object({
+    title: z.string(),
+    titleUrl: z
+      .string()
+      .refine(isValidHttpsUrl, "Expected a clean https:// URL for titleUrl")
+      .optional(),
+    subtitle: z.string().optional(),
+    date: z.string().refine(isValidIsoCalendarDate, "Expected a valid YYYY-MM-DD calendar date"),
+    issueNumber: z.number().int().positive().optional(),
+    kind: z.enum(["issue", "essay"]).default("issue"),
+    leadDomain: z.enum(["inixiative", "agentic", "building-blocks", "governance"]).default("inixiative"),
+    description: z.string().optional(),
+    substackUrl: z
+      .string()
+      .refine(isValidSubstackPostUrl, "Expected an https://inixiative.substack.com/p/<slug> URL")
+      .optional(),
+  }),
+});
+
+export const collections = { reflections, dispatch };

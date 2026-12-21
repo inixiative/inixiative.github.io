@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  dispatchDescription,
+  dispatchHtml,
+  dispatchLabel,
+  dispatchSlug,
+  fetchDispatchEntries,
+  formatDispatchDate,
+} from "../../data/dispatch";
+import { substack } from "../../data/elsewhere";
+
+export async function getStaticPaths() {
+  const entries = await fetchDispatchEntries();
+  return entries.map((entry) => ({
+    params: { slug: dispatchSlug(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const html = dispatchHtml(entry);
+---
+<Base
+  title={`${entry.data.title} · The Inixiative Dispatch`}
+  description={dispatchDescription(entry)}
+  domain={entry.data.leadDomain}
+  current="dispatch"
+  light
+  signoff
+>
+  <header class="article-header">
+    <nav class="article-crumbs" aria-label="Breadcrumb">
+      <a class="text-link" href="/dispatch/"><span aria-hidden="true">←</span> The Inixiative Dispatch</a>
+      <span class="tag" data-tone="open">{dispatchLabel(entry)}</span>
+      <time class="meta" datetime={entry.data.date}>{formatDispatchDate(entry.data.date)}</time>
+    </nav>
+    <h1 class="display-2">
+      {entry.data.titleUrl ? (
+        <a class="article-title-link" href={entry.data.titleUrl}>{entry.data.title}</a>
+      ) : (
+        entry.data.title
+      )}
+    </h1>
+    {entry.data.subtitle && <p class="lede">{entry.data.subtitle}</p>}
+  </header>
+
+  <article class="prose article-body" set:html={html} />
+
+  <aside class="card dispatch-subscribe" data-plain aria-label="Subscribe">
+    <div>
+      <span class="eyebrow">The Inixiative Dispatch</span>
+      <p>Get new issues by email on Substack, or follow directly via RSS.</p>
+    </div>
+    <div class="actions">
+      <a class="button" data-size="small" href={entry.data.substackUrl ?? substack}>
+        {entry.data.substackUrl ? "Discuss on Substack" : "Subscribe on Substack"} <span aria-hidden="true">↗</span>
+      </a>
+      <a class="text-link" href="/dispatch/rss.xml">RSS feed</a>
+    </div>
+  </aside>
+</Base>

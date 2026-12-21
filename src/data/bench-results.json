@@ -1,0 +1,593 @@
+{
+  "results": [
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "high",
+        "mode": "solo"
+      },
+      "modelApproximation": "architect",
+      "scorecard": {
+        "completion": "fail",
+        "score": 18.5,
+        "max": 48,
+        "pctOfGolden": 0.385,
+        "cornerCasesMet": {
+          "met": 15,
+          "total": 20
+        },
+        "violations": 4,
+        "goodIdeas": 0,
+        "tokens": 60232,
+        "seconds": 870,
+        "loc": 426,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "low",
+        "mode": "solo"
+      },
+      "modelApproximation": "principal",
+      "scorecard": {
+        "completion": "fail",
+        "score": 17.5,
+        "max": 48,
+        "pctOfGolden": 0.365,
+        "cornerCasesMet": {
+          "met": 11,
+          "total": 20
+        },
+        "violations": 3,
+        "goodIdeas": 0,
+        "tokens": 26928,
+        "seconds": 448,
+        "loc": 247,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "xhigh",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 16.5,
+        "max": 48,
+        "pctOfGolden": 0.344,
+        "cornerCasesMet": {
+          "met": 12,
+          "total": 20
+        },
+        "violations": 3,
+        "goodIdeas": 0,
+        "tokens": 88849,
+        "seconds": 1798,
+        "loc": 489,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "max",
+        "mode": "solo"
+      },
+      "modelApproximation": "principal",
+      "scorecard": {
+        "completion": "fail",
+        "score": 16,
+        "max": 48,
+        "pctOfGolden": 0.333,
+        "cornerCasesMet": {
+          "met": 10,
+          "total": 20
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 74900,
+        "seconds": 1135,
+        "loc": 515,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "GPT-5.5",
+      "settings": {
+        "effort": "xhigh",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 14.5,
+        "max": 48,
+        "pctOfGolden": 0.302,
+        "cornerCasesMet": {
+          "met": 11,
+          "total": 20
+        },
+        "violations": 5,
+        "goodIdeas": 0,
+        "seconds": 930,
+        "loc": 908,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "GPT-5.5",
+      "settings": {
+        "effort": "high",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 14,
+        "max": 48,
+        "pctOfGolden": 0.292,
+        "cornerCasesMet": {
+          "met": 10,
+          "total": 20
+        },
+        "violations": 3,
+        "goodIdeas": 0,
+        "seconds": 1199,
+        "loc": 595,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "max",
+        "mode": "solo"
+      },
+      "modelApproximation": "principal",
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 48,
+        "pctOfGolden": 0.271,
+        "cornerCasesMet": {
+          "met": 11,
+          "total": 20
+        },
+        "violations": 3,
+        "goodIdeas": 0,
+        "tokens": 142855,
+        "seconds": 1988,
+        "loc": 511,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "medium",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "partial",
+        "score": 13,
+        "max": 48,
+        "pctOfGolden": 0.271,
+        "cornerCasesMet": {
+          "met": 13,
+          "total": 20
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 47875,
+        "seconds": 699,
+        "loc": 369,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "xhigh",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 8,
+        "max": 48,
+        "pctOfGolden": 0.167,
+        "cornerCasesMet": {
+          "met": 10,
+          "total": 20
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 44789,
+        "seconds": 784,
+        "loc": 291,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "high",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 8,
+        "max": 48,
+        "pctOfGolden": 0.167,
+        "cornerCasesMet": {
+          "met": 9,
+          "total": 20
+        },
+        "violations": 1,
+        "goodIdeas": 0,
+        "tokens": 38153,
+        "seconds": 628,
+        "loc": 275,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "medium",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 6.5,
+        "max": 48,
+        "pctOfGolden": 0.135,
+        "cornerCasesMet": {
+          "met": 6,
+          "total": 20
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 32964,
+        "seconds": 596,
+        "loc": 284,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 1,
+      "difficulty": "architect",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "low",
+        "mode": "solo"
+      },
+      "modelApproximation": "principal",
+      "scorecard": {
+        "completion": "fail",
+        "score": 5.5,
+        "max": 48,
+        "pctOfGolden": 0.115,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 20
+        },
+        "violations": 1,
+        "goodIdeas": 0,
+        "tokens": 26088,
+        "seconds": 473,
+        "loc": 209,
+        "goldenLoc": 175
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "high",
+        "mode": "solo"
+      },
+      "modelApproximation": null,
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 49,
+        "pctOfGolden": 0.265,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 11
+        },
+        "violations": 4,
+        "goodIdeas": 0,
+        "tokens": 32491,
+        "seconds": 756,
+        "loc": 142,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "GPT-5.5",
+      "settings": {
+        "effort": "xhigh",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 49,
+        "pctOfGolden": 0.265,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 9
+        },
+        "violations": 4,
+        "goodIdeas": 0,
+        "seconds": 705,
+        "loc": 821,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "medium",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 49,
+        "pctOfGolden": 0.265,
+        "cornerCasesMet": {
+          "met": 5,
+          "total": 11
+        },
+        "violations": 0,
+        "goodIdeas": 0,
+        "tokens": 35730,
+        "seconds": 505,
+        "loc": 220,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Opus 4.8",
+      "settings": {
+        "effort": "low",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 49,
+        "pctOfGolden": 0.265,
+        "cornerCasesMet": {
+          "met": 4,
+          "total": 11
+        },
+        "violations": 0,
+        "goodIdeas": 0,
+        "tokens": 23894,
+        "seconds": 369,
+        "loc": 160,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "GPT-5.5",
+      "settings": {
+        "effort": "medium",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 13,
+        "max": 49,
+        "pctOfGolden": 0.265,
+        "cornerCasesMet": {
+          "met": 4,
+          "total": 11
+        },
+        "violations": 4,
+        "goodIdeas": 0,
+        "seconds": 386,
+        "loc": 376,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "max",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 10.5,
+        "max": 49,
+        "pctOfGolden": 0.214,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 11
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 28728,
+        "seconds": 931,
+        "loc": 137,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "low",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 10.5,
+        "max": 49,
+        "pctOfGolden": 0.214,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 11
+        },
+        "violations": 4,
+        "goodIdeas": 0,
+        "tokens": 14302,
+        "seconds": 296,
+        "loc": 165,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "GPT-5.5",
+      "settings": {
+        "effort": "high",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 9.5,
+        "max": 49,
+        "pctOfGolden": 0.194,
+        "cornerCasesMet": {
+          "met": 1,
+          "total": 11
+        },
+        "violations": 9,
+        "goodIdeas": 0,
+        "seconds": 801,
+        "loc": 740,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "medium",
+        "mode": "solo"
+      },
+      "modelApproximation": "senior",
+      "scorecard": {
+        "completion": "fail",
+        "score": 8.5,
+        "max": 49,
+        "pctOfGolden": 0.173,
+        "cornerCasesMet": {
+          "met": 3,
+          "total": 11
+        },
+        "violations": 2,
+        "goodIdeas": 0,
+        "tokens": 22773,
+        "seconds": 405,
+        "loc": 149,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    },
+    {
+      "testNo": 2,
+      "difficulty": "principal",
+      "model": "Claude Sonnet 4.6",
+      "settings": {
+        "effort": "xhigh",
+        "mode": "solo"
+      },
+      "modelApproximation": "staff",
+      "scorecard": {
+        "completion": "fail",
+        "score": 5.5,
+        "max": 49,
+        "pctOfGolden": 0.112,
+        "cornerCasesMet": {
+          "met": 2,
+          "total": 11
+        },
+        "violations": 3,
+        "goodIdeas": 0,
+        "tokens": 32444,
+        "seconds": 1291,
+        "loc": 257,
+        "goldenLoc": 415
+      },
+      "goldenOpinion": "even-more-convinced"
+    }
+  ]
+}
