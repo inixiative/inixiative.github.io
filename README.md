@@ -14,3 +14,7 @@ bun run check    # build + scripts/check-dist.mjs (links, anchors, Pages hazards
 - **Pages source:** GitHub Actions (`build_type=workflow`), switched from the legacy branch build of `main /` before #8 merged. Don't switch it back: the legacy build would publish the raw repo (no `index.html` at the root, `CNAME` moved to `public/`). After any Pages settings change, confirm `cname` is `www.inixiative.com` and `/rules-builder/` still answers.
 - **Preview card:** `public/og-1200x630.png` is rendered from `scripts/og-card.html` (command in that file).
 - **Articles end with `</iXi>` (Aron, 2026-11-10: "Anytime that we're writing an article, we should be using the closing tag.").** Never self-closing. Astro pages pass `signoff` to `Base.astro`; the hand-written HTML (governance chapters, `/proposals/platform/`, its timeline, `/moving-forward/`) carries `<p class="signoff">` before the chapter nav or links. A new chapter copies it from its neighbours; `scripts/check-dist.mjs` fails any article without it.
+
+## Contributing
+
+Contributions are welcome. Read the [contributing guide](https://github.com/inixiative/.github/blob/main/CONTRIBUTING.md) before you open a pull request. Aron Greenspan and the inixiative project own all inixiative work, and merged contributions become theirs under the contributor agreement.
