@@ -54,7 +54,7 @@ export const packages: Piece[] = [
       "makeRebacCheck evaluates permissions on your own records. With makeHydrator you supply a batch loader for related records. There’s no separate relationship store to keep in sync.",
       "Entitlements and delegates: a grant is checked again against whoever granted it, every time it is used. You can only hand on what you could do yourself.",
       "Rules are json-rules, down to a rule a tenant writes on one record.",
-      "A small core you can read. Its runtime dependencies are field-map, json-rules and lodash-es.",
+      "A small core you can read. It runs on field-map, json-rules, globals and es-toolkit.",
     ],
     links: [...pkgLinks("permissions"), { label: "Compare permissions engines", href: `${gh("permissions")}/blob/main/COMPARISON.md` }],
   },
